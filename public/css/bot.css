@@ -1,0 +1,1063 @@
+/* ============================================
+   Café Madan Bot — Modern UI (2025 Inspired)
+   ============================================ */
+:root {
+    --bot-gold: #F3B300;
+    --bot-gold-light: #FFF9E6;
+    --bot-gold-hover: #DFAA00;
+    --bot-dark: #222222;
+    --bot-white: #FFFFFF;
+    --bot-bg-light: #FCFCFC;
+    --bot-border: #ECECEC;
+    --bot-text: #222222;
+    --bot-text-secondary: #666666;
+    --bot-shadow-sm: 0 2px 10px rgba(0,0,0,0.06);
+    --bot-shadow-md: 0 6px 24px rgba(0,0,0,0.08);
+    --bot-shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+    --bot-radius: 18px;
+    --bot-radius-sm: 12px;
+    --bot-transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --realGold:#FAB900;
+}
+
+/* ============================================
+   Utility: Visually Hidden
+   ============================================ */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ============================================
+   Launcher — Micro-interaction Focused
+   ============================================ */
+.bot-launcher {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    left: auto;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--bot-white);
+    color: var(--bot-dark);
+    border-radius: 32px;
+    box-shadow: var(--bot-shadow-md);
+    font-family: system-ui, 'Segoe UI', Tahoma, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--bot-border);
+    transition: var(--bot-transition);
+    will-change: transform, box-shadow;
+}
+
+.bot-launcher:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--bot-shadow-lg);
+    border-color: var(--bot-gold);
+}
+
+.bot-launcher:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.bot-launcher__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--bot-gold);
+    border-radius: 50%;
+    color: var(--bot-dark);
+    flex-shrink: 0;
+    transition: var(--bot-transition);
+}
+
+.bot-launcher__icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--bot-dark);
+    stroke-width: 1.6;
+}
+
+/* ============================================
+   Chat Window — Depth & Clarity
+   ============================================ */
+.bot-window {
+    position: fixed;
+
+    bottom: calc(env(safe-area-inset-bottom, 24px) + 90px);
+
+    right: 24px;
+    left: auto;
+
+    z-index: 99998;
+
+    width: 400px;
+    height: 620px;
+    max-height: calc(100vh - 120px);
+
+    background: var(--bot-white);
+    border-radius: var(--bot-radius);
+    box-shadow: var(--bot-shadow-lg);
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    font-family: system-ui, 'Segoe UI', Tahoma, sans-serif;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.96);
+
+    transition: var(--bot-transition);
+
+    border: 1px solid var(--bot-border);
+}
+
+.bot-window.bot-window--open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* ============================================
+   Header — Minimal but Meaningful
+   ============================================ */
+.bot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: var(--bot-dark);
+    color: var(--bot-white);
+    flex-shrink: 0;
+}
+
+.bot-header__identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.bot-header__avatar {
+    width: 44px;
+    height: 44px;
+    background: rgba(243, 179, 0, 0.18);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bot-header__avatar svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--bot-gold);
+}
+
+.bot-header__info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.bot-header__title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.bot-header__status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.bot-header__dot {
+    width: 8px;
+    height: 8px;
+    background: #4CAF50;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.bot-header__close {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: var(--bot-transition);
+}
+
+.bot-header__close:hover {
+    background: rgba(255,255,255,0.12);
+    color: var(--bot-white);
+}
+
+/* ============================================
+   Messages — Human-like Flow
+   ============================================ */
+.bot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--bot-bg-light);
+    scroll-behavior: smooth;
+    font-feature-settings: "liga" 1, "calt" 1;
+}
+
+.bot-message {
+    max-width: 85%;
+    animation: fadeInUp 0.32s ease;
+}
+
+.bot-message--bot {
+    align-self: flex-start;
+}
+
+.bot-message--user {
+    align-self: flex-end;
+}
+
+.bot-message__bubble {
+    padding: 14px 18px;
+    font-size: 15px;
+    line-height: 1.65;
+    word-wrap: break-word;
+    border-radius: 16px;
+    font-weight: 400;
+    position: relative;
+}
+
+.bot-message--bot .bot-message__bubble {
+    background: var(--bot-white);
+    color: var(--bot-text);
+    border: 1px solid var(--bot-border);
+    box-shadow: var(--bot-shadow-sm);
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message--user .bot-message__bubble {
+    background: var(--bot-gold);
+    color: var(--bot-dark);
+    border-bottom-right-radius: 4px;
+    font-weight: 500;
+}
+
+.bot-message__time {
+    font-size: 11px;
+    color: var(--bot-text-secondary);
+    margin-top: 6px;
+    padding: 0 4px;
+    text-align: right;
+}
+
+.bot-message--user .bot-message__time {
+    text-align: left;
+}
+
+/* ============================================
+   Suggestions — Interactive Chips
+   ============================================ */
+.bot-suggestions {
+    padding: 10px 16px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bot-bg-light);
+    border-top: 1px solid var(--bot-border);
+    flex-shrink: 0;
+    max-height: 130px;
+    overflow-y: auto;
+}
+
+.bot-suggestion-btn {
+    padding: 10px 18px;
+    background: var(--bot-white);
+    border: 1px solid var(--bot-border);
+    border-radius: 24px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--bot-text);
+    cursor: pointer;
+    transition: var(--bot-transition);
+    white-space: nowrap;
+    line-height: 1.4;
+    box-shadow: var(--bot-shadow-sm);
+}
+
+.bot-suggestion-btn:hover {
+    border-color: var(--bot-gold);
+    background: var(--bot-gold-light);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   Input Area — Always Accessible
+   ============================================ */
+.bot-input-area {
+    padding: 16px;
+    background: var(--bot-white);
+    border-top: 1px solid var(--bot-border);
+    flex-shrink: 0;
+}
+
+.bot-input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bot-bg-light);
+    border: 1px solid var(--bot-border);
+    border-radius: 20px;
+    padding: 8px 12px;
+    transition: var(--bot-transition);
+}
+
+.bot-input-container:focus-within {
+    border-color: var(--bot-gold);
+    box-shadow: 0 0 0 3px rgba(243, 179, 0, 0.15);
+}
+
+
+/* ============================================
+   Image Upload Button
+   ============================================ */
+
+.bot-upload {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+
+    color: var(--bot-text-secondary);
+    cursor: pointer;
+
+    flex-shrink: 0;
+    padding: 0;
+
+    transition: var(--bot-transition);
+}
+
+.bot-upload svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+}
+
+.bot-upload:hover {
+    color: var(--bot-dark);
+    background: var(--bot-gold-light);
+    transform: scale(1.08);
+}
+
+.bot-upload:active {
+    transform: scale(0.94);
+}
+
+.bot-upload:focus-visible {
+    outline: 2px solid var(--bot-gold);
+    outline-offset: 2px;
+}
+
+
+/* ============================================
+   Selected Image Preview
+   ============================================ */
+
+.bot-image-preview {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 10px;
+    max-width: 100%;
+}
+
+.bot-image-preview img {
+    display: block;
+    width: 90px;
+    height: 90px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+    border: 1px solid var(--bot-border);
+    box-shadow: var(--bot-shadow-sm);
+}
+
+.bot-image-remove {
+    position: absolute;
+
+    top: -8px;
+    right: -8px;
+
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: var(--bot-dark);
+    color: var(--bot-white);
+
+    border: 2px solid var(--bot-white);
+    border-radius: 50%;
+
+    font-size: 17px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: var(--bot-transition);
+}
+
+.bot-image-remove:hover {
+    background: #C62828;
+    transform: scale(1.1);
+}
+
+.bot-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--bot-text);
+    outline: none;
+    padding: 6px 0;
+    direction: rtl;
+}
+
+.bot-input::placeholder {
+    color: var(--bot-text-secondary);
+}
+
+.bot-send {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bot-gold);
+    border: none;
+    border-radius: 50%;
+    color: var(--bot-dark);
+    cursor: pointer;
+    transition: var(--bot-transition);
+    flex-shrink: 0;
+}
+
+.bot-send:hover {
+    background: var(--bot-gold-hover);
+    transform: scale(1.06);
+}
+
+.bot-send:active {
+    transform: scale(0.94);
+}
+
+/* ============================================
+   Typing Indicator — Subtle Motion
+   ============================================ */
+.bot-typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 18px;
+    background: var(--bot-white);
+    border: 1px solid var(--bot-border);
+    border-radius: 16px;
+    box-shadow: var(--bot-shadow-sm);
+    align-self: flex-start;
+    max-width: 80px;
+    border-bottom-left-radius: 4px;
+    animation: fadeInUp 0.32s ease;
+}
+
+.bot-typing__dot {
+    width: 8px;
+    height: 8px;
+    background: var(--bot-text-secondary);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out;
+}
+
+.bot-typing__dot:nth-child(1) { animation-delay: 0s; }
+.bot-typing__dot:nth-child(2) { animation-delay: 0.2s; }
+.bot-typing__dot:nth-child(3) { animation-delay: 0.4s; }
+
+
+
+.bot-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bot-header__fullscreen,
+.bot-header__close {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.bot-header__fullscreen:hover,
+.bot-header__close:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.bot-header__fullscreen svg,
+.bot-header__close svg {
+    width: 21px;
+    height: 21px;
+}
+
+.bot-window--fullscreen {
+    position: fixed !important;
+
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    border-radius: 0 !important;
+    z-index: 99999 !important;
+}
+
+
+/* ============================================
+   Fullscreen — Premium App Experience
+   ============================================ */
+
+.bot-window.bot-window--fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100dvh !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    border-radius: 0 !important;
+    border: none !important;
+
+    background: var(--bot-bg-light);
+
+    /* لایه عمیق‌تر و تمیزتر */
+    box-shadow:
+        0 0 0 1px rgba(243, 179, 0, 0.08),
+        0 20px 80px rgba(0, 0, 0, 0.18);
+
+    animation: fullscreenEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* --------------------------------------------
+   Fullscreen Header
+   -------------------------------------------- */
+
+.bot-window--fullscreen .bot-header {
+    position: relative;
+
+    min-height: 72px;
+    padding: 14px 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #191919 0%,
+            #222222 55%,
+            #29230f 100%
+        );
+
+    border-bottom: 1px solid rgba(243, 179, 0, 0.18);
+
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+
+/* یک خط طلایی ظریف بالای هدر */
+
+.bot-window--fullscreen .bot-header::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--bot-gold),
+            transparent
+        );
+
+    opacity: 0.85;
+}
+
+
+/* Avatar در حالت فول‌اسکرین */
+
+.bot-window--fullscreen .bot-header__avatar {
+    width: 48px;
+    height: 48px;
+
+    background: rgba(243, 179, 0, 0.12);
+
+    border: 1px solid rgba(243, 179, 0, 0.25);
+
+    box-shadow:
+        0 0 0 5px rgba(243, 179, 0, 0.04),
+        0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* عنوان */
+
+.bot-window--fullscreen .bot-header__title {
+    font-size: 17px;
+    letter-spacing: -0.2px;
+}
+
+
+/* وضعیت */
+
+.bot-window--fullscreen .bot-header__status {
+    color: #aaa;
+}
+
+
+/* --------------------------------------------
+   Header Buttons
+   -------------------------------------------- */
+
+.bot-window--fullscreen .bot-header__actions {
+    gap: 8px;
+}
+
+
+.bot-window--fullscreen .bot-header__fullscreen,
+.bot-window--fullscreen .bot-header__close {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    color: #d5d5d5;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.bot-window--fullscreen .bot-header__fullscreen:hover,
+.bot-window--fullscreen .bot-header__close:hover {
+    background: rgba(255, 255, 255, 0.08);
+
+    color: var(--bot-gold);
+
+    transform: translateY(-1px);
+}
+
+
+/* --------------------------------------------
+   Messages
+   -------------------------------------------- */
+
+.bot-window--fullscreen .bot-messages {
+    padding: 32px clamp(20px, 6vw, 100px);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(243, 179, 0, 0.045),
+            transparent 42%
+        ),
+        var(--bot-bg-light);
+}
+
+
+/* پهنای مناسب پیام‌ها در صفحه بزرگ */
+
+.bot-window--fullscreen .bot-message {
+    max-width: min(720px, 82%);
+}
+
+
+/* حباب پیام */
+
+.bot-window--fullscreen .bot-message__bubble {
+    padding: 15px 20px;
+
+    border-radius: 18px;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* پیام بات */
+
+.bot-window--fullscreen .bot-message--bot .bot-message__bubble {
+    box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.045);
+
+    border-color: rgba(0, 0, 0, 0.07);
+}
+
+
+/* پیام کاربر */
+
+.bot-window--fullscreen .bot-message--user .bot-message__bubble {
+    box-shadow:
+        0 5px 18px rgba(243, 179, 0, 0.16);
+}
+
+
+/* --------------------------------------------
+   Suggestions
+   -------------------------------------------- */
+
+.bot-window--fullscreen .bot-suggestions {
+    padding: 12px clamp(20px, 6vw, 100px);
+
+    background: rgba(252, 252, 252, 0.96);
+
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+
+/* --------------------------------------------
+   Input Area
+   -------------------------------------------- */
+
+.bot-window--fullscreen .bot-input-area {
+    padding: 18px clamp(20px, 6vw, 100px) 22px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.94),
+            #ffffff
+        );
+
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+
+/* خود باکس ورودی */
+
+.bot-window--fullscreen .bot-input-container {
+    max-width: 900px;
+    margin: 0 auto;
+
+    min-height: 56px;
+
+    padding: 8px 10px 8px 14px;
+
+    border-radius: 18px;
+
+    background: #fff;
+
+    border: 1px solid #e8e8e8;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.07),
+        0 0 0 1px rgba(243, 179, 0, 0.02);
+}
+
+
+/* وقتی کاربر داخل input کلیک می‌کند */
+
+.bot-window--fullscreen .bot-input-container:focus-within {
+    border-color: rgba(243, 179, 0, 0.65);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.08),
+        0 0 0 4px rgba(243, 179, 0, 0.10);
+}
+
+
+/* دکمه ارسال */
+
+.bot-window--fullscreen .bot-send {
+    width: 44px;
+    height: 44px;
+
+    box-shadow:
+        0 4px 12px rgba(243, 179, 0, 0.22);
+}
+
+
+/* --------------------------------------------
+   Fullscreen Animation
+   -------------------------------------------- */
+
+@keyframes fullscreenEnter {
+
+    from {
+        opacity: 0;
+        transform: scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* --------------------------------------------
+   Desktop Large Screens
+   -------------------------------------------- */
+
+@media (min-width: 1200px) {
+
+    .bot-window--fullscreen .bot-messages {
+        padding-left: 14vw;
+        padding-right: 14vw;
+    }
+
+    .bot-window--fullscreen .bot-input-area {
+        padding-left: 14vw;
+        padding-right: 14vw;
+    }
+
+}
+
+
+/* --------------------------------------------
+   Mobile Fullscreen
+   -------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .bot-window--fullscreen .bot-header {
+        min-height: 64px;
+        padding: 12px 16px;
+    }
+
+    .bot-window--fullscreen .bot-messages {
+        padding: 20px 12px;
+    }
+
+    .bot-window--fullscreen .bot-message {
+        max-width: 92%;
+    }
+
+    .bot-window--fullscreen .bot-input-area {
+        padding: 12px;
+        padding-bottom:
+            calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .bot-window--fullscreen .bot-suggestions {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+}
+
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ============================================
+   Responsive — Device-Specific
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .bot-window {
+        width: calc(100vw - 48px);
+        height: calc(100vh - 120px);
+        bottom: calc(env(safe-area-inset-bottom, 24px) + 80px);
+        left: 24px;
+        right: 24px;
+    }
+}
+
+
+/* ============================================
+   Mobile Launcher — Icon Only
+   ============================================ */
+
+@media (max-width: 480px) {
+
+    .bot-launcher {
+        right: 16px;
+        left: auto;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        background:linear-gradient(135deg,#FAB900,#FAB900);
+        color: white;
+
+        width: 58px;
+        height: 58px;
+
+        padding: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+
+        box-shadow:
+            0 10px 30px var(--realGold),
+            0 4px 10px rgba(0,0,0,.15);
+
+             backdrop-filter:blur(10px);
+
+        transition:.3s ease;
+    }
+
+    .bot-launcher:hover{
+        transform:translateY(-3px) scale(1.03);
+        box-shadow:
+            0 15px 35px var(--realGold),
+            0 8px 18px rgba(0,0,0,.2);
+    }
+
+    .bot-launcher:active{
+        transform:scale(.95);
+    }
+
+     .bot-launcher svg{
+        flex-shrink:0;
+    }
+
+     @keyframes float{
+        0%,100%{
+            transform:translateY(0);
+        }
+        50%{
+            transform:translateY(-6px);
+        }
+    }
+
+    .bot-launcher{
+        animation:float 3s ease-in-out infinite;
+    }
+
+    /* متن مخفی شود */
+    .bot-launcher__text {
+        display: none;
+    }
+
+    /* آیکون وسط دکمه */
+    .bot-launcher__icon {
+        width: 38px;
+        height: 38px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+
+        border-radius: 50%;
+    }
+
+    .bot-launcher__icon svg {
+        color: white;
+        width: 22px;
+        height: 22px;
+    }
+
+    /* افکت لمس */
+    .bot-launcher:active {
+        transform: scale(0.92);
+    }
+}
+
+/* Mobile Landscape */
+@media (max-width: 768px) and (orientation: landscape) {
+    .bot-window {
+        height: 70vh;
+        max-height: 70vh;
+    }
+}
+
+/* Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+    .bot-window,
+    .bot-launcher,
+    .bot-message,
+    .bot-typing {
+        animation: none !important;
+        transition: none !important;
+    }
+}

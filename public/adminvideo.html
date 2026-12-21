@@ -1,0 +1,955 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>مدیریت ویدیوها | کافه معدن</title>
+
+ <link rel="icon" type="image/png" href="/images/Asset 1.png">
+
+  <script>
+    if (location.protocol === "https:" || location.protocol === "http:") {
+      const fontPreload = document.createElement("link");
+      fontPreload.rel = "preload";
+      fontPreload.as = "font";
+      fontPreload.type = "font/woff2";
+      fontPreload.crossOrigin = "anonymous";
+      fontPreload.href = "/assets/fonts/vazirmatn.woff2";
+      document.head.append(fontPreload);
+    }
+  </script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout (1).css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard (1).css">
+  <link rel="stylesheet" href="/css/adminvideo.css">
+
+  <!-- Page scripts -->
+  <script src="/js/admindata.js" defer></script>
+  <script src="/js/state.js" defer></script>
+  <script src="/js/media.js" defer></script>
+  <script src="/js/adminvideo.js" defer></script>
+</head>
+
+<body class="cva-demo-vid">
+
+  <!-- Main application layout -->
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar-root">
+    </aside>
+
+    <!-- Main content wrapper -->
+    <div class="main">
+
+      <!-- Header -->
+      <header class="topbar" id="topbar-root">
+      </header>
+
+      <!-- Page content -->
+      <main class="content">
+
+        <div class="cafe-video-admin" data-cva-root-vid lang="fa" dir="rtl">
+
+          <noscript>
+            <p>برای مدیریت ویدیوها، جاوااسکریپت مرورگر را فعال کنید.</p>
+          </noscript>
+
+          <!-- VIDEO LIST -->
+          <section class="cva-view-vid"
+                   data-cva-vid="list"
+                   aria-labelledby="cva-list-title-vid">
+
+            <div class="cva-heading-vid">
+              <div>
+                <h1 id="cva-list-title-vid" tabindex="-1">همه ویدیوها</h1>
+                <p>
+                  <span data-cva-vid="total-text">ویدیوها</span>
+                  در گالری کافه معدن
+                </p>
+              </div>
+
+              <button class="cva-button-vid cva-primary-vid"
+                      type="button"
+                      data-cva-act-vid="add">
+                <img src="/assets/icons/plus.svg" width="18" height="18" alt="">
+                افزودن ویدیو
+              </button>
+            </div>
+
+            <!-- Summary cards -->
+            <div class="cva-summaries-vid" aria-label="خلاصهٔ ویدیوها">
+
+              <div class="cva-summary-vid">
+                <span>
+                  <img src="/assets/icons/film.svg" width="18" height="18" alt="">
+                  کل ویدیوها
+                </span>
+                <strong data-cva-vid="total">–</strong>
+              </div>
+
+              <div class="cva-summary-vid">
+                <span>
+                  <img src="/assets/icons/check.svg" width="18" height="18" alt="">
+                  منتشرشده
+                </span>
+                <strong data-cva-vid="published">–</strong>
+              </div>
+
+              <div class="cva-summary-vid">
+                <span>
+                  <img src="/assets/icons/draft.svg" width="18" height="18" alt="">
+                  پیش‌نویس
+                </span>
+                <strong data-cva-vid="draft">–</strong>
+              </div>
+
+              <div class="cva-summary-vid">
+                <span>
+                  <img src="/assets/icons/eye.svg" width="18" height="18" alt="">
+                  مجموع بازدیدها
+                </span>
+                <strong data-cva-vid="views">–</strong>
+              </div>
+
+            </div>
+
+            <!-- Video library -->
+            <div class="cva-panel-vid cva-library-vid">
+
+              <div class="cva-list-top-vid">
+
+                <div class="cva-library-title-vid">
+                  <h2>فهرست ویدیوها</h2>
+
+                  <p class="cva-demo-note-vid">
+                    <img src="/assets/icons/info.svg" width="15" height="15" alt="">
+                    انتشار و تغییرات در این نسخه آزمایشی است.
+                  </p>
+                </div>
+
+                <!-- Filters -->
+                <div class="cva-filters-vid"
+                     role="group"
+                     aria-label="جست‌وجو و فیلترها">
+
+                  <div class="cva-search-vid">
+                    <label class="cva-sr-vid" for="cva-search-vid">
+                      جست‌وجوی ویدیوها
+                    </label>
+
+                    <img src="/assets/icons/search.svg" width="19" height="19" alt="">
+
+                    <input type="search"
+                           id="cva-search-vid"
+                           data-cva-filter-vid="query"
+                           placeholder="جست‌وجوی عنوان، توضیح یا دسته…"
+                           autocomplete="off">
+                  </div>
+
+                  <label class="cva-filter-vid">
+                    <span class="cva-sr-vid">دسته‌بندی</span>
+                    <select data-cva-filter-vid="category">
+                      <option value="all">همه دسته‌بندی‌ها</option>
+                    </select>
+                  </label>
+
+                  <label class="cva-filter-vid">
+                    <span class="cva-sr-vid">وضعیت انتشار</span>
+                    <select data-cva-filter-vid="status">
+                      <option value="all">همه وضعیت‌ها</option>
+                      <option value="published">منتشرشده</option>
+                      <option value="draft">پیش‌نویس</option>
+                    </select>
+                  </label>
+
+                  <label class="cva-filter-vid">
+                    <span class="cva-sr-vid">ترتیب نمایش</span>
+                    <select data-cva-filter-vid="sort">
+                      <option value="newest">جدیدترین</option>
+                      <option value="oldest">قدیمی‌ترین</option>
+                      <option value="most-viewed">پربازدیدترین</option>
+                      <option value="least-viewed">کم‌بازدیدترین</option>
+                      <option value="most-liked">محبوب‌ترین</option>
+                    </select>
+                  </label>
+
+                  <button type="button"
+                          class="cva-button-vid cva-reset-vid"
+                          data-cva-act-vid="reset"
+                          hidden>
+                    پاک کردن فیلترها
+                  </button>
+
+                </div>
+
+                <p class="cva-results-vid"
+                   data-cva-vid="results"
+                   role="status"></p>
+
+              </div>
+
+              <!-- Videos table -->
+              <table class="cva-table-vid"
+                     role="table"
+                     aria-label="فهرست ویدیوها"
+                     data-cva-vid="table">
+
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">ویدیو</th>
+                    <th scope="col" role="columnheader">دسته‌بندی</th>
+                    <th scope="col" role="columnheader">تاریخ ثبت</th>
+                    <th scope="col" role="columnheader">مدت</th>
+                    <th scope="col" role="columnheader">بازدید و پسند</th>
+                    <th scope="col" role="columnheader">وضعیت</th>
+                    <th scope="col" role="columnheader">عملیات</th>
+                  </tr>
+                </thead>
+
+                <tbody role="rowgroup" data-cva-vid="rows"></tbody>
+
+              </table>
+
+              <!-- Empty state -->
+              <div class="cva-empty-vid" data-cva-vid="empty" hidden>
+
+                <span class="cva-icon-tile-vid">
+                  <img src="/assets/icons/film.svg" width="24" height="24" alt="">
+                </span>
+
+                <h3 data-cva-vid="empty-title"></h3>
+
+                <button type="button"
+                        class="cva-button-vid cva-secondary-vid"
+                        data-cva-vid="empty-action"></button>
+
+              </div>
+
+              <!-- Pagination -->
+              <div class="cva-pagination-vid" data-cva-vid="pagination">
+
+                <label class="cva-page-size-vid">
+                  تعداد در صفحه
+
+                  <select data-cva-filter-vid="size">
+                    <option value="10">۱۰</option>
+                    <option value="20">۲۰</option>
+                    <option value="50">۵۰</option>
+                  </select>
+                </label>
+
+                <div class="cva-page-actions-vid">
+
+                  <button type="button"
+                          class="cva-button-vid cva-icon-button-vid"
+                          data-cva-act-vid="previous"
+                          aria-label="صفحهٔ قبل">
+                    <img class="cva-prev-vid"
+                         src="/assets/icons/chevron.svg"
+                         width="17"
+                         height="17"
+                         alt="">
+                  </button>
+
+                  <span data-cva-vid="page"></span>
+
+                  <button type="button"
+                          class="cva-button-vid cva-icon-button-vid"
+                          data-cva-act-vid="next"
+                          aria-label="صفحهٔ بعد">
+                    <img class="cva-next-vid"
+                         src="/assets/icons/chevron.svg"
+                         width="17"
+                         height="17"
+                         alt="">
+                  </button>
+
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- VIDEO EDITOR -->
+          <section class="cva-view-vid"
+                   data-cva-vid="editor"
+                   aria-labelledby="cva-editor-title-vid"
+                   hidden>
+
+            <div class="cva-heading-vid">
+
+              <div>
+                <h1 id="cva-editor-title-vid"
+                    data-cva-vid="editor-title"
+                    tabindex="-1">
+                  افزودن ویدیو
+                </h1>
+
+                <p>
+                  اطلاعات و رسانه‌های لازم برای نمایش در گالری را وارد کنید.
+                </p>
+              </div>
+
+              <button class="cva-button-vid cva-secondary-vid"
+                      type="button"
+                      data-cva-act-vid="list">
+                <img loading="lazy"
+                     src="/assets/icons/back.svg"
+                     width="19"
+                     height="19"
+                     alt="">
+                همه ویدیوها
+              </button>
+
+            </div>
+
+            <form class="cva-editor-vid"
+                  data-cva-vid="form"
+                  novalidate>
+
+              <div class="cva-editor-main-vid">
+
+                <!-- Video information -->
+                <section class="cva-panel-vid cva-form-panel-vid"
+                         aria-labelledby="cva-details-vid">
+
+                  <h2 id="cva-details-vid">
+                    <img loading="lazy"
+                         src="/assets/icons/draft.svg"
+                         width="19"
+                         height="19"
+                         alt="">
+                    اطلاعات ویدیو
+                  </h2>
+
+                  <div class="cva-field-vid">
+                    <div class="cva-label-line-vid">
+                      <label for="cva-title-vid">
+                        عنوان ویدیو <span aria-hidden="true">*</span>
+                      </label>
+                      <span data-cva-vid="title-count"></span>
+                    </div>
+
+                    <input id="cva-title-vid"
+                           name="title"
+                           placeholder="مثلاً فرآوری سنگ‌آهن از معدن تا کنسانتره"
+                           maxlength="120"
+                           required
+                           aria-describedby="cva-title-error-vid">
+
+                    <p class="cva-field-error-vid"
+                       id="cva-title-error-vid"
+                       data-cva-error-vid="title"
+                       hidden></p>
+                  </div>
+
+
+
+
+<div class="cva-field-vid">
+  <div class="cva-label-line-vid">
+    <label for="cva-information-vid">
+      اطلاعات تکمیلی <span aria-hidden="true">*</span>
+    </label>
+    <span data-cva-vid="information-count"></span>
+  </div>
+
+  <textarea
+    id="cva-information-vid"
+    name="information"
+    rows="4"
+    maxlength="1200"
+    placeholder="اطلاعات تکمیلی درباره موضوع ویدیو را وارد کنید."
+    required
+    aria-describedby="cva-information-error-vid"
+  ></textarea>
+
+  <p
+    class="cva-field-error-vid"
+    id="cva-information-error-vid"
+    data-cva-error-vid="information"
+    hidden
+  ></p>
+</div>
+
+
+
+                  <div class="cva-field-vid">
+                    <div class="cva-label-line-vid">
+                      <label for="cva-description-vid">
+                        توضیحات ویدیو <span aria-hidden="true">*</span>
+                      </label>
+                      <span data-cva-vid="description-count"></span>
+                    </div>
+
+                    <textarea id="cva-description-vid"
+                              name="description"
+                              rows="4"
+                              maxlength="1200"
+                              placeholder="در چند جمله بگویید بیننده در این ویدیو چه می‌بیند."
+                              required
+                              aria-describedby="cva-description-error-vid"></textarea>
+
+                    <p class="cva-field-error-vid"
+                       id="cva-description-error-vid"
+                       data-cva-error-vid="description"
+                       hidden></p>
+                  </div>
+
+                  <div class="cva-field-vid">
+                    <label for="cva-category-vid">
+                      دسته‌بندی ویدیو <span aria-hidden="true">*</span>
+                    </label>
+
+                    <select id="cva-category-vid"
+                            name="category"
+                            required
+                            aria-describedby="cva-category-error-vid">
+                      <option value="">انتخاب دسته‌بندی</option>
+                    </select>
+
+                    <p class="cva-field-error-vid"
+                       id="cva-category-error-vid"
+                       data-cva-error-vid="category"
+                       hidden></p>
+                  </div>
+
+                </section>
+
+                <!-- Media files -->
+                <section class="cva-panel-vid cva-form-panel-vid"
+                         aria-labelledby="cva-media-vid">
+
+                  <h2 id="cva-media-vid">
+                    <img loading="lazy"
+                         src="/assets/icons/film.svg"
+                         width="19"
+                         height="19"
+                         alt="">
+                    فایل و تصویر کاور
+                  </h2>
+
+                  <div class="cva-media-fields-vid">
+
+                    <!-- Video file -->
+                    <div class="cva-file-vid"
+                         data-cva-file-vid="source">
+
+                      <h3>فایل ویدیو <span aria-hidden="true">*</span></h3>
+
+                      <div class="cva-drop-vid" data-cva-drop-vid="source">
+
+                        <span class="cva-icon-tile-vid">
+                          <img loading="lazy"
+                               src="/assets/icons/upload.svg"
+                               width="21"
+                               height="21"
+                               alt="">
+                        </span>
+
+                        <p data-cva-file-name-vid="source">
+                          فایل ویدیو را اینجا رها کنید.
+                        </p>
+
+                        <span class="cva-file-info-vid"
+                              data-cva-file-info-vid="source"></span>
+
+                        <div class="cva-file-actions-vid">
+
+                          <button type="button"
+                                  class="cva-button-vid cva-secondary-vid"
+                                  data-cva-act-vid="choose"
+                                  data-cva-kind-vid="source"
+                                  aria-describedby="cva-source-help-vid cva-source-error-vid">
+                            انتخاب فایل ویدیو
+                          </button>
+
+                          <button type="button"
+                                  class="cva-button-vid cva-icon-button-vid"
+                                  data-cva-act-vid="media-preview"
+                                  aria-label="پیش‌نمایش فایل ویدیو"
+                                  hidden>
+                            <img loading="lazy"
+                                 src="/assets/icons/play.svg"
+                                 width="17"
+                                 height="17"
+                                 alt="">
+                          </button>
+
+                          <button type="button"
+                                  class="cva-button-vid cva-icon-button-vid"
+                                  data-cva-act-vid="remove-file"
+                                  data-cva-kind-vid="source"
+                                  aria-label="برداشتن فایل ویدیو"
+                                  hidden>
+                            <img loading="lazy"
+                                 src="/assets/icons/trash.svg"
+                                 width="17"
+                                 height="17"
+                                 alt="">
+                          </button>
+
+                        </div>
+
+                        <input type="file"
+                               data-cva-picker-vid="source"
+                               accept="video/mp4,video/webm,.mp4,.webm"
+                               hidden>
+
+                      </div>
+
+                      <p class="cva-help-vid" id="cva-source-help-vid">
+                        ‏<bdi>MP4 / WebM</bdi>، تا
+                        <span data-cva-vid="video-limit"></span>
+                        مگابایت
+                      </p>
+
+                      <p class="cva-field-error-vid"
+                         id="cva-source-error-vid"
+                         data-cva-error-vid="source"
+                         hidden></p>
+
+                    </div>
+
+                    <!-- Thumbnail -->
+                    <div class="cva-file-vid"
+                         data-cva-file-vid="thumbnail">
+
+                      <h3>تصویر کاور <span> (اختیاری)</span></h3>
+
+                      <div class="cva-drop-vid"
+                           data-cva-drop-vid="thumbnail">
+
+                        <span class="cva-icon-tile-vid">
+                          <img loading="lazy"
+                               src="/assets/icons/photo.svg"
+                               width="21"
+                               height="21"
+                               alt="">
+                        </span>
+
+                        <p data-cva-file-name-vid="thumbnail">
+                          تصویر کاور را اینجا رها کنید.
+                        </p>
+
+                        <span class="cva-file-info-vid"
+                              data-cva-file-info-vid="thumbnail"></span>
+
+                        <div class="cva-file-actions-vid">
+
+                          <button type="button"
+                                  class="cva-button-vid cva-secondary-vid"
+                                  data-cva-act-vid="choose"
+                                  data-cva-kind-vid="thumbnail"
+                                  aria-describedby="cva-thumbnail-help-vid cva-thumbnail-error-vid">
+                            انتخاب تصویر کاور
+                          </button>
+
+                          <button type="button"
+                                  class="cva-button-vid cva-icon-button-vid"
+                                  data-cva-act-vid="remove-file"
+                                  data-cva-kind-vid="thumbnail"
+                                  aria-label="برداشتن تصویر کاور"
+                                  hidden>
+                            <img loading="lazy"
+                                 src="/assets/icons/trash.svg"
+                                 width="17"
+                                 height="17"
+                                 alt="">
+                          </button>
+
+                        </div>
+
+                        <input type="file"
+                               data-cva-picker-vid="thumbnail"
+                               accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                               hidden>
+
+                      </div>
+
+                      <p class="cva-help-vid" id="cva-thumbnail-help-vid">
+                        ‏<bdi>JPG / PNG / WebP</bdi>، تا
+                        <span data-cva-vid="cover-limit"></span>
+                        مگابایت. پیشنهاد
+                        <bdi>۱۹۲۰ × ۱۰۸۰</bdi>
+                      </p>
+
+                      <p class="cva-field-error-vid"
+                         id="cva-thumbnail-error-vid"
+                         data-cva-error-vid="thumbnail"
+                         hidden></p>
+
+                      <p class="cva-help-vid cva-media-warning-vid"
+                         data-cva-vid="crop-note"
+                         hidden>
+                        بخشی از حاشیهٔ تصویر برای قاب ۱۶ به ۹ بریده می‌شود.
+                      </p>
+
+                    </div>
+                  </div>
+
+                  <div class="cva-field-vid cva-alt-vid">
+
+                    <label for="cva-alt-vid">
+  متن جایگزین تصویر (اختیاری)
+</label>
+
+                    <input id="cva-alt-vid"
+                           name="alt"
+                           maxlength="180"
+                           required
+                           placeholder="آنچه در تصویر دیده می‌شود را کوتاه توصیف کنید."
+                           aria-describedby="cva-alt-error-vid">
+
+                    <p class="cva-field-error-vid"
+                       id="cva-alt-error-vid"
+                       data-cva-error-vid="alt"
+                       hidden></p>
+
+                  </div>
+
+                </section>
+
+              </div>
+
+              <!-- Editor sidebar -->
+              <div class="cva-editor-side-vid">
+
+                <!-- Preview -->
+                <section class="cva-panel-vid cva-form-panel-vid"
+                         aria-labelledby="cva-preview-vid">
+
+                  <h2 id="cva-preview-vid">
+                    <img loading="lazy"
+                         src="/assets/icons/eye.svg"
+                         width="19"
+                         height="19"
+                         alt="">
+                    پیش‌نمایش کارت گالری
+                  </h2>
+
+                  <article class="cva-gallery-card-vid">
+
+                    <div class="cva-gallery-media-vid">
+
+                      <img loading="lazy"
+                           width="640"
+                           height="360"
+                           data-cva-vid="card-image"
+                           src="/assets/icons/image-fallback.svg"
+                           alt="">
+
+                      <button type="button"
+                              class="cva-gallery-play-vid"
+                              data-cva-act-vid="media-preview"
+                              aria-label="پخش پیش‌نمایش ویدیو"
+                              disabled>
+                        <img loading="lazy"
+                             src="/assets/icons/play.svg"
+                             width="16"
+                             height="16"
+                             alt="">
+                      </button>
+
+                      <span class="cva-gallery-duration-vid">
+                        <time data-cva-vid="card-duration" dir="ltr">۰:۰۰</time>
+                      </span>
+
+                    </div>
+
+                    <div class="cva-gallery-body-vid">
+
+                      <span class="cva-gallery-category-vid"
+                            data-cva-vid="card-category">
+                        دسته‌بندی
+                      </span>
+
+                      <h3 data-cva-vid="card-title">عنوان ویدیو</h3>
+
+                      <div class="cva-gallery-meta-vid">
+
+                        <span>
+                          <img loading="lazy"
+                               src="/assets/icons/calendar.svg"
+                               width="15"
+                               height="15"
+                               alt="">
+                          <time data-cva-vid="card-date"></time>
+                        </span>
+
+                        <span>
+                          <img loading="lazy"
+                               src="/assets/icons/eye.svg"
+                               width="16"
+                               height="16"
+                               alt="">
+                          <span class="cva-sr-vid">بازدید </span>
+                          <span data-cva-vid="card-views">۰</span>
+                        </span>
+
+                        <span>
+                          <img loading="lazy"
+                               src="/assets/icons/heart.svg"
+                               width="15"
+                               height="15"
+                               alt="">
+                          <span class="cva-sr-vid">پسند </span>
+                          <span data-cva-vid="card-likes">۰</span>
+                        </span>
+
+                      </div>
+                    </div>
+
+                  </article>
+                </section>
+
+                <!-- Publishing settings -->
+                <section class="cva-panel-vid cva-form-panel-vid"
+                         aria-labelledby="cva-publishing-vid">
+
+                  <h2 id="cva-publishing-vid">
+                    <img loading="lazy"
+                         src="/assets/icons/check.svg"
+                         width="19"
+                         height="19"
+                         alt="">
+                    تنظیمات انتشار
+                  </h2>
+
+                  <div class="cva-field-vid">
+                    <label for="cva-status-vid">وضعیت انتشار</label>
+
+                    <select id="cva-status-vid" name="status">
+                      <option value="published">منتشرشده</option>
+                      <option value="draft">پیش‌نویس</option>
+                    </select>
+                  </div>
+
+                  <label class="cva-feature-vid">
+                    <input type="checkbox"
+                           name="featured"
+                           aria-describedby="cva-feature-help-vid">
+                    <span>نمایش به‌عنوان ویدیوی ویژه</span>
+                  </label>
+
+                  <p class="cva-help-vid" id="cva-feature-help-vid"
+                     data-cva-vid="feature-note">
+                    گالری یک ویدیوی ویژه دارد.
+                  </p>
+
+                  <p class="cva-demo-note-vid cva-publish-note-vid">
+                    <img loading="lazy"
+                         src="/assets/icons/info.svg"
+                         width="16"
+                         height="16"
+                         alt="">
+                    فایل‌ها فقط در این نشست پیش‌نمایش می‌شوند.
+                  </p>
+
+                </section>
+
+              </div>
+
+              <!-- Form actions -->
+              <div class="cva-form-actions-vid">
+
+                <button type="submit"
+                        class="cva-button-vid cva-primary-vid"
+                        data-cva-vid="submit">
+                  انتشار ویدیو
+                </button>
+
+                <button type="button"
+                        class="cva-button-vid cva-secondary-vid"
+                        data-cva-act-vid="draft-save"
+                        data-cva-vid="draft-button">
+                  ذخیره پیش‌نویس
+                </button>
+
+                <button type="button"
+                        class="cva-button-vid"
+                        data-cva-act-vid="list">
+                  انصراف
+                </button>
+
+              </div>
+
+            </form>
+          </section>
+
+          <!-- Confirmation dialog -->
+          <dialog class="cva-dialog-vid"
+                  data-cva-vid="confirm"
+                  aria-labelledby="cva-confirm-title-vid"
+                  aria-describedby="cva-confirm-text-vid">
+
+            <div class="cva-dialog-inner-vid">
+
+              <h2 id="cva-confirm-title-vid"
+                  data-cva-vid="confirm-title"></h2>
+
+              <p id="cva-confirm-text-vid"
+                 data-cva-vid="confirm-text"></p>
+
+              <div class="cva-dialog-actions-vid">
+
+                <button type="button"
+                        class="cva-button-vid cva-secondary-vid"
+                        data-cva-act-vid="close-dialog"
+                        autofocus>
+                  انصراف
+                </button>
+
+                <button type="button"
+                        class="cva-button-vid cva-danger-vid"
+                        data-cva-act-vid="confirm"
+                        data-cva-vid="confirm-button"></button>
+
+              </div>
+            </div>
+          </dialog>
+
+          <!-- Video player dialog -->
+          <dialog class="cva-dialog-vid cva-player-dialog-vid"
+                  data-cva-vid="player-dialog"
+                  aria-labelledby="cva-player-title-vid">
+
+            <div class="cva-player-top-vid">
+
+              <div>
+                <p data-cva-vid="player-category"></p>
+                <h2 id="cva-player-title-vid"
+                    data-cva-vid="player-title"></h2>
+              </div>
+
+              <button type="button"
+                      class="cva-button-vid cva-icon-button-vid cva-secondary-vid"
+                      data-cva-act-vid="close-dialog"
+                      aria-label="بستن پخش‌کننده"
+                      autofocus>
+                <img loading="lazy"
+                     src="/assets/icons/close.svg"
+                     width="21"
+                     height="21"
+                     alt="">
+              </button>
+
+            </div>
+
+            <div class="cva-player-stage-vid">
+
+              <video data-cva-vid="player"
+                     controls
+                     playsinline
+                     preload="none"
+                     aria-label="پخش ویدیو"></video>
+
+              <p class="cva-player-status-vid"
+                 data-cva-vid="player-status"
+                 role="status"
+                 hidden></p>
+
+              <div class="cva-media-unavailable-vid"
+                   data-cva-vid="player-error"
+                   hidden>
+
+                <p data-cva-vid="player-error-text"></p>
+
+                <button type="button"
+                        class="cva-button-vid cva-secondary-vid"
+                        data-cva-act-vid="recover-media"
+                        data-cva-vid="recover"
+                        hidden>
+                  انتخاب دوبارهٔ فایل
+                </button>
+
+              </div>
+            </div>
+
+           
+<div class="cva-player-description-vid">
+
+  <section class="cva-player-information-vid">
+    <h3>اطلاعات تکمیلی</h3>
+
+    <div data-cva-vid="player-information" hidden></div>
+  </section>
+
+  <section class="cva-player-description-vid">
+    <h3>درباره این ویدیو</h3>
+    <p data-cva-vid="player-description"></p>
+  </section>
+
+  <p class="cva-help-vid" data-cva-vid="player-note"></p>
+
+</div>
+
+          </dialog>
+
+          <!-- Toast -->
+          <div class="cva-toast-vid"
+               data-cva-vid="toast"
+               hidden>
+
+            <span class="cva-toast-symbol-vid" aria-hidden="true"></span>
+
+            <span data-cva-vid="toast-text"></span>
+
+            <button type="button"
+                    class="cva-button-vid cva-icon-button-vid"
+                    data-cva-act-vid="dismiss-toast"
+                    aria-label="بستن پیام">
+              <img loading="lazy"
+                   src="/assets/icons/close.svg"
+                   width="19"
+                   height="19"
+                   alt="">
+            </button>
+
+          </div>
+
+          <p class="cva-sr-vid"
+             data-cva-vid="announce"
+             role="status"
+             aria-live="polite"
+             aria-atomic="true"></p>
+
+        </div>
+
+      </main>
+      <!-- End page content -->
+
+    </div>
+    <!-- End main wrapper -->
+
+  </div>
+  <!-- End application layout -->
+
+
+  <!-- Shell scripts -->
+  <script src="/js/utils (1).js"></script>
+  <script src="/js/store (1).js"></script>
+  <script src="/js/shell (1).js"></script>
+  <script src="/js/ui (1).js"></script>
+
+  <!-- Initialize application shell -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      CafeShell.mount({
+        page: 'adminvideo',
+        title: 'مدیریت ویدیوها',
+        breadcrumb: 'کافه معدن / ویدیوها / مدیریت'
+      });
+
+    });
+  </script>
+
+</body>
+</html>

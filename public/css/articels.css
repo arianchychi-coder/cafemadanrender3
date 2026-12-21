@@ -1,0 +1,1599 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    overflow-x: hidden;
+    direction: rtl;
+    /* BUGFIX: a hard-coded "height: 312vh" only matched the desktop 3-column
+       layout's content height by coincidence. On any layout where content is
+       taller (e.g. cards stacking to 1 column on mobile), the box no longer
+       matched its content. min-height keeps desktop pixel-identical while
+       letting the page grow naturally on smaller screens. */
+    min-height: 100vh;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    max-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Background Image */
+.hero-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/hero.png');  /* ← تغییر اینجا */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.05);
+    transition: transform 8s ease-out;
+    z-index: 1;
+}
+
+.hero-section.loaded .hero-bg-image {
+    transform: scale(1);
+}
+
+/* Dark Overlay */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(10, 10, 10, 0.92) 0%,
+        rgba(15, 15, 15, 0.85) 30%,
+        rgba(20, 18, 12, 0.78) 60%,
+        rgba(10, 10, 10, 0.90) 100%
+    );
+    z-index: 2;
+}
+
+/* Topographic Pattern */
+.hero-topo-pattern {
+ display: none; 
+}
+
+.hero-section.loaded .hero-topo-pattern {
+    opacity: 1;
+}
+
+.topo-line {
+    animation: topoDraw 3s ease-out forwards;
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+}
+
+@keyframes topoDraw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Stagger animation for topo lines */
+.topo-line:nth-child(1)  { animation-delay: 0.3s; }
+.topo-line:nth-child(2)  { animation-delay: 0.4s; }
+.topo-line:nth-child(3)  { animation-delay: 0.5s; }
+.topo-line:nth-child(4)  { animation-delay: 0.6s; }
+.topo-line:nth-child(5)  { animation-delay: 0.7s; }
+.topo-line:nth-child(6)  { animation-delay: 0.8s; }
+.topo-line:nth-child(7)  { animation-delay: 0.9s; }
+.topo-line:nth-child(8)  { animation-delay: 1.0s; }
+.topo-line:nth-child(9)  { animation-delay: 1.1s; }
+.topo-line:nth-child(10) { animation-delay: 1.2s; }
+.topo-line:nth-child(11) { animation-delay: 1.3s; }
+.topo-line:nth-child(12) { animation-delay: 1.4s; }
+.topo-line:nth-child(13) { animation-delay: 0.5s; }
+.topo-line:nth-child(14) { animation-delay: 0.7s; }
+.topo-line:nth-child(15) { animation-delay: 0.9s; }
+.topo-line:nth-child(16) { animation-delay: 1.1s; }
+.topo-line:nth-child(17) { animation-delay: 1.3s; }
+.topo-line:nth-child(18) { animation-delay: 1.5s; }
+.topo-line:nth-child(19) { animation-delay: 1.7s; }
+
+/* ===== HERO CONTENT ===== */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: right;
+    max-width: 900px;
+    width: 90%;
+    padding: 40px 0;
+}
+
+/* Breadcrumb */
+.hero-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlideUp 0.8s ease forwards;
+    animation-delay: 0.8s;
+}
+
+.breadcrumb-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #D4A017;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-link:hover {
+    color: #F5C542;
+}
+
+.breadcrumb-separator {
+    display: flex;
+    align-items: center;
+    color: rgba(212, 160, 23, 0.5);
+}
+
+.breadcrumb-current {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Main Title */
+.hero-title {
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeSlideUp 1s ease forwards;
+    animation-delay: 1s;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Description */
+.hero-description {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeSlideUp 1s ease forwards;
+    animation-delay: 1.2s;
+}
+
+/* Decorative Gold Line */
+.hero-deco-line {
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: scaleLine 1s ease forwards;
+    animation-delay: 1.5s;
+}
+
+.deco-line-inner {
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #D4A017, #F5C542, #D4A017);
+    border-radius: 2px;
+    box-shadow: 0 0 15px rgba(212, 160, 23, 0.4);
+}
+
+/* ===== SCROLL INDICATOR ===== */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 2s;
+}
+
+.scroll-mouse {
+    width: 26px;
+    height: 40px;
+    border: 2px solid rgba(212, 160, 23, 0.5);
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.scroll-wheel {
+    width: 4px;
+    height: 8px;
+    background: #D4A017;
+    border-radius: 2px;
+    animation: scrollWheel 2s ease-in-out infinite;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleLine {
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scrollWheel {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(10px);
+        opacity: 0.3;
+    }
+}
+
+/* ===== FLOATING PARTICLES (Gold Dust) ===== */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    background:
+        radial-gradient(1px 1px at 10% 20%, rgba(212, 160, 23, 0.3), transparent),
+        radial-gradient(1px 1px at 30% 60%, rgba(245, 197, 66, 0.2), transparent),
+        radial-gradient(1.5px 1.5px at 50% 30%, rgba(212, 160, 23, 0.25), transparent),
+        radial-gradient(1px 1px at 70% 70%, rgba(245, 197, 66, 0.15), transparent),
+        radial-gradient(1px 1px at 90% 40%, rgba(212, 160, 23, 0.2), transparent),
+        radial-gradient(1.5px 1.5px at 20% 80%, rgba(245, 197, 66, 0.2), transparent),
+        radial-gradient(1px 1px at 80% 15%, rgba(212, 160, 23, 0.15), transparent),
+        radial-gradient(1px 1px at 60% 90%, rgba(245, 197, 66, 0.18), transparent);
+    pointer-events: none;
+    animation: particleFloat 6s ease-in-out infinite alternate;
+}
+
+
+/* ===== ARTICLES SECTION ===== */
+/* ===== ARTICLE CARD ===== */
+.articles-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    overflow: visible;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+.article-card {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateY(40px) scale(.95);
+
+    border: 1px solid rgba(212,160,23,.15);
+
+    transition:
+        transform .55s cubic-bezier(.2,.8,.2,1),
+        opacity .55s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.article-card.fade-in{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+.article-card:hover{
+    transform:translateY(-10px) scale(1.02);
+
+    border-color:#D4A017;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.08),
+        0 20px 50px rgba(212,160,23,.18);
+}
+
+.card-content {
+    background: white;
+}
+
+.card-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+}
+
+.card-title {
+    color: black !important;
+}
+
+.card-description {
+    color: #444 !important;
+}
+
+.card-date {
+    color: #888 !important;
+}
+
+.article-card.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.article-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card-image-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.25);
+}
+
+.card-image-overlay img{
+    /* BUGFIX: width was hard-coded to "80rem" (1280px), forcing a fixed pixel
+       width inside a fluid card at every screen size instead of filling the
+       overlay. Changed to 100% so it always covers its container correctly,
+       on desktop and on every smaller breakpoint. */
+    width:100%;
+    height:100% !important;
+    object-fit:cover;
+}
+.card-badge{
+    position:absolute;
+    top:16px;
+    right:16px;
+    background:#D4A017;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    z-index:3;
+}
+
+.article-card:hover .card-image {
+    transform: scale(1.08);
+}
+
+.card-content {
+    padding: 24px;
+}
+
+.card-date {
+    display: block;
+    font-size: 1rem;
+    color: #999;
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+.article-card:hover .card-title {
+    color: #D4A017;
+}
+
+.card-description {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 15px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+.card-image-wrapper img,
+.card-image-wrapper video {
+    width:100% !important;
+    height:100% !important;
+    object-fit:cover;
+    display:block;
+}
+
+.card-footer {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 16px;
+}
+
+.card-stats {
+    direction: ltr;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1rem !important;
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.stat-item svg {
+    color: #bbb;
+    transition: color 0.3s ease;
+}
+
+.article-card:hover .stat-item {
+    color: #666;
+}
+
+.article-card:hover .stat-item svg {
+    color: #D4A017;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.stat-item svg {
+    color: #bbb;
+    transition: color 0.3s ease;
+}
+
+.article-card:hover .stat-item {
+    color: #666;
+}
+
+.article-card:hover .stat-item svg {
+    color: #D4A017;
+}
+
+/* ===== STAGGERED ANIMATION DELAYS ===== */
+.article-card[data-index="0"] { transition-delay: 0.1s; }
+.article-card[data-index="1"] { transition-delay: 0.25s; }
+.article-card[data-index="2"] { transition-delay: 0.4s; }
+
+
+/* BUGFIX: the wrapping <section> around .filter-section previously had a
+   fixed inline "height: 2rem", far shorter than the real height of the
+   search/filter bar inside it. That made the filter bar visually overlap the
+   article cards section right below it on every screen size (a layout bug,
+   not a responsive-only issue). Giving the section natural padding instead
+   of a fixed height fixes the overlap while keeping the same background and
+   overall visual rhythm as the rest of the page. */
+.filter-outer-section {
+    padding: 40px 20px;
+}
+
+.filter-section {
+    width: 100%;
+    max-width: 700px;  /* نصف صفحه */
+    margin: 0 auto;
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.04),
+        0 8px 24px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    z-index: 1000;           /* مهم */
+    overflow: visible !important;
+}
+
+/* Gold accent line at top */
+.filter-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #D4A017, #F5C542, #D4A017);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.filter-container.searching::before {
+    opacity: 1;
+}
+
+.filter-container:hover {
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.06),
+        0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== SEARCH BOX ===== */
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 180px;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* When searching - expand the box */
+.search-box.expanded {
+    flex: 2;
+}
+
+.search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.search-box.expanded .search-icon {
+    color: #D4A017;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 44px 12px 40px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 14px;
+    color: #333;
+    background: #fafafa;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.search-input::placeholder {
+    color: #aaa;
+    transition: opacity 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #D4A017;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.1);
+}
+
+.search-input:focus::placeholder {
+    opacity: 0.5;
+}
+
+/* ===== CLEAR BUTTON ===== */
+.clear-btn {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 50%;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 2;
+    opacity: 0;
+}
+
+.clear-btn.visible {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+}
+
+.clear-btn:hover {
+    background: #D4A017;
+    color: #fff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ===== ALL ARTICLES BUTTON ===== */
+.all-articles-btn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #D4A017 0%, #E5B824 50%, #D4A017 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(212, 160, 23, 0.3);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.all-articles-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: left 0.6s ease;
+}
+
+.all-articles-btn:hover::before {
+    left: 100%;
+}
+
+.all-articles-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 160, 23, 0.4);
+}
+
+.all-articles-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.all-articles-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.all-articles-btn:hover svg {
+    transform: rotate(90deg);
+}
+
+/* ===== SEARCH COUNTER BADGE ===== */
+.search-counter {
+    position: absolute;
+    left: -8px;
+    top: -8px;
+    background: #D4A017;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.search-counter.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: transparent;
+  width: 70%;
+  max-width: 800px;
+  padding: 20px;
+  border-radius: 12px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1px;
+  right: -50px;
+  font-size: 44px;
+  cursor: pointer;
+  bottom: 5rem;
+}
+
+.modal-close:hover{
+    color: #E5B824;
+}
+
+
+
+body.modal-open .article-card {
+  pointer-events: none !important;
+}
+
+
+
+/* ===== DROPDOWN FIX ===== */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 10000;
+}
+
+/* فاصله بیشتر + پل اتصال برای hover */
+.dropdown::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 20px;           /* این پل اتصال مهمه */
+  z-index: 9999;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  left: auto;
+  
+  min-width: 220px;
+  padding: 12px 8px;
+  
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(220, 220, 220, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+  
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.95);
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  z-index: 99999 !important;
+  pointer-events: none;
+}
+
+/* نمایش منو */
+.dropdown:hover > .dropdown-menu,
+.dropdown-menu:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* آیتم‌ها */
+.dropdown-menu a {
+  padding: 14px 18px;
+  border-radius: 12px;
+  color: #1f1f1f;
+  text-decoration: none;
+  font-size: 15.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  background: #f8f8f8;
+  transform: translateX(6px);
+  color: #D4A017;
+}
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .filter-section {
+        max-width: 100%;
+    }
+    
+    .filter-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .all-articles-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .all-articles-btn span {
+        font-size: 13px;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(212, 160, 23, 0); }
+}
+
+.filter-container {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.filter-container.searching {
+    animation: pulse 2s ease infinite;
+}
+
+/* ===== TYPING INDICATOR DOTS ===== */
+.typing-dots {
+    display: none;
+    align-items: center;
+    gap: 3px;
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.typing-dots.visible {
+    display: flex;
+}
+
+.typing-dots span {
+    width: 4px;
+    height: 4px;
+    background: #D4A017;
+    border-radius: 50%;
+    animation: dotBounce 1.4s ease-in-out infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .articles-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    body {
+        padding: 30px 16px;
+    }
+
+    .card-image-wrapper {
+        height: 200px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+}
+
+/* ===== LOADING SKELETON (optional) ===== */
+.article-card.skeleton .card-image {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+
+@keyframes particleFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 400px;
+        max-height: 500px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-breadcrumb {
+        justify-content: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-deco-line {
+        display: flex;
+        justify-content: center;
+    }
+
+    .deco-line-inner {
+        width: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        min-height: 350px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+}
+
+
+
+
+.hero-stats {
+    position: absolute;
+    bottom: 60px;
+    left: 83%;
+    transform: translateX(-50%);
+    gap: 20px;
+    z-index: 10;
+    width: 90%;
+    max-width: 300px;
+    justify-content: right;
+}
+
+.hero-stat-card {
+    flex: 1;
+    background: rgba(30, 40, 55, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(201, 168, 106, 0.15);
+    border-radius: 16px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.hero-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #C9A86A, transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.hero-stat-card:hover::before {
+    opacity: 1;
+}
+
+.hero-stat-card:hover {
+    background: rgba(30, 40, 55, 0.75);
+    border-color: rgba(201, 168, 106, 0.35);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(201, 168, 106, 0.1);
+}
+
+.stat-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 15px;
+}
+
+.stat-number {
+    font-size: 42px;
+    font-weight: 800;
+    color: #C9A86A;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(201, 168, 106, 0.25);
+}
+
+.stat-plus {
+    font-size: 22px;
+    font-weight: 700;
+    color: #C9A86A;
+    opacity: 0.85;
+}
+
+.stat-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    direction: rtl;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    background: rgba(201, 168, 106, 0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.hero-stat-card:hover .stat-icon {
+    background: rgba(201, 168, 106, 0.25);
+    transform: scale(1.1);
+}
+
+.stat-icon svg {
+    width: 22px;
+    height: 22px;
+    color: #C9A86A;
+    transition: all 0.3s ease;
+}
+
+.hero-stat-card:hover .stat-icon svg {
+    filter: drop-shadow(0 0 6px rgba(201, 168, 106, 0.5));
+}
+
+.stat-bottom p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+    text-align: right;
+    margin: 0;
+}
+
+
+.ecosystem-section {
+    position: relative;
+    padding-bottom: 2rem;
+    background: var(--bg-dark);
+    overflow: hidden;
+    height: 490px;
+}
+
+/* ===== Topographic Pattern ===== */
+.topo-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.topo-pattern svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+/* ===== Wrapper Layout ===== */
+.eco-wrapper {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 60px;
+    align-items: start;
+    max-width: 1400px;
+    margin: 0 auto;
+    
+}
+
+/* =========================================================================
+   RESPONSIVE ENHANCEMENTS — صفحه مقالات
+   نکته: هدر و فوتر قبلاً ریسپانس شده‌اند و در این بخش دست نمی‌خورند.
+   دسکتاپ (1024px به بالا) دقیقاً بدون تغییر باقی می‌ماند؛ این بخش فقط
+   برای صفحه‌نمایش‌های کوچک‌تر رفتار می‌افزاید و از پایین به بالا
+   (small → large) مرتب شده است.
+   ========================================================================= */
+
+/* ----- Safety net: prevent hero/article/modal media from ever forcing horizontal scroll -----
+   (scoped to this page's sections only — nav & footer are already responsive
+   and are intentionally left untouched) */
+.hero-section img, .hero-section svg,
+.articles-section img, .articles-section svg,
+.modal-content img, .modal-content video,
+.consultation img, .consultation svg {
+    max-width: 100%;
+}
+.card-image,
+.card-image-overlay img,
+.card-image-overlay video {
+    width: 100%;
+    height: 100%; /* keep card thumbnails filling their fixed-height wrapper */
+}
+
+/* ----- Extra small phones (≤360px): 320 / 360 ----- */
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: clamp(30px, 9vw, 38px);
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .filter-outer-section {
+        padding: 24px 12px;
+    }
+
+    .filter-container {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .search-input {
+        padding: 10px 38px 10px 34px;
+        font-size: 13px;
+    }
+
+    .all-articles-btn span {
+        font-size: 12px;
+    }
+
+    .articles-section {
+        padding: 48px 12px;
+    }
+
+    .card-content {
+        padding: 16px;
+    }
+
+    .card-title {
+        font-size: 15px;
+    }
+
+    .card-description {
+        font-size: 0.85rem;
+    }
+}
+
+/* ----- Small phones: 375 / 390 / 412 / 430 ----- */
+@media (min-width: 361px) and (max-width: 480px) {
+    .filter-outer-section {
+        padding: 28px 14px;
+    }
+
+    .articles-section {
+        padding: 56px 14px;
+    }
+
+    .card-content {
+        padding: 18px;
+    }
+
+    .card-description {
+        font-size: 0.95rem;
+    }
+}
+
+/* ----- Large phones / small phablets: 480–576 ----- */
+@media (max-width: 576px) {
+    .hero-breadcrumb,
+    .breadcrumb-current,
+    .breadcrumb-link {
+        font-size: 12px;
+    }
+
+    .card-image-wrapper {
+        height: 190px;
+    }
+
+    .card-date {
+        font-size: 0.8rem;
+    }
+
+    .card-stats {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .modal-content {
+        width: 92%;
+        padding: 12px;
+    }
+
+    .modal-close {
+        top: -36px;
+        right: 0;
+        bottom: auto;
+        font-size: 30px;
+    }
+}
+
+/* ----- Phones / small tablets: up to 600 / 640 (existing 640 stacking kept, refined further) ----- */
+@media (max-width: 640px) {
+    .card-description {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .card-stats {
+        gap: 16px;
+    }
+}
+
+/* ----- Tablets: 768–1023 (covers 768 / 820 / 853 / 912 / 1024 edge) -----
+   The existing @media (max-width: 992px) already switches the grid to
+   2 columns; here we only tune spacing so the taller fixed-height image
+   doesn't feel oversized next to a narrower 2-column card. */
+@media (min-width: 641px) and (max-width: 1023px) {
+    .card-image-wrapper {
+        height: 240px;
+    }
+
+    .articles-section {
+        padding: 64px 24px;
+    }
+
+    .card-description {
+        font-size: 1.1rem;
+    }
+}
+
+/* ----- Consultation banner: stack on tablet/mobile ----- */
+@media (max-width: 768px) {
+    .consultation .content {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+        padding: 32px 16px;
+    }
+
+    .consultation .title-box {
+        text-align: center;
+    }
+
+    .consult-banner__form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .consult-banner__field {
+        width: 100%;
+    }
+
+    .consult-banner__field input {
+        width: 100%;
+    }
+
+    .consult-banner__btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ----- Dropdown menu: never overflow narrow viewports ----- */
+@media (max-width: 480px) {
+    .dropdown-menu {
+        min-width: 200px;
+        max-width: calc(100vw - 32px);
+        right: 0;
+        left: auto;
+    }
+}
+
+/* ----- Touch-friendly tap targets on any touch-capable / small viewport ----- */
+@media (max-width: 768px) {
+    .all-articles-btn,
+    .search-input,
+    .consult-banner__btn,
+    .tab-link {
+        min-height: 44px;
+    }
+
+    /* clear-btn stays a small circle, but its invisible tap area grows via padding-safe sizing */
+    .clear-btn {
+        width: 32px;
+        height: 32px;
+    }
+}
+/* =========================================================
+   اصلاحات منوی کشویی (Dropdown) برای موبایل و دسکتاپ
+   ========================================================= */
+/* حالت پیش‌فرض: بسته */
+.dropdown-menu {
+    /* اطمینان از اینکه transition به درستی کار می‌کند */
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* نمایش منو با هاور (فقط دسکتاپ) */
+@media (min-width: 769px) {
+    .dropdown:hover > .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+}
+
+/* نمایش منو با کلاس (مخصوص موبایل و کنترل JS) */
+.dropdown.dropdown-open > .dropdown-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(1) !important;
+    pointer-events: auto !important;
+}
+
+/* غیرفعال کردن هور چسبنده در موبایل */
+@media (max-width: 768px) {
+    .dropdown:hover > .dropdown-menu {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* =========================================================
+   استایل پیام "موردی یافت نشد" (No Results)
+   ========================================================= */
+.no-results {
+    display: none; /* پیش‌فرض مخفی */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    grid-column: 1 / -1; /* اشغال تمام عرض گرید */
+    color: #888;
+    text-align: center;
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.no-results svg {
+    color: #D4A017;
+    margin-bottom: 16px;
+    opacity: 0.6;
+}
+
+.no-results p {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* =========================================================
+   انیمیشن نرم برای دکمه Clear
+   ========================================================= */
+.clear-btn {
+    /* اطمینان از اینکه ترنزیشن قبلی شما حفظ می‌شود */
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+
+
+.article-views {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    color: #555;
+    font-size: 14px;
+    direction: rtl;
+}
+
+.article-views i {
+    font-size: 17px;
+    color: #777;
+}
+
+.article-views span {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+}
+
+.article-views small {
+    font-size: 12px;
+    color: #888;
+}
+
+.article-views:hover i{
+    color: #F3B300;
+}
+
+.article-views:hover small{
+    color: #F3B300;
+}
+
+
+/* ===== دکمه مشاهده جزئیات ===== */
+.article-detail-btn {
+    background: #FAB900;
+    border: none;
+    border-radius: 0.8rem;
+    padding: 0.55rem 1.2rem;
+    font-size: 1rem;
+    color: #111;
+    font-family: 'Vazirmatn', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.article-detail-btn:hover {
+    background: #e0a800;
+    transform: translateY(-2px);
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .article-detail-btn {
+        width: 100%;
+        text-align: center;
+        padding: 0.7rem 1rem;
+        font-size: 0.95rem;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .article-detail-btn {
+        font-size: 0.9rem;
+        padding: 0.65rem 0.9rem;
+    }
+}
+
+
+
+/* ===== Filter Section - Fixed ===== */
+.filter-outer-section {
+    position: sticky;
+    top: 90px;                 /* ارتفاع navbar */
+    z-index: 900;
+    background: #f1f1f1 !important;
+    padding: 18px 0;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* تنظیم در موبایل */
+@media (max-width: 768px) {
+    .filter-outer-section {
+        top: 75px;             /* ارتفاع navbar در موبایل */
+        padding: 14px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-outer-section {
+        top: 70px;
+        padding: 12px 0;
+    }
+}

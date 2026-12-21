@@ -1,0 +1,1202 @@
+/* ============================================
+   Cafe Madan — Podcast Section + Advanced Sticky Player
+   ============================================ */
+:root {
+    --cm-orange: #F3B300;
+    --cm-orange-hover: #F3B300;
+    --cm-orange-soft: rgba(242, 140, 40, 0.12);
+    --cm-bg: #F7F7F5;
+    --cm-surface: #FFFFFF;
+    --cm-border: rgba(0, 0, 0, 0.08);
+    --cm-border-strong: rgba(0, 0, 0, 0.15);
+    --cm-text: #1A1A1A;
+    --cm-text-soft: rgba(0, 0, 0, 0.55);
+    --cm-text-muted: rgba(0, 0, 0, 0.40);
+    --cm-white: #FFFFFF;
+    --cm-font: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --cm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Sticky player */
+    --sp-bg: #1A1A1A;
+    --sp-bg-elevated: #242424;
+    --sp-text: #FFFFFF;
+    --sp-text-soft: rgba(255, 255, 255, 0.70);
+    --sp-text-muted: rgba(255, 255, 255, 0.50);
+    --sp-border: rgba(255, 255, 255, 0.10);
+    --sp-progress-bg: rgba(255, 255, 255, 0.15);
+    --sp-height: 80px;
+    --sp-height-mobile: 130px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--cm-font);
+    background: var(--cm-bg);
+    color: var(--cm-text);
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   SECTION
+   ============================================ */
+.cafemadan-podcast-section {
+    width: 100%;
+    height: 90vh;
+    background: var(--cm-bg);
+    padding: 64px 0 56px;
+    direction: rtl;
+    padding-bottom: calc(56px + var(--sp-height));
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.cafemadan-podcast-header { max-width: 1240px; margin: 0 auto 32px; padding: 0 32px; text-align: right; }
+.cafemadan-podcast-header__accent { width: 32px; height: 4px; background: var(--cm-orange); border-radius: 2px; margin-bottom: 18px; }
+.cafemadan-podcast-header__title { font-size: 34px; font-weight: 800; color: var(--cm-text); margin-bottom: 10px; line-height: 1.3; }
+.cafemadan-podcast-header__subtitle { font-size: 15px; font-weight: 400; color: var(--cm-text-soft); line-height: 1.8; max-width: 420px; }
+
+/* ============================================
+   GRID
+   ============================================ */
+.cafemadan-podcast-grid { max-width: 1240px; margin: 0 auto 28px; padding: 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+/* ============================================
+   CARD
+   ============================================ */
+.cafemadan-podcast-card {
+    position: relative; background: var(--cm-surface); border: 1px solid var(--cm-border);
+    border-radius: 10px; overflow: hidden;
+    transition: transform 0.35s var(--cm-ease), border-color 0.35s var(--cm-ease), box-shadow 0.35s var(--cm-ease);
+}
+.cafemadan-podcast-card:hover { transform: translateY(-4px); border-color: var(--cm-border-strong); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07); }
+
+.cafemadan-podcast-card__media { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #1A1A1A; }
+.cafemadan-podcast-card__image { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.6s var(--cm-ease); }
+.cafemadan-podcast-card:hover .cafemadan-podcast-card__image { transform: scale(1.04); }
+.cafemadan-podcast-card__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.02) 35%, rgba(0,0,0,0.55) 100%); pointer-events: none; }
+
+.cafemadan-podcast-card__top-labels { position: absolute; top: 14px; right: 14px; left: 14px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 2; }
+.cafemadan-podcast-card__episode { display: flex; flex-direction: column; gap: 3px; }
+.cafemadan-podcast-card__episode-word { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.65); }
+.cafemadan-podcast-card__episode-number { font-size: 22px; font-weight: 800; color: var(--cm-white); line-height: 1; }
+.cafemadan-podcast-card__brand { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.80); background: rgba(0,0,0,0.40); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 4px 9px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.10); }
+
+.cafemadan-podcast-card__waveform { position: absolute; bottom: 62px; right: 14px; left: 14px; height: 40px; z-index: 2; pointer-events: none; opacity: 0.85; transition: opacity 0.3s ease; }
+.cafemadan-podcast-card.is-playing .cafemadan-podcast-card__waveform { opacity: 1; }
+.cafemadan-podcast-card__waveform svg { width: 100%; height: 100%; display: block; }
+.cafemadan-podcast-card__waveform line { transform-origin: center 20px; }
+.cafemadan-podcast-card.is-playing .cafemadan-podcast-card__waveform line { animation: cmWaveBar 0.7s ease-in-out infinite alternate; }
+.cafemadan-podcast-card.is-playing .cafemadan-podcast-card__waveform line:nth-child(odd) { animation-duration: 0.55s; }
+.cafemadan-podcast-card.is-playing .cafemadan-podcast-card__waveform line:nth-child(3n) { animation-duration: 0.85s; }
+.cafemadan-podcast-card.is-playing .cafemadan-podcast-card__waveform line:nth-child(4n) { animation-duration: 0.65s; }
+.cafemadan-podcast-card.is-playing .cafemadan-podcast-card__waveform line:nth-child(5n) { animation-duration: 0.75s; }
+@keyframes cmWaveBar { from { transform: scaleY(0.4); } to { transform: scaleY(1.4); } }
+
+.cafemadan-podcast-card__player { position: absolute; bottom: 0; right: 0; left: 0; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.85) 100%); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.cafemadan-podcast-card__play-btn { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--cm-orange); border: none; color: var(--cm-white); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.25s var(--cm-ease), background 0.25s ease, box-shadow 0.25s ease; box-shadow: 0 4px 14px rgba(242, 140, 40, 0.35); padding: 0; }
+.cafemadan-podcast-card__play-btn:hover { transform: scale(1.08); background: var(--cm-orange-hover); box-shadow: 0 6px 20px rgba(242, 140, 40, 0.45); }
+.cafemadan-podcast-card__play-btn:active { transform: scale(0.96); }
+.cafemadan-podcast-card__play-icon, .cafemadan-podcast-card__pause-icon { width: 14px; height: 14px; }
+
+.cafemadan-podcast-card__seek-wrapper { flex: 1; position: relative; height: 28px; display: flex; align-items: center; min-width: 0; }
+.cafemadan-podcast-card__seek-bar { position: absolute; right: 0; left: 0; height: 4px; background: rgba(255,255,255,0.18); border-radius: 4px; overflow: visible; cursor: pointer; transition: height 0.2s ease; }
+.cafemadan-podcast-card__seek-wrapper:hover .cafemadan-podcast-card__seek-bar { height: 6px; }
+.cafemadan-podcast-card__seek-progress { position: absolute; top: 0; right: 0; height: 100%; background: var(--cm-orange); border-radius: 4px; transition: width 0.1s linear; }
+.cafemadan-podcast-card__seek-thumb { position: absolute; top: 50%; transform: translate(50%, -50%); width: 12px; height: 12px; background: var(--cm-white); border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.4); opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; }
+.cafemadan-podcast-card__seek-wrapper:hover .cafemadan-podcast-card__seek-thumb { opacity: 1; }
+.cafemadan-podcast-card__seek-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; -webkit-appearance: none; appearance: none; margin: 0; z-index: 2; }
+.cafemadan-podcast-card__seek-input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: transparent; cursor: pointer; }
+.cafemadan-podcast-card__seek-input::-moz-range-thumb { width: 20px; height: 20px; background: transparent; border: none; cursor: pointer; }
+.cafemadan-podcast-card__time { flex-shrink: 0; font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.75); font-variant-numeric: tabular-nums; direction: ltr; white-space: nowrap; min-width: 72px; text-align: left; }
+
+.cafemadan-podcast-card__content { padding: 18px 18px 20px; }
+.cafemadan-podcast-card__title { font-size: 18px; font-weight: 700; color: var(--cm-text); line-height: 1.65; margin-bottom: 14px; }
+.cafemadan-podcast-card__meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cafemadan-podcast-card__date, .cafemadan-podcast-card__duration { font-size: 13px; font-weight: 400; color: var(--cm-text-muted); display: inline-flex; align-items: center; gap: 6px; }
+.cafemadan-podcast-card__icon { width: 14px; height: 14px; flex-shrink: 0; color: var(--cm-text-muted); }
+
+/* ============================================
+   PLATFORM LINKS — Creative
+   ============================================ */
+.cafemadan-podcast-card__platforms { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--cm-border); }
+.cafemadan-podcast-card__platforms-label { display: block; font-size: 11px; font-weight: 500; color: var(--cm-text-muted); margin-bottom: 10px; }
+.cafemadan-podcast-card__platforms-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.cm-platform {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--cm-bg);
+    border: 1px solid var(--cm-border);
+    color: var(--cm-text-soft);
+    text-decoration: none;
+    transition: all 0.3s var(--cm-ease);
+    overflow: visible;
+}
+.cm-platform svg { width: 18px; height: 18px; transition: transform 0.3s var(--cm-ease); }
+
+/* Creative hover effects per platform */
+.cm-platform::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+.cm-platform svg { position: relative; z-index: 1; }
+
+.cm-platform:hover {
+    transform: translateY(-3px) scale(1.05);
+    border-color: transparent;
+    color: var(--cm-white);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.cm-platform:hover svg { transform: scale(1.1); }
+
+.cm-platform--apple:hover { background: #000; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+.cm-platform--spotify:hover { background: #1DB954; box-shadow: 0 8px 20px rgba(29,185,84,0.3); }
+.cm-platform--youtube:hover { background: #FF0000; box-shadow: 0 8px 20px rgba(255,0,0,0.25); }
+.cm-platform--soundcloud:hover { background: #F3B300; box-shadow: 0 8px 20px rgba(255,85,0,0.25); }
+.cm-platform--castbox:hover { background: #7B68EE; box-shadow: 0 8px 20px rgba(123,104,238,0.25); }
+
+/* Tooltip */
+.cm-platform__tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--cm-white);
+    background: var(--cm-text);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s var(--cm-ease);
+    direction: ltr;
+}
+.cm-platform__tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--cm-text);
+}
+.cm-platform:hover .cm-platform__tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   VIEW ALL BUTTON
+   ============================================ */
+.cafemadan-podcast-all { max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: center; }
+.cafemadan-podcast-all__button { display: inline-flex; align-items: center; gap: 10px; font-family: var(--cm-font); font-size: 14px; font-weight: 500; color: var(--cm-text); background: transparent; border: 1px solid var(--cm-border-strong); border-radius: 6px; padding: 11px 26px; text-decoration: none; cursor: pointer; transition: border-color 0.28s var(--cm-ease), color 0.28s var(--cm-ease), background 0.28s var(--cm-ease); }
+.cafemadan-podcast-all__arrow { width: 16px; height: 16px; transition: transform 0.28s var(--cm-ease); color: var(--cm-text-soft); }
+.cafemadan-podcast-all__button:hover { border-color: var(--cm-orange); color: var(--cm-orange); background: var(--cm-orange-soft); }
+.cafemadan-podcast-all__button:hover .cafemadan-podcast-all__arrow { transform: translateX(-3px); color: var(--cm-orange); }
+
+/* ============================================
+   STICKY PLAYER — Advanced
+   ============================================ */
+.cm-sticky-player {
+    position: fixed; bottom: 0; right: 0; left: 0; z-index: 9999;
+    background: var(--sp-bg);
+    border-top: 1px solid var(--sp-border);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.25);
+    transform: translateY(100%);
+    transition: transform 0.4s var(--cm-ease);
+    direction: rtl;
+}
+.cm-sticky-player.is-visible { transform: translateY(0); }
+
+.cm-sticky-player__progress-track { position: relative; width: 100%; height: 4px; background: var(--sp-progress-bg); cursor: pointer; }
+.cm-sticky-player__progress-track:hover { height: 6px; }
+.cm-sticky-player__progress-fill { position: absolute; top: 0; right: 0; height: 100%; background: var(--cm-orange); transition: width 0.1s linear; pointer-events: none; }
+.cm-sticky-player__progress-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; -webkit-appearance: none; appearance: none; margin: 0; z-index: 2; }
+.cm-sticky-player__progress-input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; background: transparent; }
+.cm-sticky-player__progress-input::-moz-range-thumb { width: 14px; height: 14px; background: transparent; border: none; }
+
+.cm-sticky-player__inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 24px; height: var(--sp-height); max-width: 1440px; margin: 0 auto;
+}
+
+/* Info */
+.cm-sticky-player__info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; max-width: 320px; }
+.cm-sticky-player__cover-wrap { flex-shrink: 0; width: 52px; height: 52px; border-radius: 6px; overflow: hidden; background: #0A0A0A; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+.cm-sticky-player__cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cm-sticky-player__meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.cm-sticky-player__title { font-size: 14px; font-weight: 600; color: var(--sp-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+.cm-sticky-player__episode { font-size: 12px; font-weight: 400; color: var(--sp-text-muted); white-space: nowrap; }
+
+/* Center Controls */
+.cm-sticky-player__controls-center {
+    display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+}
+
+/* Speed Button */
+.cm-sticky-player__speed-wrap { position: relative; }
+.cm-sticky-player__speed-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 34px; padding: 0 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--sp-border);
+    border-radius: 8px;
+    color: var(--sp-text-soft);
+    font-family: var(--cm-font);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s var(--cm-ease);
+    white-space: nowrap;
+}
+.cm-sticky-player__speed-btn:hover { background: rgba(255,255,255,0.10); color: var(--sp-text); border-color: rgba(255,255,255,0.20); }
+.cm-sticky-player__speed-btn svg { width: 14px; height: 14px; }
+.cm-sticky-player__speed-value { direction: ltr; font-variant-numeric: tabular-nums; }
+
+/* Speed Dropdown */
+.cm-sticky-player__speed-dropdown {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: var(--sp-bg-elevated);
+    border: 1px solid var(--sp-border);
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 80px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s var(--cm-ease);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    z-index: 10;
+}
+.cm-sticky-player__speed-wrap.is-open .cm-sticky-player__speed-dropdown {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+.cm-sticky-player__speed-option {
+    font-family: var(--cm-font);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sp-text-soft);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    direction: ltr;
+}
+.cm-sticky-player__speed-option:hover { background: rgba(255,255,255,0.08); color: var(--sp-text); }
+.cm-sticky-player__speed-option--active { background: var(--cm-orange); color: var(--cm-white); }
+.cm-sticky-player__speed-option--active:hover { background: var(--cm-orange-hover); }
+
+/* Play/Pause */
+.cm-sticky-player__play-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--cm-orange); border: none; color: var(--sp-text);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.25s var(--cm-ease), background 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 14px rgba(242, 140, 40, 0.35);
+    padding: 0; flex-shrink: 0;
+}
+.cm-sticky-player__play-btn:hover { transform: scale(1.08); background: var(--cm-orange-hover); box-shadow: 0 6px 20px rgba(242, 140, 40, 0.45); }
+.cm-sticky-player__play-btn:active { transform: scale(0.95); }
+
+/* Volume */
+.cm-sticky-player__volume-wrap {
+    display: flex; align-items: center; gap: 8px;
+}
+.cm-sticky-player__volume-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: transparent; border: 1px solid var(--sp-border);
+    color: var(--sp-text-soft);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s var(--cm-ease);
+    padding: 0; flex-shrink: 0;
+}
+.cm-sticky-player__volume-btn:hover { background: rgba(255,255,255,0.08); color: var(--sp-text); border-color: rgba(255,255,255,0.20); }
+.cm-volume-icon { width: 18px; height: 18px; }
+
+.cm-sticky-player__volume-slider-wrap {
+    width: 80px; height: 28px; position: relative; display: flex; align-items: center;
+}
+.cm-sticky-player__volume-track {
+    position: absolute; right: 0; left: 0; height: 4px;
+    background: rgba(255,255,255,0.15); border-radius: 4px;
+    overflow: hidden;
+}
+.cm-sticky-player__volume-fill {
+    position: absolute; top: 0; right: 0; height: 100%;
+    background: var(--cm-orange); border-radius: 4px;
+    transition: width 0.1s linear;
+}
+.cm-sticky-player__volume-input {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer;
+    -webkit-appearance: none; appearance: none; margin: 0; z-index: 2;
+}
+.cm-sticky-player__volume-input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: transparent; }
+.cm-sticky-player__volume-input::-moz-range-thumb { width: 16px; height: 16px; background: transparent; border: none; }
+
+/* Right Controls */
+.cm-sticky-player__controls-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.cm-sticky-player__time { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--sp-text-soft); font-variant-numeric: tabular-nums; direction: ltr; white-space: nowrap; }
+.cm-sticky-player__time-sep { color: var(--sp-text-muted); }
+
+.cm-sticky-player__close {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: transparent; border: 1px solid var(--sp-border);
+    color: var(--sp-text-soft);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s var(--cm-ease);
+    padding: 0; flex-shrink: 0;
+}
+.cm-sticky-player__close:hover { background: rgba(255,255,255,0.08); color: var(--sp-text); border-color: rgba(255,255,255,0.20); }
+
+.cm-sticky-player-spacer { height: var(--sp-height); width: 100%; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+    .cafemadan-podcast-section { padding: 56px 0 48px; padding-bottom: calc(48px + var(--sp-height)); }
+    .cafemadan-podcast-header, .cafemadan-podcast-grid, .cafemadan-podcast-all { padding: 0 24px; }
+    .cafemadan-podcast-grid { gap: 16px; }
+    .cafemadan-podcast-header__title { font-size: 30px; }
+    .cafemadan-podcast-card__title { font-size: 17px; }
+    .cm-sticky-player__inner { padding: 0 20px; }
+    .cm-sticky-player__info { max-width: 280px; }
+    .cm-sticky-player__title { font-size: 13px; }
+    .cm-sticky-player__volume-slider-wrap { width: 60px; }
+}
+
+@media (max-width: 768px) {
+    .cafemadan-podcast-section { padding: 48px 0 40px; padding-bottom: calc(40px + var(--sp-height)); }
+    .cafemadan-podcast-header, .cafemadan-podcast-grid, .cafemadan-podcast-all { padding: 0 20px; }
+    .cafemadan-podcast-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .cafemadan-podcast-header__title { font-size: 28px; }
+    .cm-sticky-player__inner { padding: 0 16px; gap: 12px; }
+    .cm-sticky-player__info { max-width: 220px; }
+    .cm-sticky-player__cover-wrap { width: 46px; height: 46px; }
+    .cm-sticky-player__title { font-size: 13px; }
+    .cm-sticky-player__episode { font-size: 11px; }
+    .cm-sticky-player__play-btn { width: 40px; height: 40px; }
+    .cm-sticky-player__volume-slider-wrap { width: 50px; }
+    .cm-sticky-player__time { font-size: 11px; }
+}
+
+@media (max-width: 480px) {
+    .cafemadan-podcast-section { padding: 40px 0 32px; padding-bottom: calc(32px + var(--sp-height-mobile)); }
+    .cafemadan-podcast-header, .cafemadan-podcast-grid, .cafemadan-podcast-all { padding: 0 16px; }
+    .cafemadan-podcast-grid { grid-template-columns: 1fr; gap: 16px; }
+    .cafemadan-podcast-header__title { font-size: 26px; }
+    .cafemadan-podcast-card__title { font-size: 16px; }
+    .cafemadan-podcast-card__content { padding: 14px 14px 16px; }
+    .cafemadan-podcast-card__episode-number { font-size: 20px; }
+    .cafemadan-podcast-all__button { width: 100%; justify-content: center; }
+    .cafemadan-podcast-card__time { font-size: 10px; min-width: 58px; }
+    .cafemadan-podcast-card__platforms-list { gap: 6px; }
+    .cm-platform { width: 36px; height: 36px; }
+    .cm-platform svg { width: 16px; height: 16px; }
+
+    /* Sticky player mobile — two rows */
+    :root { --sp-height: var(--sp-height-mobile); }
+
+    .cm-sticky-player__inner {
+        flex-wrap: wrap; height: auto; padding: 10px 14px 12px; gap: 10px;
+    }
+    .cm-sticky-player__info { max-width: calc(100% - 50px); flex: 1; }
+    .cm-sticky-player__cover-wrap { width: 44px; height: 44px; border-radius: 5px; }
+    .cm-sticky-player__title { font-size: 13px; }
+    .cm-sticky-player__episode { font-size: 11px; }
+
+    .cm-sticky-player__controls-center {
+        order: 3; width: 100%; justify-content: space-between;
+        padding-top: 8px; border-top: 1px solid var(--sp-border);
+    }
+    .cm-sticky-player__play-btn { width: 42px; height: 42px; }
+    .cm-sticky-player__volume-slider-wrap { width: 70px; }
+    .cm-sticky-player__time { font-size: 11px; }
+
+    .cm-sticky-player__controls-right { gap: 10px; }
+    .cm-sticky-player__close { width: 34px; height: 34px; }
+    .cm-sticky-player__close svg { width: 14px; height: 14px; }
+
+    /* Speed dropdown mobile */
+    .cm-sticky-player__speed-dropdown {
+        left: auto; right: 0; transform: translateY(4px);
+    }
+    .cm-sticky-player__speed-wrap.is-open .cm-sticky-player__speed-dropdown {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 360px) {
+    .cafemadan-podcast-header__title { font-size: 24px; }
+    .cafemadan-podcast-card__player { gap: 6px; padding: 7px 8px; }
+    .cafemadan-podcast-card__play-btn { width: 30px; height: 30px; }
+    .cafemadan-podcast-card__time { font-size: 9px; min-width: 52px; }
+    .cm-sticky-player__cover-wrap { width: 40px; height: 40px; }
+    .cm-sticky-player__title { font-size: 12px; }
+    .cm-sticky-player__episode { font-size: 10px; }
+    .cm-sticky-player__play-btn { width: 38px; height: 38px; }
+    .cm-sticky-player__volume-slider-wrap { width: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cafemadan-podcast-card, .cafemadan-podcast-card__image, .cafemadan-podcast-card__play-btn, .cafemadan-podcast-all__button, .cafemadan-podcast-all__arrow, .cm-platform, .cm-platform svg, .cm-platform__tooltip, .cm-sticky-player, .cm-sticky-player__play-btn, .cm-sticky-player__close, .cm-sticky-player__speed-btn, .cm-sticky-player__speed-dropdown, .cm-sticky-player__volume-btn { transition: none !important; }
+    .cafemadan-podcast-card__waveform line { animation: none !important; }
+}
+
+
+
+.cm-sticky-player {
+    position: fixed !important;
+    z-index: 2147483647 !important;
+    pointer-events: auto !important;
+}
+
+.cm-sticky-player * {
+    pointer-events: auto;
+}
+
+
+
+.cm-hero {
+    pointer-events: none !important;
+}
+
+
+/* ============================================
+   STICKY PLAYER VISIBILITY
+   ============================================ */
+
+/* Sticky player: hidden until podcast is played */
+.cm-sticky-player {
+    display: none !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 2147483647 !important;
+}
+
+.cm-sticky-player.is-visible {
+    display: block !important;
+}
+
+.cm-sticky-player * {
+    pointer-events: auto;
+}
+
+
+/* =====================================================
+   Podcast Cards - Fully Responsive
+   ===================================================== */
+
+/* Grid Container */
+#podcastGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    width: 100%;
+}
+
+/* Card Base */
+.cafemadan-podcast-card {
+    background: #0a0a0a !important;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.cafemadan-podcast-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    border-color: rgba(243, 179, 0, 0.35);
+}
+
+/* Media Section */
+.cafemadan-podcast-card__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #111;
+}
+
+.cafemadan-podcast-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.cafemadan-podcast-card:hover .cafemadan-podcast-card__image {
+    transform: scale(1.05);
+}
+
+.cafemadan-podcast-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.3) 50%,
+        rgba(0, 0, 0, 0.15) 100%
+    );
+    pointer-events: none;
+}
+
+/* Top Labels */
+.cafemadan-podcast-card__top-labels {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    left: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+}
+
+.cafemadan-podcast-card__episode {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    padding: 5px 12px;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+.cafemadan-podcast-card__episode-number {
+    color: #F3B300;
+    font-weight: 700;
+}
+
+.cafemadan-podcast-card__brand {
+    background: rgba(243, 179, 0, 0.9);
+    color: #111;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 30px;
+}
+
+/* Waveform */
+.cafemadan-podcast-card__waveform {
+    position: absolute;
+    bottom: 70px;
+    left: 16px;
+    right: 16px;
+    opacity: 0.7;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.cafemadan-podcast-card__waveform svg {
+    width: 100%;
+    height: 36px;
+}
+
+/* Player */
+.cafemadan-podcast-card__player {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 6;
+}
+
+.cafemadan-podcast-card__play-btn {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #F3B300;
+    border: none;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.cafemadan-podcast-card__play-btn:hover {
+    background: #ffc933;
+    transform: scale(1.08);
+}
+
+.cafemadan-podcast-card__play-icon,
+.cafemadan-podcast-card__pause-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.cafemadan-podcast-card__seek-wrapper {
+    flex: 1;
+    position: relative;
+    height: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.cafemadan-podcast-card__seek-bar {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    overflow: visible;
+}
+
+.cafemadan-podcast-card__seek-progress {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    background: #F3B300;
+    border-radius: 10px;
+    transition: width 0.1s linear;
+}
+
+.cafemadan-podcast-card__seek-thumb {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    background: #F3B300;
+    border-radius: 50%;
+    transform: translate(50%, -50%);
+    box-shadow: 0 0 0 3px rgba(243, 179, 0, 0.3);
+}
+
+.cafemadan-podcast-card__seek-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+}
+
+.cafemadan-podcast-card__time {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.78rem;
+    white-space: nowrap;
+    min-width: 70px;
+    text-align: left;
+}
+
+/* Content */
+.cafemadan-podcast-card__content {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.cafemadan-podcast-card__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff !important;
+    line-height: 1.5;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cafemadan-podcast-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cafemadan-podcast-card__date,
+.cafemadan-podcast-card__duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #999 !important;
+}
+
+.cafemadan-podcast-card__icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Platforms */
+.cafemadan-podcast-card__platforms {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.cafemadan-podcast-card__platforms-label {
+    font-size: 0.82rem;
+    color: #888 !important;
+}
+
+.cafemadan-podcast-card__platforms-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cm-platform {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ccc;
+    transition: all 0.25s ease;
+    position: relative;
+    text-decoration: none;
+}
+
+.cm-platform:hover {
+    background: #F3B300;
+    color: #111;
+    border-color: #F3B300;
+    transform: translateY(-2px);
+}
+
+.cm-platform__icon {
+    width: 16px;
+    height: 16px;
+}
+
+.cm-platform__tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.cm-platform:hover .cm-platform__tooltip {
+    opacity: 1;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+    #podcastGrid {
+        gap: 22px;
+    }
+
+    .cafemadan-podcast-card__title {
+        font-size: 1.08rem;
+    }
+    
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    #podcastGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .cafemadan-podcast-card__media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .cafemadan-podcast-card__play-btn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    #podcastGrid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .cafemadan-podcast-card__media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .cafemadan-podcast-card__top-labels {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+    }
+
+    .cafemadan-podcast-card__episode,
+    .cafemadan-podcast-card__brand {
+        font-size: 0.78rem;
+        padding: 4px 10px;
+    }
+
+    .cafemadan-podcast-card__player {
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        gap: 10px;
+    }
+
+    .cafemadan-podcast-card__play-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .cafemadan-podcast-card__time {
+        font-size: 0.72rem;
+        min-width: 65px;
+    }
+
+    .cafemadan-podcast-card__content {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .cafemadan-podcast-card__title {
+        font-size: 1.05rem;
+    }
+
+    .cafemadan-podcast-card__meta {
+        gap: 14px;
+    }
+
+    .cafemadan-podcast-card__date,
+    .cafemadan-podcast-card__duration {
+        font-size: 0.8rem;
+    }
+
+    .cafemadan-podcast-card__waveform {
+        bottom: 62px;
+    }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+    #podcastGrid {
+        gap: 16px;
+    }
+
+    .cafemadan-podcast-card {
+        border-radius: 14px;
+    }
+
+    .cafemadan-podcast-card__media {
+        aspect-ratio: 16 / 10;
+    }
+
+    .cafemadan-podcast-card__play-btn {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .cafemadan-podcast-card__play-icon,
+    .cafemadan-podcast-card__pause-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .cafemadan-podcast-card__time {
+        font-size: 0.7rem;
+        min-width: 60px;
+    }
+
+    .cafemadan-podcast-card__title {
+        font-size: 1rem;
+    }
+
+    .cafemadan-podcast-card__content {
+        padding: 14px;
+    }
+
+    .cm-platform {
+        width: 30px;
+        height: 30px;
+    }
+
+    .cm-platform__icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .cafemadan-podcast-card__platforms-label {
+        font-size: 0.78rem;
+    }
+}
+
+/* Very Small */
+@media (max-width: 360px) {
+    .cafemadan-podcast-card__title {
+        font-size: 0.95rem;
+    }
+
+    .cafemadan-podcast-card__player {
+        gap: 8px;
+    }
+
+    .cafemadan-podcast-card__time {
+        display: none; /* در گوشی خیلی کوچک زمان را مخفی می‌کند تا جا باز شود */
+    }
+}
+
+/* ===== Podcast Section - Fix Overlap ===== */
+.cafemadan-podcast-section {
+    background: #1A1A1A !important;
+    padding: 80px 5% 70px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    clear: both;
+}
+
+/* هدر */
+.cafemadan-podcast-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.cafemadan-podcast-header__accent {
+    width: 60px;
+    height: 3px;
+    background: #F3B300;
+    margin: 0 auto 18px;
+    border-radius: 2px;
+}
+
+.cafemadan-podcast-header__title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #fff !important;
+    margin-bottom: 12px;
+}
+
+.cafemadan-podcast-header__subtitle {
+    font-size: 1.1rem;
+    color: #999 !important;
+}
+
+/* گرید */
+.cafemadan-podcast-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1400px;
+    margin: 0 auto 50px;
+    width: 100%;
+}
+
+/* دکمه مشاهده همه */
+.cafemadan-podcast-all {
+    text-align: center;
+    margin-top: 10px;
+    padding-bottom: 10px;
+}
+
+.cafemadan-podcast-all__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #F3B300;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 12px 24px;
+    border-radius: 50px;
+}
+
+.cafemadan-podcast-all__button:hover {
+    background: rgba(243, 179, 0, 0.1);
+    border-color: #F3B300;
+    gap: 14px;
+}
+
+.cafemadan-podcast-all__arrow {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s ease;
+}
+
+.cafemadan-podcast-all__button:hover .cafemadan-podcast-all__arrow {
+    transform: translateX(-4px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+    .cafemadan-podcast-section {
+        padding: 70px 4% 60px;
+    }
+
+    .cafemadan-podcast-grid {
+        gap: 22px;
+    }
+}
+
+@media (max-width: 992px) {
+    .cafemadan-podcast-section {
+        padding: 60px 4% 50px;
+    }
+
+    .cafemadan-podcast-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .cafemadan-podcast-header__title {
+        font-size: 2rem;
+    }
+
+    .cafemadan-podcast-header {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cafemadan-podcast-section {
+        padding: 50px 4% 45px;
+    }
+
+    .cafemadan-podcast-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        gap: 18px;
+        margin-bottom: 35px;
+    }
+
+    .cafemadan-podcast-header__title {
+        font-size: 1.75rem;
+    }
+
+    .cafemadan-podcast-header__subtitle {
+        font-size: 1rem;
+    }
+
+    .cafemadan-podcast-header {
+        margin-bottom: 35px;
+    }
+
+    .cafemadan-podcast-all__button {
+        font-size: 1rem;
+        padding: 11px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cafemadan-podcast-section {
+        padding: 40px 4% 40px;
+        height: 85rem !important;
+    }
+
+    .cafemadan-podcast-header__title {
+        font-size: 1.55rem;
+    }
+
+    .cafemadan-podcast-grid {
+        margin-bottom: 30px;
+    }
+
+    .cafemadan-podcast-all__button{
+        border: none;
+        margin-top: 2rem;
+    }
+}
+
+
+
+.cafemadan-podcast-header {
+    text-align: right;
+    direction: rtl;
+    margin-bottom: 50px;
+    padding-right: 0;
+}
+
+.cafemadan-podcast-header__accent {
+    width: 60px;
+    height: 3px;
+    background: #F3B300;
+    border-radius: 2px;
+    margin: 0 0 18px 0;   /* سمت راست */
+}
+
+.cafemadan-podcast-header__title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #fff !important;
+    margin-bottom: 12px;
+    text-align: right;
+}
+
+.cafemadan-podcast-header__subtitle {
+    font-size: 1.1rem;
+    color: #999 !important;
+    text-align: right;
+}
+
+
+

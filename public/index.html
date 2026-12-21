@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+          <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/bot.css">
+
+        <script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="icon" type="image/png" href="/images/Asset 1.png">
+
+    <title>کافه معدن</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<style>
+    /* =========================================
+   PROCESS SECTION
+========================================= */
+
+.mine {
+    width: 100%;
+    min-height: 400px;
+    height: 400px;
+
+    background: #000;
+
+    direction: ltr;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+
+/* کانتینر اصلی */
+
+.mine .card {
+    width: min(1500px, calc(100% - 80px));
+    height: 100%;
+
+    display: grid;
+
+    grid-template-columns: 250px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 35px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.eco-header {
+    direction: rtl;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    height: 100%;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+.eco-label {
+    color: #FAB900 !important;
+
+    font-size: 18px !important;
+
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+
+.eco-title {
+    color: #f1f1f1;
+
+    font-size: clamp(24px, 2vw, 34px);
+
+    line-height: 1.5;
+
+    margin: 0 0 12px;
+
+    font-weight: 700;
+}
+
+
+.eco-desc {
+    color: #f1f1f1;
+
+    font-size: 16px !important;
+
+    margin: 0 0 8px !important;
+
+    line-height: 1.8;
+}
+
+
+.eco2-desc {
+    color: #f1f1f1;
+
+    opacity: .8;
+
+    font-size: 16px;
+
+    margin: 0 0 20px;
+
+    line-height: 1.8;
+}
+
+
+.eco-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    width: fit-content;
+
+    color: #f1f1f1;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    transition: .25s ease;
+}
+
+
+.eco-btn:hover {
+    color: #FAB900;
+}
+
+
+/* =========================================
+   PROCESS FLOW
+========================================= */
+
+.cardinfo {
+    width: 100% !important;
+    height: 100% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    direction: ltr !important;
+
+    min-width: 0 !important;
+
+    box-sizing: border-box !important;
+
+    padding-left: 8rem !important;
+}
+
+
+/* =========================================
+   BOX
+========================================= */
+
+.boxxx {
+    width: 125px;
+    min-width: 125px;
+
+    height: 240px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    box-sizing: border-box;
+
+    
+}
+
+
+/* دایره */
+
+.bord {
+    width: 85px;
+    height: 85px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #FAB900;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.bord i {
+    font-size: 32px;
+
+    color: #f1f1f1;
+
+    line-height: 1;
+}
+
+
+/* عنوان */
+
+.boxxx > span {
+    color: #f1f1f1;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    margin-top: 20px;
+
+    margin-bottom: 4px;
+
+    white-space: nowrap;
+}
+
+
+/* توضیحات */
+
+.boxxx > p {
+    color: #999;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin: 0;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   ARROWS
+========================================= */
+
+.process-arrow {
+    color: #f1f1f1;
+
+    font-size: 25px;
+
+    flex-shrink: 1;
+
+    margin: 0 5px;
+
+    position: static !important;
+}
+
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1600px) {
+
+    .mine .card {
+        width: calc(100% - 50px);
+
+        grid-template-columns: 230px minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .boxxx {
+        width: 110px;
+        min-width: 110px;
+    }
+
+    .bord {
+        width: 80px;
+        height: 80px;
+    }
+
+    .bord i {
+        font-size: 30px;
+    }
+
+    .boxxx > span {
+        font-size: 17px;
+    }
+
+    .boxxx > p {
+        font-size: 12px;
+    }
+
+    .process-arrow {
+        font-size: 21px;
+        margin: 0 2px;
+    }
+}
+
+
+/* =========================================
+   SMALL LAPTOP
+========================================= */
+
+@media (max-width: 1400px) {
+
+    .mine .card {
+        width: calc(100% - 35px);
+
+        grid-template-columns: 210px minmax(0, 1fr);
+
+        gap: 15px;
+    }
+
+    .boxxx {
+        width: 100px;
+        min-width: 100px;
+    }
+
+    .bord {
+        width: 75px;
+        height: 75px;
+    }
+
+    .bord i {
+        font-size: 27px;
+    }
+
+    .boxxx > span {
+        font-size: 16px;
+    }
+
+    .boxxx > p {
+        font-size: 11px;
+    }
+
+    .process-arrow {
+        font-size: 18px;
+    }
+
+    .eco-title {
+        font-size: 26px;
+    }
+}
+</style>
+
+<body>
+        <nav class="navbar" id="navbar">
+
+            
+        <div class="navbar-overlay"></div>
+        <div class="container nav-container">
+
+
+            <button class="hamburger" id="hamburger" aria-label="منو">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            
+            <!-- Logo Section -->
+            <div class="nav-logo">
+                <div class="logo-wrapper">
+                    <div style="position: relative;top: .3rem;">
+                        <img src="/images/Asset 1.png" style="object-fit: cover;width: 50px;height: 70px;" alt="">
+                        
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-fa">کافه معدن</span>
+                        <span class="logo-en">CAFE MADAN</span>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="#home" style="font-size: 1.2rem;" class="nav-link active">
+                        <span class="link-text">خانه</span>
+                        <span class="link-underline"></span>
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="/cafemadan/a0112233-5566-43ab-c101-101010101010/khadamat" style="font-size: 1.2rem;" class="nav-link">
+                        <span class="link-text">خدمات</span>
+                        <span class="link-underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/cafemadan/b1223344-6677-44bc-d202-202020202020/articels" style="font-size: 1.2rem;" class="nav-link">
+                        <span class="link-text">مقالات</span>
+                        <span class="link-underline"></span>
+                    </a>
+                </li>
+               
+                <li class="nav-item">
+                    <a href="/cafemadan/c2334455-7788-45cd-e303-303030303030/aboutus" style="font-size: 1.2rem;" class="nav-link">
+                        <span class="link-text">درباره ما</span>
+                        <span class="link-underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/cafemadan/d3445566-8899-46de-f404-404040404040/call" style="font-size: 1.2rem;" class="nav-link">
+                        <span class="link-text">تماس با ما</span>
+                        <span class="link-underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/cafemadan/e4556677-9900-47ef-a505-505050505050/storyus" style="font-size: 1.2rem;" class="nav-link">
+                        <span class="link-text">داستان ما</span>
+                        <span class="link-underline"></span>
+                    </a>
+                </li>
+                                <li class="nav-item">
+                    <a href="/cafemadan/vf902156-6677-62ef-a309-8765689349380/pocast" style="font-size: 1.2rem;" class="nav-link">
+                        <span class="link-text">خبر نامه</span>
+                        <span class="link-underline"></span>
+                    </a>
+                </li>
+                
+                    <li class="nav-item">
+                    <a href="/cafemadan/krghiro-4455-152ef-a1009-9484967402580/video" style="font-size: 1.2rem;" class="nav-link">
+                        <span class="link-text">ویدیوها</span>
+                        <span class="link-underline"></span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Action Buttons -->
+            <div class="nav-actions">
+                
+               
+
+
+                <!-- Profile Button Component (Scoped) -->
+  <div id="profile-container" class="profile-container">
+    <button
+      type="button"
+      class="profile-button"
+      id="profile-button"
+      aria-label="حساب کاربری محمد رضایی"
+    >
+      <!-- Avatar with Initials -->
+      <span class="profile-avatar" aria-hidden="true">
+        <span class="profile-initials" id="profile-initials">م.ر</span>
+        <span class="profile-status" aria-hidden="true"></span>
+      </span>
+
+      <!-- Accent Divider (Industrial touch) -->
+      <span class="profile-divider" aria-hidden="true"></span>
+
+      <!-- User Name -->
+      <span class="profile-name" id="display-name"></span>
+      <span class="profile-LastName" id="display-LastName"></span>
+    </button>
+  </div>
+
+
+
+                 <a href="/cafemadan/p45596s87-9999-48ef-a606-707070707070/login" id="vorodbtn" class="relative inline-flex items-center justify-center p-4 px-6 py-3 overflow-hidden font-medium text-yellow-600 transition duration-300 ease-out border-2 border-yellow-500 rounded-full shadow-md group">
+        <span class="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-yellow-500 group-hover:translate-x-0 ease">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+        </span>
+        <span class="absolute flex items-center justify-center w-full h-full text-yellow-500 transition-all duration-300 transform group-hover:translate-x-full ease">ورود</span>
+        <span class="relative invisible">Button Text</span>
+    </a>
+            </div>
+        </div>
+
+        
+    </nav>
+
+   <div class="market-marquee">
+    <div class="marquee-track">
+
+        <span data-metal="gold">🟡 قیمت طلا: در حال بروزرسانی</span>
+        <span data-metal="silver">⚪ قیمت نقره: در حال بروزرسانی</span>
+        <span data-metal="platinum">💎 قیمت پلاتین: در حال بروزرسانی</span>
+        <span data-metal="palladium">🔘 قیمت پالادیوم: در حال بروزرسانی</span>
+        <span data-metal="copper">🟠 قیمت مس: در حال بروزرسانی</span>
+
+        <!-- تکرار برای حرکت پیوسته مارکیو -->
+
+        <span data-metal="gold">🟡 قیمت طلا: در حال بروزرسانی</span>
+        <span data-metal="silver">⚪ قیمت نقره: در حال بروزرسانی</span>
+        <span data-metal="platinum">💎 قیمت پلاتین: در حال بروزرسانی</span>
+        <span data-metal="palladium">🔘 قیمت پالادیوم: در حال بروزرسانی</span>
+        <span data-metal="copper">🟠 قیمت مس: در حال بروزرسانی</span>
+
+    </div>
+</div>
+
+
+    <section class="home" style="background: url('/images/تغیر\ سایز\ داده\ شدخ.jpg') no-repeat;    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    background-position: center;
+    background-size: cover;">
+    <div class="content">
+        <h3>کافه معدن</h3>
+        <span style="color: #FAB900 !important;">MINING INTELLIGENCE PLATFORM</span>
+        <p>ما با بهره گیری از دانش فنی و فناوری های نوین و تیمی مجرب  به دنبال         .</p>       <p style="display: flex;justify-content: right;">  توسعه پایدار و خلق ارزش در صنعت معدن هستیم.</p>
+        <a href="#ecosystem" class="btn" style="background-color: #FAB900
+;border: none;">خدمات و شرکت‌های تابعه</a>
+    </div>
+
+    <!-- ✅ بخش آمار - دقیقاً مثل تصویر -->
+    <!--div class="hero-stats" style="padding-bottom: 2.9rem;">
+        <div class="hero-stat-card">
+            <div class="stat-top">
+                <span style="color: #FAB900;" class="stat-number" data-target="15">0</span>
+                <span class="stat-plus" style="color: #FAB900 !important;">+</span>
+            </div>
+            <div class="stat-bottom">
+                <div class="stat-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: #FAB900 !important;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                </div>
+                <p style="font-size: 1.2rem;">سال تجربه<br>در صنعت معدن</p>
+            </div>
+        </div>
+
+        <div class="hero-stat-card">
+            <div class="stat-top">
+                <span style="color: #FAB900;" class="stat-number" data-target="24">0</span>
+                <span class="stat-plus"></span>
+            </div>
+            <div class="stat-bottom">
+                <div class="stat-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: #FAB900 !important;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                    </svg>
+                </div>
+                <p style="font-size: 1.2rem;">پروژه فعال<br>در سراسر کشور</p>
+            </div>
+        </div>
+
+        <div class="hero-stat-card">
+            <div class="stat-top">
+                <span style="color: #FAB900;" class="stat-number" data-target="48">0</span>
+                <span class="stat-plus" style="color: #FAB900;">M+</span>
+            </div>
+            <div class="stat-bottom">
+                <div class="stat-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: #FAB900 !important;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                </div>
+                <p style="font-size: 1.2rem;">تن ذخایر شناسایی شده<br>در پهنه‌های معدنی</p>
+            </div>
+        </div>
+
+        <div class="hero-stat-card">
+            <div class="stat-top">
+                <span style="color: #FAB900;" class="stat-number" data-target="350">0</span>
+                <span class="stat-plus">+</span>
+            </div>
+            <div class="stat-bottom">
+                <div class="stat-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: #FAB900 !important;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </div>
+                <p style="font-size: 1.2rem;">نیروی متخصص<br>و متعهد</p>
+            </div>
+        </div>
+    </div-->
+</section>
+
+
+
+    <section class="ecosystem-section" id="ecosystem" style="direction: ltr;height: 445px;padding-right: 20rem;">
+        <!-- Topographic Pattern Background -->
+        <div class="topo-pattern">
+            <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,100 Q200,50 400,150 T800,100 T1200,200" fill="none" stroke="rgba(244,180,0,0.06)" stroke-width="1"/>
+                <path d="M0,150 Q250,100 450,200 T850,150 T1200,250" fill="none" stroke="rgba(244,180,0,0.05)" stroke-width="1"/>
+                <path d="M0,200 Q300,150 500,250 T900,200 T1200,300" fill="none" stroke="rgba(244,180,0,0.05)" stroke-width="1"/>
+                <path d="M0,250 Q350,200 550,300 T950,250 T1200,350" fill="none" stroke="rgba(244,180,0,0.04)" stroke-width="1"/>
+                <path d="M0,300 Q400,250 600,350 T1000,300 T1200,400" fill="none" stroke="rgba(244,180,0,0.04)" stroke-width="1"/>
+                <path d="M0,350 Q450,300 650,400 T1050,350 T1200,450" fill="none" stroke="rgba(244,180,0,0.03)" stroke-width="1"/>
+                <path d="M0,400 Q500,350 700,450 T1100,400 T1200,500" fill="none" stroke="rgba(244,180,0,0.03)" stroke-width="1"/>
+                <path d="M0,450 Q550,400 750,500 T1150,450 T1200,550" fill="none" stroke="rgba(244,180,0,0.02)" stroke-width="1"/>
+                <path d="M0,500 Q600,450 800,550 T1200,600" fill="none" stroke="rgba(244,180,0,0.02)" stroke-width="1"/>
+                <path d="M0,550 Q650,500 850,600 T1200,650" fill="none" stroke="rgba(244,180,0,0.015)" stroke-width="1"/>
+                <path d="M0,600 Q700,550 900,650 T1200,700" fill="none" stroke="rgba(244,180,0,0.01)" stroke-width="1"/>
+                <path d="M0,650 Q750,600 950,700 T1200,750" fill="none" stroke="rgba(244,180,0,0.01)" stroke-width="1"/>
+                <path d="M0,700 Q800,650 1000,750 T1200,800" fill="none" stroke="rgba(244,180,0,0.008)" stroke-width="1"/>
+                <path d="M0,750 Q850,700 1050,800" fill="none" stroke="rgba(244,180,0,0.005)" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <div class="eco-wrapper">
+            <!-- Left Side: Header -->
+            <div class="eco-header" style="margin-bottom: 2.3rem;">
+                <span class="eco-label" style="color: #FAB900 !important;font-size: 1.2rem !important; ">OUR ECOSYSTEM</span>
+                <h2 class="eco-title">
+                    شرکت های<br>
+                   زیر تابع
+                </h2>
+                <p class="eco-desc">
+                    چهار بازوی اصلی کافه معدن برای توسعه
+                                     <p class="eco-desc2">                     کسب‌وکارهای معدنی ایران</p>
+                </p>
+                <a href="#" style="font-size: 1.1rem;" class="eco-btn">
+                    <span>مشاهده همه</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <!-- Right Side: Cards Grid -->
+            <div class="eco-cards-grid">
+                <!-- Card 01 -->
+                <div class="eco-card" data-index="1">
+                    <div class="card-header">
+                        <div class="card-arrow-icon">
+                            
+                        </div>
+                        <span class="card-num" style="color: #FAB900 !important;">01</span>
+                    </div>
+                                            <!--div style="display: flex;align-items: center;justify-content: center;position: absolute;left: 22rem;">
+                                                <img style="width: 8rem;height: 16rem;position: relative;bottom: 5rem;" src="lars-portjanow-Q7Qz1JkjHqQ-unsplash.jpg" alt="">
+                        </div-->
+                    <div class="card-body">
+
+    <div class="card-icon">
+        <img src="/images/لوگوی-معدن-آکادمی.webp" alt="" style="border-radius: .8rem;">
+    </div>
+
+    <div class="card-content">
+        <h3 class="card-title">معدن آکادمی</h3>
+
+        <div style="justify-content: center;align-items: center;width: 100%;text-align: center;">
+            <p class="card-desc">
+            آموزش تخصصی، دوره‌های آنلاین
+        </p>
+
+        <p class="card-desc2">
+            و کارگاه‌های عملی
+        </p>
+        </div>
+
+        <a href="https://www.instagram.com/madan.academy/">
+            مشاهده
+        </a>
+    </div>
+
+</div>
+                    <div class="card-border-glow"></div>
+                </div>
+
+                <!-- Card 02 -->
+                <div class="eco-card" data-index="2">
+                    <div class="card-header">
+                        <div class="card-arrow-icon">
+                            
+                        </div>
+                        <span class="card-num" style="color: #FAB900 !important;">02</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon" style="position: relative;bottom: 2rem;left: 1rem;">
+                            <img src="/images/لوگوی-معدن-داد.webp" alt="" style="width: 6rem;border-radius: 1rem;margin-top: 1rem;">
+                        </div>
+                        <div style="position: relative;bottom: 7rem;left: 7rem;"">
+                            <h3 class="card-title">معدن داد</h3>
+                         <div style="justify-content: center;align-items: center;width: 100%;text-align: center;">
+            <p class="card-desc">
+            آموزش تخصصی، دوره‌های آنلاین
+        </p>
+
+        <p class="card-desc2">
+            و کارگاه‌های عملی
+        </p>
+        </div>
+                        <a href="https://www.instagram.com/madan.daad/" style="font-size: 20px;position: relative;left: 16rem;font-size: 15px;text-decoration: none;color: #FAB900 !important;">مشاهده</a>
+                        </div>
+                    </div>
+                    <div class="card-border-glow"></div>
+                </div>
+
+                <!-- Card 03 -->
+                <div class="eco-card" data-index="3">
+                    <div class="card-header">
+                        <div class="card-arrow-icon">
+                            
+                        </div>
+                        <span class="card-num" style="color: #FAB900 !important;">03</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon" style="position: relative;bottom: 2rem;left: 1rem;">
+                            <img src="/images/لوگوی-معدن-ادز.webp" alt="" style="width: 6rem;border-radius: 1rem;margin-top: 1rem;">
+                        </div>
+                        <div style="position: relative;bottom: 7rem;left: 7rem;">
+                            <h3 class="card-title">معدن ادز</h3>
+                         <div style="justify-content: center;align-items: center;width: 100%;text-align: center;">
+            <p class="card-desc">
+            آموزش تخصصی، دوره‌های آنلاین
+        </p>
+
+        <p class="card-desc2">
+            و کارگاه‌های عملی
+        </p>
+        </div>
+                        <a href="https://www.instagram.com/madan_ads/" style="font-size: 20px;position: relative;left: 16rem;font-size: 15px;text-decoration: none;color: #FAB900;">مشاهده</a>
+                        </div>
+                    </div>
+                    <div class="card-border-glow"></div>
+                </div>
+
+                <!-- Card 04 - with image background -->
+                <div class="eco-card eco-card-image" data-index="4">
+                    <div class="card-image-bg"></div>
+                    <div class="card-image-overlay"></div>
+                    <div class="card-header">
+                        <div class="card-arrow-icon">
+                           
+                        </div>
+                        <span class="card-num" style="color: #FAB900 !important;">04</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon" style="position: relative;bottom: 2rem;left: 1rem;">
+                            <img src="/images/لوگوی-معدن-مشاور.webp" alt="" style="width: 6rem;border-radius: 1rem;margin-top: 1rem;">
+                        </div>
+                        <div style="position: relative;bottom: 7rem;left: 7rem;">
+                            <h3 class="card-title">معدن مشاور</h3>
+                         <div style="justify-content: center;align-items: center;width: 100%;text-align: center;">
+            <p class="card-desc">
+            آموزش تخصصی، دوره‌های آنلاین
+        </p>
+
+        <p class="card-desc2">
+            و کارگاه‌های عملی
+        </p>
+        </div>
+                        <a  href="https://www.instagram.com/madan.moshaverr/" style="font-size: 20px;position: relative;left: 16rem;font-size: 15px;text-decoration: none;color: #FAB900 !important;">مشاهده</a>
+                        </div>
+                    </div>
+                    <div class="card-border-glow"></div>
+                </div>
+
+                <div class="eco-card" data-index="3">
+                    <div class="card-header">
+                        <div class="card-arrow-icon">
+                            
+                        </div>
+                        <span class="card-num" style="color: #FAB900 !important;">05</span>
+                    </div>
+                    <div class="card-body">
+                         <div class="card-icon" style="position: relative;bottom: 2rem;left: 1rem;">
+                            <img src="/images/Untitled-1.png" alt="" style="width: 6rem;border-radius: 1rem;margin-top: 1rem;">
+                        </div>
+                        <div style="position: relative;bottom: 7rem;left: 7rem;">
+                            <h3 class="card-title">معدن سرمایه</h3>
+                         <div style="justify-content: center;align-items: center;width: 100%;text-align: center;">
+            <p class="card-desc">
+            آموزش تخصصی، دوره‌های آنلاین
+        </p>
+
+        <p class="card-desc2">
+            و کارگاه‌های عملی
+        </p>
+        </div>
+                        <a href="#" style="font-size: 20px;position: relative;left: 16rem;font-size: 15px;text-decoration: none;color: #FAB900;">مشاهده</a>
+                        </div>
+                    </div>
+                    <div class="card-border-glow"></div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+
+     <section class="services-section" style="direction: ltr;">
+        <div class="services-container">
+            
+            <!-- Left Side: Header -->
+            <div class="services-header" style="position: relative;right: 5rem;">
+                <span class="services-label" style="color: #FAB900 !important;font-size: 1.2rem !important;">OUR SERVICES</span>
+                <h2 class="services-title">خدمات ما</h2>
+                <div class="services-divider" style="background-color: #FAB900 !important;"></div>
+                <a href="#" style="font-size: 1.1rem;" class="services-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>مشاهده همه خدمات</span>
+                </a>
+            </div>
+
+            <!-- Right Side: Services Grid -->
+            <div class="services-grid">
+                
+                <!-- Service 1: آموزش -->
+                <div class="service-item" data-service="1">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="service-title">آموزش</h3>
+                    <p class="service-desc">
+                        دوره‌ها و کارگاه‌های<br>
+                        تخصصی
+                    </p>
+                </div>
+
+                <!-- Service 2: مشاوره -->
+                <div class="service-item" data-service="2">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="service-title">مشاوره</h3>
+                    <p class="service-desc">
+                        توسعه و بهینه‌سازی<br>
+                        کسب‌وکاری معدنی
+                    </p>
+                </div>
+
+                <!-- Service 3: حقوقی -->
+                <div class="service-item" data-service="3">
+                    <div class="service-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 class="service-title">حقوقی</h3>
+                    <p class="service-desc">
+                        خدمات حقوقی و قراردادی
+                        معدن داد
+                    </p>
+                </div>
+
+                <!-- Service 4: تبلیغات -->
+                <div class="service-item" data-service="4">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="service-title">تبلیغات</h3>
+                    <p class="service-desc">
+                        برندسازی و تبلیغات<br>
+                        هدفمند
+                    </p>
+                </div>
+
+                <!-- Service 5: اطلاعات -->
+                <div class="service-item" data-service="5">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="service-title">اطلاعات</h3>
+                    <p class="service-desc">
+                        تنظیمات بازار و تحلیل‌های
+                        اقتصادی
+                    </p>
+                </div>
+
+                <!-- Service 6: سرمایه‌گذاری -->
+                <div class="service-item" data-service="6">
+                    <div class="service-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 class="service-title">سرمایه‌گذاری</h3>
+                    <p class="service-desc">
+                        فرمت‌ها و جذب<br>
+                        سرمایه
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+
+<section class="mine">
+    <div class="card">
+
+        <div class="eco-header">
+            <span class="eco-label">OUR PROCESS</span>
+
+            <h2 class="eco-title">
+                مسیر توسعه<br>
+                در صنعت و معدن
+            </h2>
+
+            <p class="eco-desc">
+                از اکتشاف تا رشد همراه شما
+            </p>
+
+            <p class="eco2-desc">
+                در تمام مراحل توسعه
+            </p>
+
+            <a href="#" class="eco-btn">
+                <span>مشاهده همه</span>
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+
+
+        <div class="cardinfo">
+
+            <div class="boxxx">
+                <div class="bord">
+                    <i class="bi bi-graph-up"></i>
+                </div>
+                <span>رشد</span>
+                <p>توسعه پایدار و افزایش<br>ارزش افزوده</p>
+            </div>
+
+            <i class="process-arrow bi bi-arrow-right" style="margin-bottom: 5rem;"></i>
+
+            <div class="boxxx">
+                <div class="bord">
+                    <i class="bi bi-people"></i>
+                </div>
+                <span>مشاوره</span>
+                <p>مشاوره تخصصی در<br>کلیه مراحل</p>
+            </div>
+
+            <i class="process-arrow bi bi-arrow-right" style="margin-bottom: 5rem;"></i>
+
+            <div class="boxxx">
+                <div class="bord">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+                <span>آموزش</span>
+                <p>توسعه سازی نیروی<br>متخصص</p>
+            </div>
+
+            <i class="process-arrow bi bi-arrow-right" style="margin-bottom: 5rem;"></i>
+
+            <div class="boxxx">
+                <div class="bord">
+                    <i class="bi bi-cash-coin"></i>
+                </div>
+                <span>سرمایه گذاری</span>
+                <p>مدیریت سرمایه و<br>تامین مالی</p>
+            </div>
+
+            <i class="process-arrow bi bi-arrow-right" style="margin-bottom: 5rem;"></i>
+
+            <div class="boxxx">
+                <div class="bord">
+                    <i class="bi bi-menu-down"></i>
+                </div>
+                <span>تحلیل</span>
+                <p>تحلیل داده ها و<br>معاملات امکان سنجی</p>
+            </div>
+
+            <i class="process-arrow bi bi-arrow-right" style="margin-bottom: 5rem;"></i>
+
+            <div class="boxxx">
+                <div class="bord">
+                    <i class="bi bi-bullseye"></i>
+                </div>
+                <span>اکتشاف</span>
+                <p>شناسایی و ارزیابی<br>پتانسیل های معدنی</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+ <section class="research-section">
+        <!-- Topographic Pattern Overlay -->
+        <div class="topo-pattern-research">
+            <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,100 Q200,80 400,120 T800,100 T1200,130" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+                <path d="M0,150 Q250,130 450,170 T850,150 T1200,180" fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="1"/>
+                <path d="M0,200 Q300,180 500,220 T900,200 T1200,230" fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="1"/>
+                <path d="M0,250 Q350,230 550,270 T950,250 T1200,280" fill="none" stroke="rgba(201,168,76,0.05)" stroke-width="1"/>
+                <path d="M0,300 Q400,280 600,320 T1000,300 T1200,330" fill="none" stroke="rgba(201,168,76,0.05)" stroke-width="1"/>
+                <path d="M0,350 Q450,330 650,370 T1050,350 T1200,380" fill="none" stroke="rgba(201,168,76,0.04)" stroke-width="1"/>
+                <path d="M0,400 Q500,380 700,420 T1100,400 T1200,430" fill="none" stroke="rgba(201,168,76,0.04)" stroke-width="1"/>
+                <path d="M0,450 Q550,430 750,470 T1150,450 T1200,480" fill="none" stroke="rgba(201,168,76,0.03)" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <div class="research-container">
+            <div class="research-wrapper">
+                <!-- Left Side: Image -->
+                <div class="research-image-wrapper">
+                    <div class="research-image">
+                        <img src="/images/5893497563606879744.jpg" alt="Mining Research Center - مهندس معدن در حال بررسی معدن روباز">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="image-accent"></div>
+                </div>
+
+                <!-- Center: Content -->
+                <div class="research-content">
+                    <div class="content-header">
+                        <span class="content-label" style="color: #FAB900;font-size: 1.2rem;">MINING</span>
+                        <h2 class="content-title">RESEARCH CENTER</h2>
+                    </div>
+                    
+                    <h3 class="content-subtitle">
+                        مرکز مطالعات اقتصاد معدن<br>
+                        و صنایع معدنی ایران
+                    </h3>
+                    
+                    <p style="font-size: 1.1rem;" class="content-desc">
+                        ارائه گزارش‌های تخصصی، مقالات بازار، تحلیل‌های اقتصادی<br>
+                        و تحقیقات کاربردی برای تصمیم‌گیری هوشمندانه
+                    </p>
+                    
+                    <a href="#" style="font-size: 1.1rem;" class="content-btn">
+                        <span>مشاهده گزارش‌ها</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+
+                <!-- Right Side: Statistics -->
+                <div class="research-stats">
+                    <div class="stat-item" data-stat="1">
+                        <span style="color: #FAB900;" class="stat-number" data-target="47">0</span>
+                        <span class="stat-label">گرایش تخصصی</span>
+                    </div>
+                    
+                    <div class="stat-item" data-stat="2">
+                        <span class="stat-number" data-target="13">0</span>
+                        <span class="stat-label">مقاله برتر</span>
+                    </div>
+                    
+                    <div class="stat-item" data-stat="3">
+                        <span class="stat-number" data-target="25">0</span>
+                        <span class="stat-label">تحلیل اقتصادی</span>
+                    </div>
+                    
+                    <div class="stat-item" data-stat="4">
+                        <span class="stat-number" data-target="09">0</span>
+                        <span class="stat-label">پژوهش کاربردی</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+<!--
+    
+<section class="information">
+
+        <h2 style="color: #f1f1f1;display: flex; text-align: center;justify-content: center;margin-bottom: .5rem;">دانشنامه</h2>
+           <div class="title-line">
+    <div class="line-hop"></div>
+
+    <h3>مقالات</h3>
+
+    <div class="line-hop2"></div>
+</div>
+
+    <div class="boxs">
+
+        <div class="box" data-name=">مشاوره و خدمات فنی ,ارائه خدمات و مشاور های فنی در پروژه معدنی طبق دهده های روز دنیا">
+            <div class="img">
+                <img src="/images/sp2.jpg" alt="">
+            </div>
+            <div class="inf">
+                <div style="width: 55px; height: 55px;background: transparent;color: #FAB900; border-radius: 50px;display: flex;align-items: center;text-align: center;justify-content: center;position: relative;right: 22rem;bottom: 4rem;font-size: 1.7rem;">
+                
+            </div>
+                <h3 style="position: relative;bottom: 3rem;">مشاوره و خدمات فنی</h3>
+            <span style="position: relative;bottom: 3rem;">ارائه خدمات و مشاور های فنی در پروژه معدنی طبق دهده های روز دنیا</span>
+            <a href="">ادامه مطالب</a>
+            </div>
+        </div>
+
+        <div class="box" data-name="بازرگانی و صادرات,بازاریابی و صادرات مواد معدنی با رعایت استاندارد های جهانی و بین المللی">
+            <div class="img">
+                <img src="/images/GE_4530_Shutterstock_1077721433_RV.jpg" alt="">
+            </div>
+            <div style="width: 55px; height: 55px;background: transparent;color: #FAB900;border-radius: 50px;display: flex;align-items: center;text-align: center;justify-content: center;position: relative;right: 22rem;bottom: 4rem;font-size: 1.7rem;">
+                
+            </div>
+            <h3 style="position: relative;bottom: 3rem;">بازرگانی و صادرات </h3>
+            <span style="position: relative;bottom: 3rem;">بازاریابی و صادرات مواد معدنی با رعایت استاندارد های جهانی و بین المللی</span>
+            <a href="" >ادامه مطالب</a>
+        </div>
+
+        <div class="box" data-name="فرآوری,تبدیل مواد معدنی به محصولات با ارزش افزوده بالا تکنولوژِی روز دنیا">
+            <div class="img">
+                <img src="/images/pexels-tomfisk-6542371.jpg" alt="">
+            </div>
+            <div style="width: 55px; height: 55px;background: transparent;color: #FAB900;border-radius: 50px;display: flex;align-items: center;text-align: center;justify-content: center;position: relative;right: 22rem;bottom: 4rem;font-size: 1.7rem;">
+               
+            </div>
+            <h3 style="position: relative;bottom: 3rem;">فرآوری</h3>
+            <span style="position: relative;bottom: 3rem;">تبدیل مواد معدنی به محصولات با ارزش افزوده بالا تکنولوژِی روز دنیا</span>
+            <a href="">ادامه مطالب</a>
+        </div>
+    </div>
+</section>
+-->
+
+
+
+
+
+
+<section class="cm-market" id="cafemadan-market" data-view="overview" aria-labelledby="cm-heading">
+  <div class="cm-aura cm-aura-a" aria-hidden="true"></div>
+  <div class="cm-aura cm-aura-b" aria-hidden="true"></div>
+
+  <div class="cm-shell">
+
+    <header class="cm-head">
+      <div class="cm-headcopy">
+        <div class="cm-kicker">
+          <i></i>
+          <span lang="en">CAFE MADAN <b>/</b> MARKET WATCH</span>
+          <span class="cm-kicker-index">۰۱ / داده‌های بازار</span>
+        </div>
+
+        <h2 id="cm-heading">نبض بازار <span>به تومان.</span></h2>
+
+        <p>
+          قیمت جهانی فلزات با تبدیل نرخ دلار آزاد به تومان؛
+          همراه با نمودار، واحد و زمان ثبت داده.
+        </p>
+      </div>
+
+      <div class="cm-exchange" id="cm-exchange" aria-live="polite">
+        <span class="cm-exchange-label">
+          <span class="cm-exchange-pulse"></span>
+          نرخ دلار آزاد برای تبدیل
+        </span>
+
+        <strong class="cm-exchange-number" id="cm-fx-price">
+          در حال دریافت…
+        </strong>
+
+        <span class="cm-exchange-meta" id="cm-fx-meta">
+          منبع و زمان نرخ پس از دریافت مشخص می‌شود.
+        </span>
+      </div>
+    </header>
+
+    <div class="cm-overview" id="cm-overview">
+
+      <div class="cm-overview-title">
+        <div class="cm-overview-title-main">
+          <span class="cm-section-mark">✳</span>
+          <h3>نمای سریع بازار</h3>
+          <span class="cm-muted-sep">/</span>
+          <span>۳۰ روز اخیر</span>
+        </div>
+
+        <div class="cm-sync">
+          <span class="cm-sync-light" id="cm-sync-light"></span>
+          <span id="cm-sync-text">در حال خواندن داده‌ها…</span>
+
+          <button
+            class="cm-icon-button"
+            id="cm-refresh-overview"
+            type="button"
+            title="بروزرسانی"
+            aria-label="بروزرسانی داده‌ها"
+          >
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v6h-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cm-feature-grid" id="cm-feature-grid" aria-live="polite"></div>
+
+      <div class="cm-bottomline">
+        <div class="cm-foot-text">
+          <i>ⓘ</i>
+          <span>
+            قیمت‌ها معادل جهانی‌اند، نه نرخ خریدوفروش داخل ایران.
+            نمودار فقط از داده ثبت‌شده رسم می‌شود.
+          </span>
+        </div>
+
+        <a class="cm-more" id="cm-more" href="?view=all">
+          <span>مشاهده همه بازارها</span>
+          <small>۱۰ فلز + نمودار و جزئیات</small>
+          <b aria-hidden="true">↖</b>
+        </a>
+      </div>
+    </div>
+
+    <div class="cm-full" id="cm-full">
+
+      <nav class="cm-full-nav">
+        <a id="cm-back" href="?">↗ بازگشت به نمای اول</a>
+        <span lang="en">FULL MARKET / 10 ASSETS</span>
+      </nav>
+
+      <div class="cm-full-title">
+        <div>
+          <div class="cm-kicker cm-subkicker">
+            ◈ &nbsp; MARKET TERMINAL / IRR
+          </div>
+
+          <h3>تابلوی کامل فلزات</h3>
+
+          <p>
+            قیمت معادل تومانی بر اساس نرخ جهانی و دلار آزاد؛
+            انتخاب هر فلز نمودار همان بازار را نمایش می‌دهد.
+          </p>
+        </div>
+
+        <button class="cm-refresh" id="cm-refresh-full" type="button">
+          ↻ &nbsp; بروزرسانی اطلاعات
+        </button>
+      </div>
+
+      <div class="cm-toolbar">
+
+        <div class="cm-tabs" role="group" aria-label="دسته‌بندی مواد">
+          <button class="cm-tab is-on" data-category="all" aria-pressed="true">همه</button>
+          <button class="cm-tab" data-category="industrial" aria-pressed="false">فلزات پایه</button>
+          <button class="cm-tab" data-category="precious" aria-pressed="false">گران‌بها</button>
+        </div>
+
+        <label class="cm-search">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="10" cy="10" r="6"/>
+            <path d="m15 15 6 6"/>
+          </svg>
+
+          <input
+            id="cm-search"
+            type="search"
+            placeholder="جست‌وجوی فلزات…"
+            aria-label="جست‌وجوی فلزات"
+            autocomplete="off"
+          >
+        </label>
+      </div>
+
+      <div class="cm-terminal">
+
+        <div class="cm-instruments">
+          <div class="cm-instruments-header">
+            <span>
+              فلزات
+              <small id="cm-result-count">۱۰ مورد</small>
+            </span>
+            <span>تومان / واحد</span>
+          </div>
+
+          <div class="cm-instruments-list" id="cm-instruments-list"></div>
+        </div>
+
+        <div class="cm-inspector">
+
+          <div class="cm-inspector-head">
+            <div class="cm-inspector-identity">
+              <div id="cm-selected-symbol" class="cm-selected-symbol">Cu</div>
+
+              <div>
+                <span id="cm-selected-en">COPPER / INDUSTRIAL</span>
+                <h4 id="cm-selected-fa">مس</h4>
+              </div>
+            </div>
+
+            <span id="cm-selected-status" class="cm-chip">
+              در انتظار اتصال
+            </span>
+          </div>
+
+          <div class="cm-current-label">
+            برآورد معادل جهانی
+            <span id="cm-selected-unit">تومان / کیلوگرم</span>
+          </div>
+
+          <div id="cm-selected-price" class="cm-selected-price" dir="ltr">—</div>
+
+          <div id="cm-selected-description" class="cm-selected-description">
+            در حال دریافت داده‌های واقعی...
+          </div>
+
+          <div class="cm-chart-toolbar">
+            <div>
+              نمودار قیمت
+              <span id="cm-chart-label">تومان</span>
+            </div>
+
+            <div class="cm-periods" role="group" aria-label="بازه نمودار">
+              <button data-range="7" aria-pressed="false">۷ روز</button>
+              <button class="is-on" data-range="30" aria-pressed="true">۳۰ روز</button>
+              <button data-range="90" aria-pressed="false">۹۰ روز</button>
+            </div>
+          </div>
+
+          <div class="cm-large-chart" id="cm-large-chart">
+            <div class="cm-graph-frame" id="cm-graph-frame"></div>
+
+            <div class="cm-large-chart-note" id="cm-graph-note" aria-live="polite">
+              در حال دریافت تاریخچه...
+            </div>
+          </div>
+
+          <div class="cm-inspector-facts">
+            <div>
+              <span>کمترین قیمت نمودار</span>
+              <strong id="cm-min">—</strong>
+            </div>
+
+            <div>
+              <span>بیشترین قیمت نمودار</span>
+              <strong id="cm-max">—</strong>
+            </div>
+
+            <div>
+              <span>تغییر در این بازه</span>
+              <strong id="cm-delta">—</strong>
+            </div>
+          </div>
+
+          <div class="cm-sourcebox">
+            <span id="cm-source-description">
+              منبع قیمت پس از دریافت مشخص می‌شود.
+            </span>
+
+            <a
+              id="cm-source-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://metalmarket.cash/developers/metal-price-api"
+            >
+              منبع نرخ ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <footer class="cm-footer">
+
+      <span>
+        ◈ &nbsp; CAFE MADAN &nbsp; / &nbsp; MARKET INTELLIGENCE
+      </span>
+
+      <span>
+        منابع داده:
+        <a href="https://metalmarket.cash/developers/metal-price-api"
+           target="_blank" rel="noopener noreferrer">
+          MetalMarket
+        </a>
+        ·
+        <a href="https://gold-api.com/docs"
+           target="_blank" rel="noopener noreferrer">
+          Gold API
+        </a>
+        ·
+        <a href="https://nerkhara.com/en/api/"
+           target="_blank" rel="noopener noreferrer">
+          NerkhAra
+        </a>
+      </span>
+
+    </footer>
+
+  </div>
+</section>
+
+
+
+    <section class="faq-section">
+        <!-- Background Effects -->
+        <div class="faq-bg-pattern">
+            <div class="glow-orb glow-orb-1"></div>
+            <div class="glow-orb glow-orb-2"></div>
+        </div>
+
+        <div class="faq-container">
+            <!-- Header -->
+            <div class="faq-header">
+                
+                <h2 class="faq-title">سوالات متداول</h2>
+                <p class="faq-desc">
+                    پاسخ سوالات خود را در اینجا بیابید. اگر سوال دیگری دارید، با ما تماس بگیرید.
+                </p>
+            </div>
+
+            <!-- Search Box -->
+            <div class="faq-search-wrapper">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon" style="color: #FAB900;"></i>
+                    <input 
+                        type="text" 
+                        id="faqSearch" 
+                        class="search-input" 
+                        placeholder="جستجو در سوالات متداول..."
+                        autocomplete="off"
+                    >
+                    <button class="clear-search" id="clearSearch" type="button">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="search-stats" id="searchStats"></div>
+            </div>
+
+            <!-- FAQ Items -->
+            <div class="faq-list" id="faqList">
+                
+                <!-- FAQ Item 1 -->
+                <div class="faq-item" data-category="مشاوره">
+                    <button class="faq-question" aria-expanded="false">
+                        <div class="question-content">
+                            <div class="question-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <span class="question-text">چگونه می‌توانیم از خدمات مشاوره کافه معدن استفاده کنیم؟</span>
+                        </div>
+                        <div class="question-arrow">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p style="font-size: 1.3rem;">شما می‌توانید با تماس مستقیم یا از طریق فرم درخواست مشاوره در وب‌سایت ما، نیازهای خود را مطرح کرده و جلسه‌ای با کارشناسان ما تنظیم کنید. ما خدمات مشاوره را با توجه به نیازهای خاص هر پروژه ارائه می‌دهیم.</p>
+                            <div class="answer-footer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item" data-category="آموزش">
+                    <button class="faq-question" aria-expanded="false">
+                        <div class="question-content">
+                            <div class="question-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <span class="question-text">آیا کافه معدن دوره‌های آموزشی تخصصی در حوزه معدن برگزار می‌کند؟</span>
+                        </div>
+                        <div class="question-arrow">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p style="font-size: 1.3rem;">بله، کافه معدن از طریق بخش <strong>معدن آکادمی</strong>، دوره‌های آموزشی متنوعی در زمینه‌های مختلف معدن، از جمله استخراج، فرآوری و مدیریت منابع معدنی، برگزار می‌کند. این دوره‌ها به صورت حضوری و آنلاین قابل دسترسی هستند.</p>
+                            <div class="answer-footer">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item" data-category="حقوقی">
+                    <button class="faq-question" aria-expanded="false">
+                        <div class="question-content">
+                            <div class="question-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <span class="question-text">آیا خدمات کافه معدن شامل مشاوره‌های حقوقی و قانونی هم می‌شود؟</span>
+                        </div>
+                        <div class="question-arrow">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p style="font-size: 1.3rem;">بله، در بخش <strong>معدن داد</strong>، ما مشاوره‌های حقوقی تخصصی در زمینه قوانین و مقررات صنعت معدن، تنظیم قراردادها و حل اختلافات را ارائه می‌دهیم تا شرکت‌های معدنی با اطمینان بیشتری به فعالیت خود ادامه دهند.</p>
+                            <div class="answer-footer">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <p>متاسفانه نتیجه‌ای یافت نشد.</p>
+                <span>لطفاً واژه‌های دیگری را امتحان کنید.</span>
+            </div>
+
+            <!-- Contact CTA -->
+            <div class="faq-cta">
+                <p>سوال دیگری دارید؟</p>
+                <a href="/cafemadan/d3445566-8899-46de-f404-404040404040/call" class="cta-btn">
+                    <i class="fas fa-comments"></i>
+                    با کارشناسان ما صحبت کنید
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+  <div style="height: 3rem; background: #0a0a0a;"></div>
+
+    <footer class="site-footer" style="position: relative;bottom: 8rem !important;">
+        <div class="footer-top-pattern">
+            <svg viewBox="0 0 1440 650" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,40 C300,160 400,-60 1440,90" fill="none" stroke="rgba(201,168,76,0.32)" stroke-width="1.5"/>
+                <path d="M0,60 C310,180 410,-40 1440,110" fill="none" stroke="rgba(201,168,76,0.22)" stroke-width="1.2"/>
+                <path d="M0,80 C320,200 420,-20 1440,130" fill="none" stroke="rgba(201,168,76,0.16)" stroke-width="1"/>
+                <path d="M0,100 C330,220 430,0 1440,150" fill="none" stroke="rgba(201,168,76,0.11)" stroke-width="1"/>
+                <path d="M0,120 C340,240 440,20 1440,170" fill="none" stroke="rgba(201,168,76,0.07)" stroke-width="1"/>
+                
+                <path d="M0,220 C400,30 600,330 1440,180" fill="none" stroke="rgba(201,168,76,0.28)" stroke-width="1.5"/>
+                <path d="M0,245 C410,55 610,355 1440,205" fill="none" stroke="rgba(201,168,76,0.20)" stroke-width="1.2"/>
+                <path d="M0,270 C420,80 620,380 1440,230" fill="none" stroke="rgba(201,168,76,0.14)" stroke-width="1"/>
+                <path d="M0,295 C430,105 630,405 1440,255" fill="none" stroke="rgba(201,168,76,0.09)" stroke-width="1"/>
+                <path d="M0,320 C440,130 640,430 1440,280" fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="1"/>
+
+                <path d="M0,420 C500,580 800,130 1440,380" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+                <path d="M0,445 C510,605 810,155 1440,405" fill="none" stroke="rgba(201,168,76,0.18)" stroke-width="1.2"/>
+                <path d="M0,470 C520,630 820,180 1440,430" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+                <path d="M0,495 C530,655 830,205 1440,455" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+                <path d="M0,520 C540,675 840,230 1440,480" fill="none" stroke="rgba(201,168,76,0.05)" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <div class="footer-container">
+            <div class="footer-main">
+                
+                <div class="footer-col footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo">
+                            <img src="/images/Asset 1.png" alt="کافه معدن - Cafe Madan">
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        کافه معدن، اکوسیستم جامع نوآوری، آموزش، مشاوره و توسعه کسب‌وکارهای معدنی در ایران
+                    </p>
+                    
+                    <div class="footer-social">
+                        <h4 class="social-title">شبکه‌های اجتماعی ما</h4>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/cafemadan_official/?hl=en" class="social-link" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/company/cafemadanofficial/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGno-MJZFKBWafqtH5XJ0cYtlppnlG0RKQEsJx5RGIUmrALfQGjsswHOVIt8Mc_aem_hUCE9BTPhNIYxbwNOilqFw" class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://nshn.ir/0b_bvknBexOsJ0" class="social-link" aria-label="Telegram">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </a>
+
+                            <a href="https://www.aparat.com/cafemadan" class="social-link" aria-label="Aparat">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <circle cx="12" cy="12" r="10"/>
+        <circle cx="8" cy="8" r="1.5" fill="white"/>
+        <circle cx="16" cy="8" r="1.5" fill="white"/>
+        <circle cx="8" cy="16" r="1.5" fill="white"/>
+        <path d="M11 9.5L17 12L11 14.5Z" fill="white"/>
+    </svg>
+</a>
+                           
+                        </div>
+                    </div>
+
+
+
+                      <div style="width: 100px; height: 100px;margin-top: 1rem;">
+    <a
+        referrerpolicy="origin"
+        target="_blank"
+        href="https://trustseal.enamad.ir/?id=9020793&Code=6sCqPoI3M2iptR6IAvSmvoGLHRuODucG">
+
+        <img
+            referrerpolicy="origin"
+            src="/images/Iranian E-Commerce Trust Badge.png"
+            alt="نماد اعتماد الکترونیکی"
+            style="cursor:pointer; width:100%; height:auto;"
+        />
+    </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">
+                        <span class="title-icon"><i class="fas fa-building"></i></span>
+                        شرکت‌های تابعه
+                    </h4>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="https://www.instagram.com/madan.daad/" class="footer-link">
+                                <i class="fas fa-chevron-left"></i>
+                                معدن داد
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/madan.moshaverr/" class="footer-link">
+                                <i class="fas fa-chevron-left"></i>
+                                معدن مشاور
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/madan.academy/" class="footer-link">
+                                <i class="fas fa-chevron-left"></i>
+                                معدن آکادمی
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/madan_ads/" class="footer-link">
+                                <i class="fas fa-chevron-left"></i>
+                                معدن ادز
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">
+                        <span class="title-icon"><i class="fas fa-link"></i></span>
+                        دسترسی سریع
+                    </h4>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="/cafemadan/c2334455-7788-45cd-e303-303030303030/aboutus" class="footer-link">
+                                <i class="fas fa-chevron-left"></i>
+                                درباره ما
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/cafemadan/a0112233-5566-43ab-c101-101010101010/khadamat" class="footer-link">
+                                <i class="fas fa-chevron-left"></i>
+                                خدمات
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/cafemadan/b1223344-6677-44bc-d202-202020202020/articels" class="footer-link">
+                                <i class="fas fa-chevron-left"></i>
+                                بلاگ
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/cafemadan/d3445566-8899-46de-f404-404040404040/call" class="footer-link">
+                                <i class="fas fa-chevron-left"></i>
+                                تماس با ما
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <h4 class="footer-title">
+                        <span class="title-icon"><i class="fas fa-address-card"></i></span>
+                        ارتباط با ما
+                    </h4>
+                    
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">شماره تماس</span>
+                                <a href="tel:02188029006" class="contact-value">
+                                    ۰۲۱ - ۸۸۰۲۹۰۰۶
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">پست الکترونیک</span>
+                                <a href="info@cafemadan.com" class="contact-value">
+                                    info@cafemadan.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">آدرس</span>
+                                <a href="https://nshn.ir/0b_bvknBexOsJ0" style="cursor: pointer;" class="contact-value address-text">
+                                    جلال آل احمد، خیابان احمد احمدی،
+                                    دانشکده اقتصاد دانشگاه تهران
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        © کلیه حقوق این وب‌سایت متعلق به کافه معدن می‌باشد.
+                    </p>
+                    <p class="footer-separator">|</p>
+                   <p class="designed-by">
+    طراحی و توسعه توسط
+    <a class="hover-name" href="https://t.me/Arman02804" target="_blank">آرمان یوسفی</a>
+    و
+    <a class="hover-name" href="https://t.me/ArianDev2" target="_blank">آرین چایچی</a>
+</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-glow footer-glow-1"></div>
+        <div class="footer-glow footer-glow-2"></div>
+    </footer>
+
+
+    <a href="#consultation" class="mobile-fab">
+    <i class="bi bi-headset" style="font-size: 1.5rem;display: flex;align-items: center;justify-content: center;"></i>
+</a>
+
+
+<!-- Floating Launcher -->
+<!--button class="bot-launcher" id="botLauncher" aria-label="راهنمای دیجیتال کافه معدن" title="چت‌بات کافه معدن">
+    <span class="bot-launcher__text">چطور می‌تونم کمکتون کنم؟</span>
+    <span class="bot-launcher__icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2H4C2.9 2 2 2.9 2 4V18C2 19.1 2.9 20 4 20H8L12 22L16 20H20C21.1 20 22 19.1 22 18V4C22 2.9 21.1 2 20 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="9" r="0.8" fill="#222"/>
+            <circle cx="12" cy="9" r="0.8" fill="#222"/>
+            <circle cx="16" cy="9" r="0.8" fill="#222"/>
+        </svg>
+    </span>
+</button-->
+
+<div class="bot-window" id="botWindow" role="dialog" aria-label="راهنمای دیجیتال کافه معدن" aria-hidden="true">
+    
+    <div class="bot-header">
+        <div class="bot-header__identity">
+            <div class="bot-header__avatar">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 2H4C2.9 2 2 2.9 2 4V18C2 19.1 2.9 20 4 20H8L12 22L16 20H20C21.1 20 22 19.1 22 18V4C22 2.9 21.1 2 20 2Z" fill="#F3B300"/>
+                    <circle cx="8" cy="9" r="0.8" fill="#222"/>
+                    <circle cx="12" cy="9" r="0.8" fill="#222"/>
+                    <circle cx="16" cy="9" r="0.8" fill="#222"/>
+                </svg>
+            </div>
+            <div class="bot-header__info">
+                <h2 class="bot-header__title">راهنمای دیجیتال کافه معدن</h2>
+                <div class="bot-header__status">
+                    <span class="bot-header__dot"></span>
+                    <span class="bot-header__status-text">در دسترس</span>
+                </div>
+            </div>
+        </div>
+
+
+
+<button class="bot-header__fullscreen" id="botFullscreen" type="button" aria-label="تمام صفحه">
+    <svg viewBox="0 0 24 24" fill="none">
+        <!-- بالا چپ ↖ -->
+        <path d="M9 3H3V9M3 3L9 9"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+        <!-- بالا راست ↗ -->
+        <path d="M15 3H21V9M21 3L15 9"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+        <!-- پایین چپ ↙ -->
+        <path d="M9 21H3V15M3 21L9 15"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+        <!-- پایین راست ↘ -->
+        <path d="M21 15V21H15M21 21L15 15"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+    </svg>
+</button>
+
+
+        <button class="bot-header__close" id="botClose" aria-label="بستن راهنما">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="bot-messages" id="botMessages"></div>
+
+    <div class="bot-suggestions" id="botSuggestions"></div>
+
+    <div class="bot-input-area">
+        <label for="botInput" class="visually-hidden">پیام شما</label>
+<div class="bot-input-container">
+
+    <!-- دکمه انتخاب عکس -->
+    <button class="bot-upload" id="botUpload" type="button" aria-label="آپلود عکس">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 5C4 3.9 4.9 3 6 3H18C19.1 3 20 3.9 20 5V19C20 20.1 19.1 21 18 21H6C4.9 21 4 20.1 4 19V5Z"
+                  stroke="currentColor"
+                  stroke-width="1.8"/>
+            <circle cx="8.5" cy="8.5" r="1.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"/>
+            <path d="M4 17L9 12L13 16L16 13L20 17"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <!-- فایل مخفی -->
+    <input
+        type="file"
+        id="botImageInput"
+        accept="image/jpeg,image/png,image/webp,image/gif"
+        hidden
+    />
+
+    <input 
+        type="text" 
+        id="botInput" 
+        class="bot-input" 
+        placeholder="سؤال خود را بنویسید..." 
+        autocomplete="off"
+        aria-describedby="botInputDesc"
+    />
+
+    <span id="botInputDesc" class="visually-hidden">
+        سؤال خود را درباره کافه معدن وارد کنید
+    </span>
+
+    <button class="bot-send" id="botSend" aria-label="ارسال">
+        <svg class="w-5" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+</div>
+
+    </div>
+</div>
+
+
+
+<section class="consultation" id="consultation">
+    <div class="content" style="display: flex;align-items: center;justify-content: center;">
+
+        <div class="title-box" style="padding: 0 1rem;">
+            <span style="color: #FAB900;">FREE CONSULTATION</span>
+            <h2 style="color: #f1f1f1;">دریافت مشاوره رایگان</h2>
+        </div>
+
+          <form class="consult-banner__form" id="requsetForm" method="post" action="">
+
+        <div class="consult-banner__field">
+            <input type="text" placeholder="نام و نام خانوادگی" style="font-family: 'Vazirmatn', sans-serif;font-size: 20px;" name="name" >
+            <i class="fas fa-user" style="color: #FAB900;"></i>
+        </div>
+
+
+        <div class="consult-banner__field">
+            <input type="tel" placeholder="شماره تماس" style="font-family: 'Vazirmatn', sans-serif;font-size: 20px;" name="phone" onkeypress="return event.charCode >= 48 && event.charCode <= 57" 
+    oninput="validatePhone(this)" required>
+            <i class="fas fa-phone" style="color: #FAB900;"></i>
+        </div>
+                    <p id="phone-error" style="color: red; font-size: 0.9rem; display: none;"></p>
+
+        <button class="consult-banner__btn" style="font-family: 'Vazirmatn', sans-serif;background: #FAB900 !important;" type="submit" id="requestbtnsssss">
+            ثبت درخواست
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+    </form> 
+
+    </div>
+</section>
+
+
+
+    <div id="toasts" class="toasts">
+    درخواست شما با موفقیت ثبت شد.
+</div>
+
+
+
+
+<script>
+
+    fetch("/api/visit",{
+    method:"POST",
+    headers:{
+        "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+        page:window.location.pathname
+    })
+});
+</script>
+
+
+<script>
+    window.addEventListener("DOMContentLoaded", function(){
+    const name = localStorage.getItem("profile-name")
+    const lastname = localStorage.getItem("profile-LastName")
+
+
+    if (name) {
+        document.getElementById("display-name").textContent = name
+    }
+    else{
+        document.getElementById("display-name").textContent = "ابتدا وارد شوید"
+    }
+
+
+    if (lastname) {
+        document.getElementById("display-LastName").textContent = lastname
+    }
+    else{
+                document.getElementById("display-LastName").textContent = ""
+    }
+
+       if (name && lastname) {
+
+        const firstNameLetter = name.trim().charAt(0);
+        const lastNameLetter = lastname.trim().charAt(0);
+
+        document.getElementById("profile-initials").textContent =
+            `${firstNameLetter}.${lastNameLetter}`;
+
+    } else {
+
+        document.getElementById("profile-initials").textContent = "؟.؟";
+
+    }
+})
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    const registerSuccess = localStorage.getItem("register-success");
+
+if (registerSuccess === "true") {
+
+    Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: "ثبت نام با موفقیت انجام شد",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true
+    });
+
+    localStorage.removeItem("register-success");
+}
+</script>
+
+<script src="/js/request.js"></script>
+<script src="/js/calanaci.js"></script>
+<script src="/js/eco2.js"></script>
+<script src="/js/abooutus.js"></script>
+<script src="/js/footer.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="/js/articels2.js"></script>
+<script src="/js/articels.js"></script>
+<script src="/js/faq.js"></script>
+<script src="/js/research.js"></script>
+<script src="/js/servis.js"></script>
+<script src="/js/eco.js"></script>
+<script src="/js/card.js"></script>    
+<script src="/js/search.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/bot.js"></script>
+<script src="/js/minechart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const vorbtn = document.getElementById("vorodbtn");
+    const profile = document.getElementById("profile-container");
+
+    if (!vorbtn || !profile) {
+        return;
+    }
+
+    const token = localStorage.getItem("accessToken");
+
+    function isTokenExpired(token) {
+        if (!token) {
+            return true;
+        }
+
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+
+            // exp بر حسب ثانیه است
+            return Date.now() >= payload.exp * 1000;
+
+        } catch (error) {
+            return true;
+        }
+    }
+
+    const expired = isTokenExpired(token);
+
+    if (expired) {
+
+        // توکن منقضی شده
+        localStorage.removeItem("accessToken");
+
+        vorbtn.style.display = "flex";
+        profile.style.display = "none";
+
+    } else {
+
+        // توکن هنوز معتبر است
+        vorbtn.style.display = "none";
+        profile.style.display = "flex";
+    }
+
+});
+</script>
+
+
+
+
+</body>
+</html>

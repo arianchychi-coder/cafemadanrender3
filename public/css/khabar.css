@@ -1,0 +1,578 @@
+/* ============================================
+   Cafe Madan — Newsletter Section (DARK)
+   Editorial Magazine Style
+   ============================================ */
+
+:root {
+    --nl-orange: #F28C28;
+    --nl-orange-hover: #e07a18;
+    --nl-orange-soft: rgba(242, 140, 40, 0.10);
+    --nl-orange-glow: rgba(242, 140, 40, 0.15);
+    --nl-bg: #0B0B0B;
+    --nl-surface: #141414;
+    --nl-surface-2: #1A1A1A;
+    --nl-surface-3: #1E1E1E;
+    --nl-border: rgba(255, 255, 255, 0.10);
+    --nl-border-hover: rgba(255, 255, 255, 0.20);
+    --nl-text: #FFFFFF;
+    --nl-text-soft: rgba(255, 255, 255, 0.72);
+    --nl-text-muted: rgba(255, 255, 255, 0.50);
+    --nl-text-faint: rgba(255, 255, 255, 0.35);
+    --nl-geo-line: rgba(255, 255, 255, 0.016);
+    --nl-glow: rgba(242, 140, 40, 0.05);
+    --nl-font: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --nl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--nl-font);
+    background: var(--nl-bg);
+    color: var(--nl-text);
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   SECTION
+   ============================================ */
+.cafemadan-newsletter-section {
+    position: relative;
+    width: 100%;
+    background: var(--nl-bg);
+    padding: 72px 0 64px;
+    direction: rtl;
+    overflow: hidden;
+}
+
+.cafemadan-newsletter-section__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cafemadan-newsletter-section__glow {
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(ellipse at center, var(--nl-glow) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.cafemadan-newsletter-header {
+    max-width: 1240px;
+    margin: 0 auto 40px;
+    padding: 0 32px;
+    text-align: right;
+    position: relative;
+    z-index: 1;
+}
+
+.cafemadan-newsletter-header__accent {
+    width: 32px;
+    height: 4px;
+    background: var(--nl-orange);
+    border-radius: 2px;
+    margin-bottom: 18px;
+}
+
+.cafemadan-newsletter-header__title {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--nl-text);
+    margin-bottom: 10px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.cafemadan-newsletter-header__subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--nl-text-soft);
+    line-height: 1.8;
+    max-width: 460px;
+}
+
+/* ============================================
+   GRID
+   ============================================ */
+.cafemadan-newsletter-grid {
+    max-width: 1240px;
+    margin: 0 auto 36px;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   CARD
+   ============================================ */
+.cafemadan-newsletter-card {
+    position: relative;
+    background: var(--nl-surface);
+    border: 1px solid var(--nl-border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition:
+        transform 0.35s var(--nl-ease),
+        border-color 0.35s var(--nl-ease),
+        box-shadow 0.35s var(--nl-ease);
+}
+
+.cafemadan-newsletter-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--nl-border-hover);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(242, 140, 40, 0.08);
+}
+
+.cafemadan-newsletter-card__link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+}
+
+/* --- Cover (Newsletter Publication Style) --- */
+.cafemadan-newsletter-card__cover-wrap {
+    width: 100%;
+    padding: 12px 12px 0;
+}
+
+.cafemadan-newsletter-card__cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #0A0A0A;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: border-color 0.35s var(--nl-ease);
+}
+
+.cafemadan-newsletter-card:hover .cafemadan-newsletter-card__cover {
+    border-color: rgba(242, 140, 40, 0.15);
+}
+
+.cafemadan-newsletter-card__cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s var(--nl-ease);
+}
+
+.cafemadan-newsletter-card:hover .cafemadan-newsletter-card__cover-img {
+    transform: scale(1.04);
+}
+
+.cafemadan-newsletter-card__cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.10) 30%,
+        rgba(0, 0, 0, 0.05) 60%,
+        rgba(0, 0, 0, 0.40) 100%
+    );
+    pointer-events: none;
+}
+
+/* Cover top bar */
+.cafemadan-newsletter-card__cover-top {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+}
+
+.cafemadan-newsletter-card__cover-brand {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cafemadan-newsletter-card__cover-brand span {
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.cafemadan-newsletter-card__cover-date {
+    font-size: 9px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.70);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Cover issue number — large editorial */
+.cafemadan-newsletter-card__cover-issue {
+    position: absolute;
+    bottom: 48px;
+    left: 12px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+}
+
+.cafemadan-newsletter-card__cover-issue-label {
+    font-size: 8px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.05em;
+}
+
+.cafemadan-newsletter-card__cover-issue-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Cover category badge */
+.cafemadan-newsletter-card__cover-category {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 3;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--nl-orange);
+    background: rgba(0, 0, 0, 0.60);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 4px 9px;
+    border-radius: 5px;
+    border: 1px solid rgba(242, 140, 40, 0.25);
+}
+
+/* Cover bottom decorative line */
+.cafemadan-newsletter-card__cover-bottom {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 80px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cafemadan-newsletter-card__cover-bottom-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.cafemadan-newsletter-card__cover-bottom-dots {
+    display: flex;
+    gap: 3px;
+}
+
+.cafemadan-newsletter-card__cover-bottom-dots span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(242, 140, 40, 0.5);
+}
+
+/* --- Content --- */
+.cafemadan-newsletter-card__content {
+    padding: 16px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.cafemadan-newsletter-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cafemadan-newsletter-card__issue {
+    font-size: 11px;
+    font-weight: 600;
+    color: orange;
+    letter-spacing: 0.02em;
+}
+
+.cafemadan-newsletter-card__date {
+    font-size: 11px;
+    font-weight: 400;
+    color: gray;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cafemadan-newsletter-card__icon {
+    flex-shrink: 0;
+    color: var(--nl-text-muted);
+}
+
+.cafemadan-newsletter-card__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: black;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.cafemadan-newsletter-card__description {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: gray;
+    line-height: 1.75;
+    margin-bottom: 14px;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Footer: read time + CTA */
+.cafemadan-newsletter-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--nl-border);
+}
+
+.cafemadan-newsletter-card__read-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: gray;
+}
+
+.cafemadan-newsletter-card__read-time svg {
+    flex-shrink: 0;
+    color: var(--nl-text-muted);
+}
+
+.cafemadan-newsletter-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: orange;
+    transition: gap 0.28s var(--nl-ease), color 0.28s ease;
+}
+
+.cafemadan-newsletter-card:hover .cafemadan-newsletter-card__cta {
+    gap: 8px;
+    color: var(--nl-orange-hover);
+}
+
+.cafemadan-newsletter-card__arrow {
+    flex-shrink: 0;
+    transition: transform 0.28s var(--nl-ease);
+}
+
+.cafemadan-newsletter-card:hover .cafemadan-newsletter-card__arrow {
+    transform: translateX(-3px);
+}
+
+/* ============================================
+   VIEW ALL BUTTON
+   ============================================ */
+.cafemadan-newsletter-all {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.cafemadan-newsletter-all__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--nl-font);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--nl-text);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 6px;
+    padding: 11px 28px;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        border-color 0.28s var(--nl-ease),
+        color 0.28s var(--nl-ease),
+        background 0.28s var(--nl-ease);
+}
+
+.cafemadan-newsletter-all__arrow {
+    transition: transform 0.28s var(--nl-ease);
+    color: var(--nl-text-soft);
+}
+
+.cafemadan-newsletter-all__button:hover {
+    border-color: var(--nl-orange);
+    color: var(--nl-orange);
+    background: var(--nl-orange-soft);
+}
+
+.cafemadan-newsletter-all__button:hover .cafemadan-newsletter-all__arrow {
+    transform: translateX(-3px);
+    color: var(--nl-orange);
+}
+
+/* ============================================
+   ENTRANCE ANIMATION
+   ============================================ */
+.cafemadan-newsletter-card {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.cafemadan-newsletter-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE — Tablet Landscape (≤ 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+    .cafemadan-newsletter-section { padding: 60px 0 52px; }
+    .cafemadan-newsletter-header,
+    .cafemadan-newsletter-grid,
+    .cafemadan-newsletter-all { padding: 0 24px; }
+    .cafemadan-newsletter-grid { gap: 16px; }
+    .cafemadan-newsletter-header__title { font-size: 30px; }
+    .cafemadan-newsletter-card__title { font-size: 15px; }
+    .cafemadan-newsletter-card__cover-issue-num { font-size: 24px; }
+}
+
+/* ============================================
+   RESPONSIVE — Tablet Portrait (≤ 768px)
+   ============================================ */
+@media (max-width: 768px) {
+    .cafemadan-newsletter-section { padding: 52px 0 44px; }
+    .cafemadan-newsletter-header,
+    .cafemadan-newsletter-grid,
+    .cafemadan-newsletter-all { padding: 0 20px; }
+    .cafemadan-newsletter-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    .cafemadan-newsletter-header__title { font-size: 28px; }
+    .cafemadan-newsletter-header__subtitle { font-size: 14px; }
+    .cafemadan-newsletter-card__cover-issue-num { font-size: 26px; }
+}
+
+/* ============================================
+   RESPONSIVE — Mobile (≤ 480px)
+   ============================================ */
+@media (max-width: 480px) {
+    .cafemadan-newsletter-section { padding: 44px 0 36px; }
+    .cafemadan-newsletter-header,
+    .cafemadan-newsletter-grid,
+    .cafemadan-newsletter-all { padding: 0 16px; }
+    .cafemadan-newsletter-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .cafemadan-newsletter-header__title { font-size: 24px; }
+    .cafemadan-newsletter-header__subtitle { font-size: 13px; margin-bottom: 8px; }
+    .cafemadan-newsletter-header { margin-bottom: 28px; }
+
+    .cafemadan-newsletter-card { border-radius: 8px; }
+    .cafemadan-newsletter-card__cover-wrap { padding: 10px 10px 0; }
+    .cafemadan-newsletter-card__cover { border-radius: 5px; }
+    .cafemadan-newsletter-card__content { padding: 12px 12px 14px; }
+    .cafemadan-newsletter-card__title { font-size: 14px; line-height: 1.55; margin-bottom: 6px; }
+    .cafemadan-newsletter-card__description { font-size: 11.5px; line-height: 1.65; margin-bottom: 10px; -webkit-line-clamp: 2; }
+    .cafemadan-newsletter-card__meta { margin-bottom: 8px; }
+    .cafemadan-newsletter-card__issue { font-size: 10px; }
+    .cafemadan-newsletter-card__date { font-size: 10px; }
+    .cafemadan-newsletter-card__footer { padding-top: 10px; }
+    .cafemadan-newsletter-card__read-time { font-size: 10px; }
+    .cafemadan-newsletter-card__cta { font-size: 11px; }
+    .cafemadan-newsletter-card__cover-issue-num { font-size: 22px; }
+    .cafemadan-newsletter-card__cover-issue { bottom: 42px; left: 10px; }
+    .cafemadan-newsletter-card__cover-category { bottom: 10px; right: 10px; font-size: 8px; padding: 3px 7px; }
+    .cafemadan-newsletter-card__cover-brand span { font-size: 8px; }
+    .cafemadan-newsletter-card__cover-date { font-size: 8px; }
+    .cafemadan-newsletter-card__cover-top { top: 8px; right: 8px; left: 8px; }
+
+    .cafemadan-newsletter-all__button { width: 100%; justify-content: center; padding: 10px 24px; font-size: 13px; }
+}
+
+/* ============================================
+   RESPONSIVE — Small Mobile (≤ 360px)
+   ============================================ */
+@media (max-width: 360px) {
+    .cafemadan-newsletter-grid { gap: 10px; }
+    .cafemadan-newsletter-header__title { font-size: 22px; }
+    .cafemadan-newsletter-card__cover-wrap { padding: 8px 8px 0; }
+    .cafemadan-newsletter-card__content { padding: 10px 10px 12px; }
+    .cafemadan-newsletter-card__title { font-size: 13px; }
+    .cafemadan-newsletter-card__description { font-size: 11px; -webkit-line-clamp: 2; }
+    .cafemadan-newsletter-card__cover-issue-num { font-size: 20px; }
+    .cafemadan-newsletter-card__cover-issue { bottom: 38px; left: 8px; }
+    .cafemadan-newsletter-card__cover-category { bottom: 8px; right: 8px; font-size: 7px; padding: 3px 6px; }
+    .cafemadan-newsletter-card__cover-bottom { right: 65px; bottom: 10px; left: 10px; }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .cafemadan-newsletter-card,
+    .cafemadan-newsletter-card__cover-img,
+    .cafemadan-newsletter-card__cta,
+    .cafemadan-newsletter-card__arrow,
+    .cafemadan-newsletter-all__button,
+    .cafemadan-newsletter-all__arrow {
+        transition: none !important;
+    }
+    .cafemadan-newsletter-card {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

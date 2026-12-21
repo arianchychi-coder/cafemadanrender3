@@ -1,0 +1,2974 @@
+ @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+:root {
+    --os-gold: #FAB900;
+    --os-gold-light: #ffc933;
+    --os-gold-dark: #d49d00;
+    --os-black: #1D1D1B;
+    --os-gray-100: #fafafa;
+    --os-gray-200: #f5f5f3;
+    --os-gray-300: #e8e8e6;
+    --os-gray-500: #999999;
+    --os-gray-700: #4a4a4a;
+    --os-white: #ffffff;
+    --os-shadow-sm: 0 2px 8px rgba(29, 29, 27, 0.06);
+    --os-shadow-md: 0 8px 30px rgba(29, 29, 27, 0.08);
+    --os-shadow-lg: 0 20px 60px rgba(29, 29, 27, 0.12);
+    --os-shadow-gold: 0 8px 30px rgba(250, 185, 0, 0.2);
+    --os-font: 'Vazirmatn', sans-serif;
+    --gold: #f59e0b;
+        --realGold: #F3B300;
+}
+
+/* ========== ریست ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+    font-family: var(--os-font);
+    background-color: var(--os-gray-100);
+    color: var(--os-black);
+    line-height: 1.8;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+        
+        
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('https://picsum.photos/id/1015/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        
+        .quote-box {
+            background: rgba(0, 0, 0, 0.85);
+            border-right: 6px solid #f59e0b;
+        }
+        
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .golden-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            transition: all 0.3s ease;
+        }
+        
+        .golden-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgb(245 158 11 / 0.3);
+        }
+        
+        .truck {
+            animation: drive 25s linear infinite;
+        }
+        
+        @keyframes drive {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(2000px); }
+        }
+
+/* ========== پس‌زمینه پیشرفته ========== */
+.os-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: #f1f1f1 !important;
+    overflow: hidden;
+}
+
+.os-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(250, 185, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250, 185, 0, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.os-gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: os-float 20s infinite ease-in-out;
+}
+
+.os-orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(250, 185, 0, 0.3), transparent);
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+}
+
+.os-orb-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(250, 185, 0, 0.25), transparent);
+    bottom: 10%;
+    left: -50px;
+    animation-delay: 7s;
+}
+
+.os-orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(250, 185, 0, 0.2), transparent);
+    top: 40%;
+    right: 20%;
+    animation-delay: 14s;
+}
+
+@keyframes os-float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+}
+
+/* ذرات شناور */
+.os-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--os-gold);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: os-particle-float 15s infinite ease-in-out;
+}
+
+.os-particle-1 {
+    top: 15%;
+    right: 10%;
+    animation-delay: 0s;
+}
+
+.os-particle-2 {
+    top: 35%;
+    left: 15%;
+    animation-delay: 2s;
+}
+
+.os-particle-3 {
+    top: 55%;
+    right: 25%;
+    animation-delay: 4s;
+}
+
+.os-particle-4 {
+    top: 75%;
+    left: 20%;
+    animation-delay: 6s;
+}
+
+.os-particle-5 {
+    top: 25%;
+    right: 40%;
+    animation-delay: 8s;
+}
+
+.os-particle-6 {
+    top: 65%;
+    left: 35%;
+    animation-delay: 10s;
+}
+
+@keyframes os-particle-float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    25% {
+        transform: translate(20px, -30px) scale(1.5);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-15px, 25px) scale(1.2);
+        opacity: 0.4;
+    }
+    75% {
+        transform: translate(10px, -20px) scale(1.8);
+        opacity: 0.5;
+    }
+}
+
+/* اشکال هندسی */
+.os-geometric {
+    position: absolute;
+    border: 2px solid rgba(250, 185, 0, 0.15);
+    animation: os-geometric-rotate 30s infinite linear;
+}
+
+.os-geo-1 {
+    width: 120px;
+    height: 120px;
+    top: 20%;
+    left: 15%;
+    border-radius: 50%;
+}
+
+.os-geo-2 {
+    width: 80px;
+    height: 80px;
+    top: 60%;
+    right: 10%;
+    transform: rotate(45deg);
+    animation-duration: 25s;
+}
+
+.os-geo-3 {
+    width: 100px;
+    height: 100px;
+    bottom: 25%;
+    left: 30%;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation-duration: 35s;
+}
+
+@keyframes os-geometric-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* خطوط نوری */
+.os-light-line {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, var(--os-gold), transparent);
+    opacity: 0.2;
+    animation: os-light-flow 8s infinite ease-in-out;
+}
+
+.os-line-1 {
+    top: 10%;
+    right: 5%;
+    animation-delay: 0s;
+}
+
+.os-line-2 {
+    top: 50%;
+    left: 8%;
+    animation-delay: 4s;
+}
+
+@keyframes os-light-flow {
+    0%, 100% {
+        transform: translateY(0) scaleY(1);
+        opacity: 0.2;
+    }
+    50% {
+        transform: translateY(50px) scaleY(1.5);
+        opacity: 0.4;
+    }
+}
+
+/* ========== هدر ========== */
+.os-header-section {
+    padding: 120px 20px 80px;
+    text-align: center;
+    position: relative;
+    background: white;
+}
+
+.os-header-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.os-label {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--os-gold), var(--os-gold-dark));
+    color: var(--os-black);
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    box-shadow: var(--os-shadow-gold);
+}
+
+.os-main-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: var(--os-black);
+    line-height: 1.3;
+}
+
+.os-accent {
+    color: var(--os-gold);
+    position: relative;
+    display: inline-block;
+}
+
+.os-description {
+    font-size: 1.15rem;
+    color: var(--os-gray-700);
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* ========== بخش تایم‌لاین ========== */
+.os-timeline-section {
+    padding: 40px 20px 120px;
+    position: relative;
+    background: white;
+}
+
+.os-timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* خط مرکزی */
+.os-timeline::before {
+    content: '';
+    position: absolute;
+    right: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, 
+        var(--os-gold) 0%, 
+        var(--os-gold) 100%);
+    transform: translateX(50%);
+    opacity: 0.3;
+}
+
+/* آیتم‌های تایم‌لاین */
+.os-timeline-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 80px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.os-timeline-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.os-timeline-item.os-item-alternate {
+    justify-content: flex-start;
+}
+
+/* مارکر سال */
+.os-timeline-marker {
+    position: absolute;
+    right: 50%;
+    transform: translateX(50%);
+    z-index: 10;
+}
+
+.os-year-label {
+    display: block;
+    background: var(--os-black);
+    color: var(--os-gold);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    border: 2px solid var(--os-gold);
+    box-shadow: 0 4px 15px rgba(250, 185, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.os-timeline-marker:hover .os-year-label {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(250, 185, 0, 0.5);
+}
+
+.os-marker-current .os-year-label {
+    background: linear-gradient(135deg, var(--os-gold), var(--os-gold-dark));
+    color: var(--os-black);
+    animation: os-pulse 2s infinite;
+}
+
+@keyframes os-pulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(250, 185, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 6px 25px rgba(250, 185, 0, 0.6);
+    }
+}
+
+/* محتوای تایم‌لاین */
+.os-timeline-content {
+    width: 42%;
+}
+
+.os-timeline-item.os-item-alternate .os-timeline-content {
+    text-align: left;
+}
+
+/* کارت */
+.os-card {
+    background: var(--os-white);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: var(--os-shadow-md);
+    border: 1px solid var(--os-gray-300);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.os-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--os-gold), var(--os-gold-dark));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s ease;
+}
+
+.os-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--os-shadow-lg), var(--os-shadow-gold);
+    border-color: var(--os-gold);
+}
+
+.os-card:hover::before {
+    transform: scaleY(1);
+}
+
+.os-card-current {
+    border: 2px solid var(--os-gold);
+    background: linear-gradient(135deg, rgba(250, 185, 0, 0.05), var(--os-white));
+}
+
+/* هدر کارت */
+.os-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.os-card-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--realGold), var(--realGold));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--os-black);
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.os-card-meta {
+    flex: 1;
+}
+
+.os-card-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--os-black);
+    margin-bottom: 4px;
+}
+
+.os-card-subtitle {
+    font-size: 1rem;
+    color: var(--os-gray-500);
+    font-weight: 500;
+}
+
+/* متن کارت */
+.os-card-excerpt {
+    font-size: 0.95rem;
+    color: var(--os-gray-700);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* فوتر کارت */
+.os-card-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.os-view-details {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--os-gold);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.os-card:hover .os-view-details {
+    gap: 12px;
+}
+
+/* ========== بخش ادامه مسیر ========== */
+.os-continue-section {
+    position: relative;
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.os-continue-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.os-continue-line {
+    width: 2px;
+    height: 80px;
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--os-gold) 0,
+        var(--os-gold) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    margin-bottom: 30px;
+    animation: os-dotted-flow 2s infinite linear;
+}
+
+@keyframes os-dotted-flow {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 0 40px;
+    }
+}
+
+.os-continue-badge {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--os-white);
+    padding: 25px 40px;
+    border-radius: 50px;
+    box-shadow: var(--os-shadow-lg);
+    border: 2px solid var(--os-gold);
+    position: relative;
+    overflow: hidden;
+}
+
+.os-continue-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(250, 185, 0, 0.05), transparent);
+    z-index: 0;
+}
+
+.os-continue-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--os-gold), var(--os-gold-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--os-black);
+    font-size: 1.8rem;
+    position: relative;
+    z-index: 1;
+    animation: os-infinity-rotate 3s infinite ease-in-out;
+}
+
+@keyframes os-infinity-rotate {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+}
+
+.os-continue-text {
+    position: relative;
+    z-index: 1;
+}
+
+.os-continue-text h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--os-black);
+    margin-bottom: 5px;
+}
+
+.os-continue-text p {
+    font-size: 0.95rem;
+    color: var(--os-gray-700);
+    font-weight: 500;
+}
+
+.os-continue-dots {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.os-continue-dots span {
+    width: 8px;
+    height: 8px;
+    background: var(--os-gold);
+    border-radius: 50%;
+    animation: os-dot-bounce 1.5s infinite ease-in-out;
+}
+
+.os-continue-dots span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.os-continue-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.os-continue-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes os-dot-bounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translateY(-10px) scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* ========== مودال ========== */
+.os-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    padding: 20px;
+}
+
+.os-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.os-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(29, 29, 27, 0.8);
+    backdrop-filter: blur(8px);
+}
+
+.os-modal-content {
+    background: var(--os-white);
+    border-radius: 24px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.9) translateY(20px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+}
+
+.os-modal.active .os-modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.os-modal-close {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--os-gray-200);
+    border: none;
+    border-radius: 50%;
+    color: var(--os-black);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.os-modal-close:hover {
+    background: var(--os-gold);
+    transform: rotate(90deg);
+}
+
+.os-modal-header {
+    padding: 40px 40px 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--os-gray-300);
+}
+
+.os-modal-year {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--os-gold), var(--os-gold-dark));
+    color: var(--os-black);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.os-modal-year.os-year-current {
+    animation: os-pulse 2s infinite;
+}
+
+.os-modal-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--os-black);
+}
+
+.os-modal-body {
+    padding: 30px 40px 40px;
+}
+
+.os-modal-image {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, var(--os-gray-200), var(--os-gray-300));
+    border-radius: 16px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.os-image-placeholder {
+    color: var(--os-gray-500);
+    font-size: 4rem;
+    opacity: 0.4;
+}
+
+.os-modal-text p {
+    font-size: 1.05rem;
+    color: var(--os-gray-700);
+    line-height: 2;
+    margin-bottom: 25px;
+    text-align: justify;
+}
+
+.os-modal-list {
+    list-style: none;
+    padding: 0;
+}
+
+.os-modal-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 0.95rem;
+    color: var(--os-gray-700);
+    border-bottom: 1px solid var(--os-gray-300);
+    transition: all 0.3s ease;
+}
+
+.os-modal-list li:last-child {
+    border-bottom: none;
+}
+
+.os-modal-list li:hover {
+    padding-right: 10px;
+    color: var(--os-gold-dark);
+}
+
+.os-modal-list li i {
+    color: var(--os-gold);
+    font-size: 0.9rem;
+}
+
+/* ========== ریسپانسیو ========== */
+@media (max-width: 900px) {
+    .os-main-title {
+        font-size: 2rem;
+    }
+    
+    .os-timeline::before {
+        right: 30px;
+    }
+    
+    .os-timeline-item,
+    .os-timeline-item.os-item-alternate {
+        justify-content: flex-start;
+    }
+    
+    .os-timeline-marker {
+        right: 30px;
+    }
+    
+    .os-timeline-content {
+        width: calc(100% - 100px);
+        margin-right: 80px;
+        text-align: right !important;
+    }
+    
+    .os-card-footer {
+        justify-content: flex-start;
+    }
+    
+    .os-continue-badge {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .os-header-section {
+        padding: 80px 15px 50px;
+    }
+    
+    .os-main-title {
+        font-size: 1.6rem;
+    }
+    
+    .os-description {
+        font-size: 1rem;
+    }
+    
+    .os-timeline-section {
+        padding: 30px 15px 80px;
+    }
+    
+    .os-card {
+        padding: 20px;
+    }
+    
+    .os-card-title {
+        font-size: 1.1rem;
+    }
+    
+    .os-modal-header {
+        padding: 30px 25px 15px;
+    }
+    
+    .os-modal-title {
+        font-size: 1.5rem;
+    }
+    
+    .os-modal-body {
+        padding: 25px;
+    }
+    
+    .os-modal-image {
+        height: 180px;
+    }
+    
+    .os-continue-text h3 {
+        font-size: 1.2rem;
+    }
+    
+    .os-continue-text p {
+        font-size: 0.85rem;
+    }
+}
+
+
+
+.mp-video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.mp-modal-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.video-btn {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    z-index: 5;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+/* ===========================
+   HERO RESPONSIVE
+=========================== */
+
+.hero-bg{
+    min-height:100vh !important;
+    display:flex !important;
+    align-items:center !important;
+    background-position:center !important;
+    background-size:cover !important;
+    background-repeat:no-repeat !important;
+    position:relative !important;
+    overflow:hidden !important;
+    padding-top:90px !important;
+}
+
+.hero-bg > div{
+    width:100% !important;
+    max-width:1280px !important;
+    margin:auto !important;
+    padding:0 40px !important;
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:60px !important;
+    align-items:center !important;
+}
+
+.hero-bg .quote-box{
+    max-width:320px !important;
+    width:100% !important;
+    padding:40px !important;
+}
+
+.hero-bg h1{
+    font-size:72px !important;
+    line-height:1.1 !important;
+}
+
+.hero-bg p{
+    font-size:20px !important;
+    line-height:2 !important;
+}
+
+.hero-bg button{
+    padding:16px 32px !important;
+    font-size:18px !important;
+}
+
+.hero-bg .truck{
+    right:40px !important;
+    bottom:80px !important;
+}
+
+
+/* ===========================
+   Tablet
+=========================== */
+
+@media (max-width:992px){
+
+.hero-bg > div{
+    grid-template-columns:1fr !important;
+    gap:40px !important;
+    text-align:center !important;
+    padding:0 30px !important;
+}
+
+.hero-bg .quote-box{
+    margin:auto !important;
+    max-width:500px !important;
+}
+
+.hero-bg .text-right{
+    text-align:center !important;
+}
+
+.hero-bg p{
+    margin:auto !important;
+}
+
+.hero-bg .flex.flex-wrap{
+    justify-content:center !important;
+}
+
+.hero-bg .mt-16{
+    justify-content:center !important;
+}
+
+.hero-bg h1{
+    font-size:54px !important;
+}
+
+.hero-bg .truck{
+    display:none !important;
+}
+
+}
+
+
+/* ===========================
+   Mobile
+=========================== */
+
+/* موبایل */
+@media (max-width:768px){
+
+.hero-bg > div{
+    display:flex !important;
+    flex-direction:column !important;
+}
+
+.hero-bg .text-right{
+    order:1 !important;
+}
+
+.hero-bg .quote-box{
+    order:2 !important;
+    margin-top:30px !important;
+}
+
+}
+
+
+/* ===========================
+   Small Mobile
+=========================== */
+
+@media (max-width:480px){
+
+.hero-bg > div{
+    padding:0 15px !important;
+}
+
+.hero-bg h1{
+    font-size:34px !important;
+        padding-top: 3rem;
+}
+
+.hero-bg p{
+    font-size:15px !important;
+}
+
+.hero-bg .quote-box{
+    padding:18px !important;
+}
+
+.hero-bg button{
+    font-size:15px !important;
+}
+
+}
+
+
+
+
+/* ===========================
+   STATS RESPONSIVE
+=========================== */
+
+#stats{
+    padding:80px 0 !important;
+}
+
+#stats .max-w-7xl{
+    max-width:1280px !important;
+    margin:auto !important;
+    padding:0 24px !important;
+}
+
+#stats h2{
+    font-size:42px !important;
+    line-height:1.3 !important;
+}
+
+#stats .grid{
+    gap:30px !important;
+}
+
+#stats .stat-card{
+    padding:40px 30px !important;
+    border-radius:24px !important;
+    min-height:320px !important;
+
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+}
+
+#stats .stat-card i{
+    font-size:3rem !important;
+}
+
+#stats [data-count]{
+    font-size:58px !important;
+    line-height:1 !important;
+}
+
+#stats .text-lg{
+    font-size:18px !important;
+}
+
+
+/* ===========================
+   Tablet
+=========================== */
+
+@media (max-width:992px){
+
+#stats{
+    padding:70px 0 !important;
+}
+
+#stats h2{
+    font-size:34px !important;
+}
+
+#stats .grid{
+    grid-template-columns:repeat(2,1fr) !important;
+    gap:20px !important;
+}
+
+#stats .stat-card{
+    min-height:270px !important;
+    padding:30px 20px !important;
+}
+
+#stats [data-count]{
+    font-size:48px !important;
+}
+
+#stats .text-lg{
+    font-size:16px !important;
+}
+
+#stats .absolute{
+    font-size:80px !important;
+}
+
+}
+
+
+/* ===========================
+   Mobile
+=========================== */
+
+/* ===========================
+   Mobile Design
+=========================== */
+
+/* ===========================
+   Mobile (2 Columns)
+=========================== */
+
+@media (max-width:768px){
+
+#stats{
+    padding:70px 0 !important;
+}
+
+#stats .max-w-7xl{
+    padding:0 16px !important;
+}
+
+#stats .grid{
+    display:grid !important;
+    grid-template-columns:repeat(2,1fr) !important;
+    gap:14px !important;
+}
+
+#stats .stat-card{
+    padding:20px 12px !important;
+    min-height:190px !important;
+    border-radius:20px !important;
+}
+
+#stats .stat-card i{
+    font-size:2rem !important;
+}
+
+#stats [data-count]{
+    font-size:34px !important;
+    margin:12px 0 8px !important;
+}
+
+#stats .text-lg{
+    font-size:13px !important;
+    line-height:1.7 !important;
+}
+
+#stats .h-1{
+    width:45px !important;
+    margin-top:14px !important;
+}
+
+#stats .absolute{
+    font-size:48px !important;
+    top:-8px !important;
+    right:-8px !important;
+    opacity:.08 !important;
+}
+
+}
+
+
+/* ===========================
+   Small Mobile
+=========================== */
+
+@media (max-width:480px){
+
+#stats{
+    padding:50px 0 !important;
+}
+
+#stats h2{
+    font-size:24px !important;
+}
+
+#stats .stat-card{
+    padding:24px 16px !important;
+}
+
+#stats [data-count]{
+    font-size:36px !important;
+}
+
+#stats .text-lg{
+    font-size:14px !important;
+}
+
+#stats .stat-card i{
+    font-size:2rem !important;
+}
+
+#stats .absolute{
+    font-size:48px !important;
+}
+
+}
+
+
+* {
+    touch-action: auto !important;
+}
+
+html, body {
+    overflow: visible !important;
+}
+
+body {
+    overflow-y: scroll !important;
+}
+
+
+
+/* =========================================================
+   RESPONSIVE - MILESTONE MODAL
+   فقط Responsive | بدون تغییر HTML
+   ========================================================= */
+
+/* ---------- پایه ---------- */
+
+.mp-overlay {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.mp-modal {
+    width: min(1400px, 94vw);
+    max-width: 1400px;
+    height: min(900px, 94vh);
+    max-height: 94vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.mp-modal-scroll {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mp-modal-body {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.mp-content-column,
+.mp-sidebar-column {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.mp-image-wrapper {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.mp-image {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.mp-gallery {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.mp-year-nav {
+    width: 100%;
+    overflow: hidden;
+}
+
+.mp-year-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mp-year-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+   1200px+
+   ========================================================= */
+
+@media (min-width: 1200px) {
+
+    .mp-modal {
+        width: min(1400px, 94vw);
+        height: min(900px, 94vh);
+    }
+
+    .mp-modal-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        gap: 45px;
+        padding: 45px;
+    }
+
+    .mp-content-column {
+        min-width: 0;
+    }
+
+    .mp-sidebar-column {
+        min-width: 0;
+    }
+
+    .mp-content-title {
+        font-size: clamp(32px, 3vw, 52px);
+        line-height: 1.25;
+    }
+
+    .mp-content-description {
+        font-size: 17px;
+        line-height: 2;
+    }
+
+    .mp-events-timeline {
+        width: 100%;
+    }
+
+    .mp-stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+
+/* =========================================================
+   LAPTOP / DESKTOP
+   992px - 1199px
+   ========================================================= */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+
+    .mp-modal {
+        width: 94vw;
+        height: 92vh;
+    }
+
+    .mp-modal-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 30px;
+        padding: 32px;
+    }
+
+    .mp-content-title {
+        font-size: clamp(30px, 3.5vw, 44px);
+        line-height: 1.3;
+    }
+
+    .mp-content-subtitle {
+        font-size: 16px;
+    }
+
+    .mp-content-description {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .mp-sidebar-column {
+        min-width: 0;
+    }
+
+    .mp-stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   768px - 991px
+   ========================================================= */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    .mp-modal {
+        width: 95vw;
+        height: 94vh;
+        max-height: 94vh;
+    }
+
+    .mp-modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+        padding: 30px;
+    }
+
+    /*
+       در تبلت Sidebar بعد از متن قرار می‌گیرد
+    */
+
+    .mp-content-column,
+    .mp-sidebar-column {
+        width: 100%;
+    }
+
+    .mp-content-header {
+        width: 100%;
+    }
+
+    .mp-content-title {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.3;
+    }
+
+    .mp-content-subtitle {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .mp-content-description {
+        font-size: 15px;
+        line-height: 2;
+    }
+
+    /* Image */
+
+    .mp-image-wrapper {
+        width: 100%;
+        max-height: 430px;
+    }
+
+    .mp-image {
+        width: 100%;
+        max-height: 430px;
+        object-fit: cover;
+    }
+
+    /* Progress */
+
+    .mp-progress-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .mp-stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   تا 767px
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    /* ---------- Overlay ---------- */
+
+    .mp-overlay {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* ---------- Modal ---------- */
+
+    .mp-modal {
+        width: 100%;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        min-height: 0;
+        border-radius: 0;
+        overflow: hidden;
+    }
+
+    /* ---------- Header ---------- */
+
+    .mp-modal-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .mp-gold-line {
+        width: 100%;
+    }
+
+    .mp-scroll-progress {
+        width: 100%;
+    }
+
+    /* ---------- Year Tabs ---------- */
+
+    .mp-year-nav {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .mp-year-tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 14px;
+        box-sizing: border-box;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .mp-year-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mp-year-tabs > * {
+        flex: 0 0 auto;
+    }
+
+    /* ---------- Close Button ---------- */
+
+    .mp-close-btn {
+        position: absolute;
+        top: 55px;
+        right: 12px;
+        z-index: 100;
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        padding: 0;
+    }
+
+    /* ---------- Scroll ---------- */
+
+    .mp-modal-scroll {
+        width: 100%;
+        height: calc(100dvh - 1px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    /* ---------- Body ---------- */
+
+    .mp-modal-body {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        gap: 28px;
+        padding: 22px 16px 35px;
+        box-sizing: border-box;
+    }
+
+    /* ---------- Content ---------- */
+
+    .mp-content-column,
+    .mp-sidebar-column {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .mp-content-header {
+        width: 100%;
+        max-width: 100%;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+
+    .mp-milestone-badge {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.5;
+        white-space: normal;
+    }
+
+    .mp-content-title {
+        width: 100%;
+        max-width: 100%;
+        margin: 12px 0 8px;
+        font-size: clamp(25px, 8vw, 34px);
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .mp-content-subtitle {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .mp-content-description {
+        width: 100%;
+        max-width: 100%;
+        margin: 18px 0 0;
+        font-size: 14px;
+        line-height: 2;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    /* ---------- Events ---------- */
+
+    .mp-events-section {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 25px;
+        box-sizing: border-box;
+    }
+
+    .mp-events-title {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .mp-events-timeline {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /*
+       اگر Eventها flex/grid باشند،
+       اجازه نمی‌دهیم عرض صفحه را بشکنند
+    */
+
+    .mp-events-timeline > * {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* ---------- Sidebar ---------- */
+
+    .mp-sidebar-column {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    /* ---------- Image ---------- */
+
+    .mp-image-section {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .mp-image-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 220px;
+        max-height: 380px;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+
+    .mp-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        object-fit: cover;
+    }
+
+    .mp-image-placeholder {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    .mp-image-overlay {
+        max-width: 100%;
+    }
+
+    .mp-image-date-badge {
+        max-width: calc(100% - 20px);
+        font-size: 11px;
+        line-height: 1.4;
+        white-space: normal;
+    }
+
+    /* ---------- Gallery ---------- */
+
+    .mp-gallery {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        padding: 2px 0 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        box-sizing: border-box;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .mp-gallery > * {
+        flex: 0 0 auto;
+        box-sizing: border-box;
+    }
+
+    /* ---------- Progress Card ---------- */
+
+    .mp-progress-card {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .mp-progress-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .mp-progress-list {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .mp-progress-list > * {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* ---------- Stats ---------- */
+
+    .mp-stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .mp-stats-row > * {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+
+    /* =====================================================
+       LIGHTBOX MOBILE
+       ===================================================== */
+
+    .mp-lightbox {
+        width: 100%;
+        height: 100dvh;
+        max-width: 100%;
+        max-height: 100%;
+        box-sizing: border-box;
+        padding: 55px 12px 30px;
+    }
+
+    .mp-lightbox-image {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100dvh - 150px);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .mp-lightbox-close {
+        position: absolute;
+        top: max(12px, env(safe-area-inset-top));
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        z-index: 20;
+    }
+
+    .mp-lightbox-nav {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+    }
+
+    .mp-lightbox-prev {
+        right: 8px;
+    }
+
+    .mp-lightbox-next {
+        left: 8px;
+    }
+
+    .mp-lightbox-caption {
+        position: absolute;
+        left: 50%;
+        bottom: max(45px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        width: calc(100% - 90px);
+        max-width: 500px;
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .mp-lightbox-counter {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   تا 480px
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .mp-modal-body {
+        padding: 18px 13px 30px;
+        gap: 24px;
+    }
+
+    .mp-content-title {
+        font-size: clamp(23px, 8vw, 30px);
+        line-height: 1.4;
+    }
+
+    .mp-content-subtitle {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .mp-content-description {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .mp-events-title {
+        font-size: 15px;
+    }
+
+    .mp-image-wrapper {
+        min-height: 190px;
+        aspect-ratio: 4 / 3;
+        border-radius: 10px;
+    }
+
+    .mp-progress-header {
+        font-size: 13px;
+    }
+
+    .mp-stats-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .mp-close-btn {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        min-height: 35px;
+       left: 20px !important;
+    right: auto !important;
+    }
+
+    .mp-lightbox-nav {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    .mp-lightbox-prev {
+        right: 5px;
+    }
+
+    .mp-lightbox-next {
+        left: 5px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   تا 360px
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .mp-modal-body {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .mp-content-title {
+        font-size: 22px;
+    }
+
+    .mp-content-description {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .mp-stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .mp-image-wrapper {
+        min-height: 170px;
+    }
+
+    .mp-year-tabs {
+        padding-left: 10px;
+        padding-right: 10px;
+        gap: 6px;
+    }
+}
+
+
+/* =========================================================
+   LANDSCAPE MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) and (orientation: landscape) {
+
+    .mp-modal {
+        height: 100dvh;
+    }
+
+    .mp-modal-body {
+        padding-top: 18px;
+        padding-bottom: 25px;
+    }
+
+    .mp-image-wrapper {
+        max-height: 300px;
+        aspect-ratio: 16 / 8;
+    }
+
+    .mp-lightbox-image {
+        max-height: calc(100dvh - 90px);
+    }
+     .mp-close-btn {
+        left: 12px !important;
+        right: auto !important;
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+   ========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .mp-year-tabs,
+    .mp-gallery,
+    .mp-modal-scroll {
+        scrollbar-width: none;
+    }
+
+    .mp-year-tabs::-webkit-scrollbar,
+    .mp-gallery::-webkit-scrollbar,
+    .mp-modal-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mp-close-btn,
+    .mp-lightbox-close,
+    .mp-lightbox-nav {
+        touch-action: manipulation;
+    }
+
+    .mp-lightbox-nav {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   SAFE AREA - iPhone / Notch
+   ========================================================= */
+
+@supports (padding: env(safe-area-inset-top)) {
+
+    .mp-modal-body {
+        padding-bottom: max(
+            30px,
+            env(safe-area-inset-bottom)
+        );
+    }
+
+    .mp-modal-header {
+        padding-top: env(safe-area-inset-top);
+    }
+
+    .mp-close-btn {
+        top: max(
+            55px,
+            calc(env(safe-area-inset-top) + 45px)
+        );
+    }
+
+    .mp-lightbox {
+        padding-top: max(
+            55px,
+            calc(env(safe-area-inset-top) + 45px)
+        );
+    }
+}
+
+
+/* =========================================================
+   PREVENT HORIZONTAL OVERFLOW
+   ========================================================= */
+
+.mp-modal,
+.mp-modal-scroll,
+.mp-modal-body,
+.mp-content-column,
+.mp-sidebar-column,
+.mp-content-header,
+.mp-events-section,
+.mp-events-timeline,
+.mp-image-section,
+.mp-progress-card,
+.mp-stats-row {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.mp-modal * {
+    box-sizing: border-box;
+}
+
+.mp-modal img {
+    max-width: 100%;
+}
+
+.mp-modal button {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   RTL
+   ========================================================= */
+
+[dir="rtl"] .mp-modal,
+.mp-modal[dir="rtl"] {
+    direction: rtl;
+}
+
+[dir="rtl"] .mp-year-tabs,
+.mp-modal[dir="rtl"] .mp-year-tabs {
+    direction: rtl;
+}
+
+[dir="rtl"] .mp-lightbox,
+.mp-modal[dir="rtl"] .mp-lightbox {
+    direction: rtl;
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mp-modal *,
+    .mp-modal *::before,
+    .mp-modal *::after,
+    .mp-lightbox *,
+    .mp-lightbox *::before,
+    .mp-lightbox *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+
+/* =========================================================
+   FIX: EVENTS SECTION RESPONSIVE
+   ========================================================= */
+
+.mp-events-section {
+    position: relative !important;
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin-top: 30px;
+
+    clear: both !important;
+
+    overflow: visible !important;
+
+    box-sizing: border-box !important;
+
+    z-index: 1;
+}
+
+
+/* عنوان رویدادها */
+
+.mp-events-title {
+    position: relative;
+
+    display: flex !important;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 0 20px;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* نقطه کنار عنوان */
+
+.mp-events-dot {
+    flex: 0 0 auto;
+}
+
+
+/* Timeline */
+
+.mp-events-timeline {
+    position: relative !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+
+    clear: both !important;
+
+    box-sizing: border-box !important;
+
+    overflow: visible !important;
+
+    z-index: 1;
+}
+
+
+/* هر Event */
+
+.mp-events-timeline > * {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* اگر Eventها float داشته باشند */
+
+.mp-events-timeline::before,
+.mp-events-timeline::after,
+.mp-events-section::before,
+.mp-events-section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    .mp-events-section {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        margin-top: 25px;
+        padding: 0 !important;
+
+        display: block !important;
+
+        clear: both !important;
+
+        position: relative !important;
+
+        /* خیلی مهم */
+        flex: 0 0 auto !important;
+
+        order: initial;
+    }
+
+    .mp-events-title {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        display: flex !important;
+
+        margin-bottom: 16px;
+
+        font-size: 15px;
+        line-height: 1.7;
+
+        white-space: normal;
+    }
+
+    .mp-events-timeline {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        display: block !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        overflow: visible !important;
+
+        position: relative !important;
+
+        clear: both !important;
+
+        flex: none !important;
+    }
+
+    .mp-events-timeline > * {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        box-sizing: border-box !important;
+
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .mp-events-section {
+        margin-top: 22px;
+    }
+
+    .mp-events-title {
+        margin-bottom: 14px;
+        font-size: 14px;
+    }
+
+    .mp-events-timeline {
+        width: 100% !important;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .mp-events-section {
+        margin-top: 18px;
+    }
+
+    .mp-events-title {
+        font-size: 13px;
+    }
+}
+
+
+
+/* ==========================================================
+   FINAL FIX - MP MODAL RESPONSIVE
+   ========================================================== */
+
+/* ---------- جلوگیری از خروج محتوا از والد ---------- */
+
+.mp-modal,
+.mp-modal-scroll,
+.mp-modal-body,
+.mp-content-column,
+.mp-sidebar-column {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+}
+
+
+/* ==========================================================
+   TABLET + MOBILE
+   ========================================================== */
+
+@media (max-width: 991px) {
+
+    /* والد اصلی محتوا */
+
+    .mp-modal-body {
+        display: grid !important;
+
+        grid-template-columns: minmax(0, 1fr) !important;
+
+        grid-template-rows: auto auto !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        gap: 30px !important;
+
+        align-items: start !important;
+
+        overflow: visible !important;
+    }
+
+
+    /* ======================================================
+       CONTENT COLUMN
+       ====================================================== */
+
+    .mp-content-column {
+        position: relative !important;
+
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        min-width: 0 !important;
+
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+
+        overflow: visible !important;
+
+        float: none !important;
+
+        clear: both !important;
+
+        transform: none !important;
+    }
+
+
+    /* ======================================================
+       SIDEBAR
+       ====================================================== */
+
+    .mp-sidebar-column {
+        position: relative !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        min-width: 0 !important;
+
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+
+        overflow: visible !important;
+
+        float: none !important;
+
+        clear: both !important;
+
+        transform: none !important;
+
+        margin: 0 !important;
+    }
+
+
+    /* ======================================================
+       EVENTS
+       ====================================================== */
+
+    .mp-events-section {
+        position: relative !important;
+
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        margin-top: 30px !important;
+        margin-bottom: 0 !important;
+
+        padding: 0 !important;
+
+        float: none !important;
+        clear: both !important;
+
+        overflow: visible !important;
+
+        box-sizing: border-box !important;
+
+        z-index: 5 !important;
+    }
+
+
+    .mp-events-title {
+        position: relative !important;
+
+        display: flex !important;
+        align-items: center !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        margin: 0 0 18px !important;
+
+        box-sizing: border-box !important;
+
+        white-space: normal !important;
+
+        overflow-wrap: anywhere !important;
+    }
+
+
+    .mp-events-timeline {
+        position: relative !important;
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        box-sizing: border-box !important;
+
+        overflow: visible !important;
+
+        float: none !important;
+        clear: both !important;
+
+        z-index: 5 !important;
+    }
+
+
+    /* Eventهایی که JS تولید می‌کند */
+
+    .mp-events-timeline > * {
+        position: relative !important;
+
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        min-width: 0 !important;
+
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        float: none !important;
+
+        box-sizing: border-box !important;
+
+        overflow: visible !important;
+
+        transform: none;
+
+        flex: 0 0 auto !important;
+    }
+
+
+    /* ======================================================
+       IMAGE SECTION
+       ====================================================== */
+
+    .mp-image-section {
+        position: relative !important;
+
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        margin: 0 !important;
+
+        float: none !important;
+
+        box-sizing: border-box !important;
+
+        z-index: 1 !important;
+    }
+
+
+    .mp-image-wrapper {
+        position: relative !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        min-height: 220px;
+
+        max-height: 450px;
+
+        margin: 0 !important;
+
+        overflow: hidden !important;
+
+        box-sizing: border-box !important;
+    }
+
+
+    .mp-image {
+        position: relative !important;
+
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: 100% !important;
+
+        object-fit: cover !important;
+    }
+
+
+    /* ======================================================
+       PROGRESS
+       ====================================================== */
+
+    .mp-progress-card {
+        position: relative !important;
+
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        margin: 0 !important;
+
+        box-sizing: border-box !important;
+
+        overflow: hidden !important;
+    }
+
+
+    .mp-stats-row {
+        position: relative !important;
+
+        display: grid !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        box-sizing: border-box !important;
+    }
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 767px) {
+
+    .mp-modal-body {
+        display: grid !important;
+
+        grid-template-columns: minmax(0, 1fr) !important;
+
+        grid-template-rows: auto auto !important;
+
+        gap: 25px !important;
+
+        padding: 20px 15px 35px !important;
+
+        align-items: start !important;
+
+        overflow: visible !important;
+    }
+
+
+    /* محتوا همیشه کامل قبل از عکس */
+
+    .mp-content-column {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        overflow: visible !important;
+
+        z-index: 10 !important;
+    }
+
+
+    /* Sidebar همیشه بعد از Content */
+
+    .mp-sidebar-column {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        overflow: visible !important;
+
+        z-index: 1 !important;
+    }
+
+
+    /* Events */
+
+    .mp-events-section {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        margin-top: 24px !important;
+
+        position: relative !important;
+
+        z-index: 20 !important;
+    }
+
+
+    .mp-events-timeline {
+        display: flex !important;
+        flex-direction: column !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        overflow: visible !important;
+    }
+
+
+    .mp-events-timeline > * {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        flex: none !important;
+
+        position: relative !important;
+
+        float: none !important;
+
+        transform: none;
+
+        box-sizing: border-box !important;
+    }
+
+
+    /* عکس */
+
+    .mp-image-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        min-height: 200px !important;
+
+        aspect-ratio: 16 / 10 !important;
+
+        max-height: none !important;
+    }
+
+
+    .mp-image {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+
+    /* Gallery */
+
+    .mp-gallery {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        display: flex !important;
+
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+
+        flex-wrap: nowrap !important;
+
+        box-sizing: border-box !important;
+    }
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+    .mp-modal-body {
+        padding: 18px 12px 30px !important;
+
+        gap: 22px !important;
+    }
+
+
+    .mp-events-section {
+        margin-top: 20px !important;
+    }
+
+
+    .mp-events-title {
+        font-size: 14px !important;
+
+        margin-bottom: 14px !important;
+    }
+
+
+    .mp-events-timeline > * {
+        width: 100% !important;
+
+        font-size: 13px;
+    }
+
+
+    .mp-image-wrapper {
+        min-height: 180px !important;
+
+        aspect-ratio: 4 / 3 !important;
+    }
+}
+
+
+/* ==========================================================
+   VERY SMALL
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+    .mp-modal-body {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+
+    .mp-events-section {
+        margin-top: 18px !important;
+    }
+
+
+    .mp-events-title {
+        font-size: 13px !important;
+    }
+
+
+    .mp-image-wrapper {
+        min-height: 165px !important;
+    }
+}
