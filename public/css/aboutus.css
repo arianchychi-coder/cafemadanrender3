@@ -2255,7 +2255,8 @@ button{
 }
 
 .partners-grid{
-    display:flex;
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
     justify-content:center;
     align-items:center;
     gap:25px;
@@ -2830,3 +2831,20 @@ html {
     }
 }
 
+.information-btnn{
+    cursor: pointer;
+    background: transparent;
+    color: #0A0A0A;
+    border: 1px solid #F3B300;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    display: inline-block;
+}
+
+.information-btnn:hover{
+    background: #F3B300;
+    color: white;
+    box-shadow: 0px 20px 30px rgba(0, 0, 0, .1);
+    transform: translateY(-5px);
+    transition: .2s linear;
+}
