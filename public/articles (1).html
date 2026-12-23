@@ -160,44 +160,91 @@
         <button style="font-size: 1rem;" class="chip" data-status="archived">بایگانی</button>
       </div>
 
-      <div class="table-wrap fade-up">
-        <div class="table-toolbar">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input type="text" id="search-input" placeholder="جستجوی عنوان مقاله..." style="font-size: 1rem;">
-          </div>
-          <div class="table-toolbar__filters">
-            <select class="select-box" id="category-filter" style="display: none;">
-              
-            </select>
+      <!-- جدول مقالات -->
+<div class="table-wrap fade-up">
+    <div class="table-toolbar">
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input
+                type="text"
+                id="search-input"
+                placeholder="جستجوی عنوان مقاله..."
+                style="font-size: 1rem;"
+            >
+        </div>
+
+        <div class="table-toolbar__filters">
+            <select class="select-box" id="category-filter" style="display:none;"></select>
+
             <select class="select-box" id="sort-select">
-              <option value="newest">جدیدترین</option>
-              <option value="oldest">قدیمی‌ترین</option>
-              <option value="most-viewed">پربازدیدترین</option>
+                <option value="newest">جدیدترین</option>
+                <option value="oldest">قدیمی‌ترین</option>
+                <option value="most-viewed">پربازدیدترین</option>
             </select>
-          </div>
         </div>
+    </div>
 
-        <div class="table-wrap__scroll">
-          <table class="data-table">
+    <div class="table-wrap__scroll">
+        <table class="data-table">
             <thead>
-              <tr>
-                <th style="width:36px;"><input type="checkbox" id="select-all"></th>
-                <th style="font-size: 1rem;">عنوان مقاله</th>
-                <th style="font-size: 1rem;">بازدید</th>
-                <th style="font-size: 1rem;">وضعیت</th>
-                <th style="font-size: 1rem;">تاریخ انتشار</th>
-                <th style="font-size: 1rem;">تغیرات</th>
-                <th style="font-size: 1rem;">حذف</th>
-              </tr>
+                <tr>
+                    <th style="width:36px;">
+                        <input type="checkbox" id="select-all">
+                    </th>
+                    <th>عنوان مقاله</th>
+                    <th>بازدید</th>
+                    <th>وضعیت</th>
+                    <th>تاریخ انتشار</th>
+                    <th>تغییرات</th>
+                    <th>حذف</th>
+                </tr>
             </thead>
-            <tbody id="articles-tbody"></tbody>
-          </table>
-        </div>
 
-        <div id="articles-empty" style="display:none;"></div>
-        <div class="pagination" id="articles-pagination"></div>
-      </div>
+            <tbody id="articles-tbody"></tbody>
+        </table>
+    </div>
+
+    <div id="articles-empty" style="display:none;"></div>
+    <div class="pagination" id="articles-pagination"></div>
+</div>
+
+<!-- مدیریت فایل‌های PDF -->
+<div class="page-head fade-up" style="margin-top:35px;">
+    <div>
+        <h2 class="page-head__title">مدیریت فایل‌های PDF</h2>
+        <p class="page-head__desc">
+            فایل‌های PDF ثبت‌شده در سایت را مشاهده کنید.
+        </p>
+    </div>
+</div>
+
+<div class="table-wrap fade-up">
+    <div class="table-toolbar">
+        <strong>فهرست فایل‌های PDF</strong>
+    </div>
+
+    <div class="table-wrap__scroll">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>نام فایل</th>
+                    <th>تاریخ ثبت</th>
+                    <th>مشاهده</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+
+            <tbody id="pdfs-tbody"></tbody>
+        </table>
+    </div>
+
+    <div id="pdfs-empty" style="display:none;padding:20px;text-align:center;">
+        هنوز فایل PDF ثبت نشده است.
+    </div>
+</div>
     </div>
   </div>
 </div>
@@ -249,6 +296,525 @@
 </div>
     </div>
 </div>
+
+
+
+<script>
+
+let allArticles = [];
+let allPDFs = [];
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    loadAdminData();
+
+    // جستجو
+    const searchInput = document.getElementById("search-input");
+
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            currentArticlePage = 1;
+            renderArticles(allArticles);
+        });
+    }
+
+    // مرتب‌سازی
+    const sortSelect = document.getElementById("sort-select");
+
+    if (sortSelect) {
+        sortSelect.addEventListener("change", () => {
+            currentArticlePage = 1;
+            renderArticles(allArticles);
+        });
+    }
+
+    // فیلتر وضعیت
+    document.querySelectorAll("#status-chips [data-status]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                document.querySelectorAll("#status-chips [data-status]")
+                    .forEach(item => item.classList.remove("is-active"));
+
+                button.classList.add("is-active");
+
+                activeArticleStatus = button.dataset.status;
+
+                currentArticlePage = 1;
+
+                renderArticles(allArticles);
+            });
+
+        });
+
+});
+
+
+async function loadAdminData() {
+    const token = localStorage.getItem("accessToken");
+
+    if (!token) {
+        console.error("توکن ورود پیدا نشد.");
+        return;
+    }
+
+    const headers = {
+        Authorization: `Bearer ${token}`
+    };
+
+    try {
+        const [articlesResponse, pdfsResponse] = await Promise.all([
+            fetch("/api/articels", { headers }),
+            fetch("/api/articels/pdf", { headers })
+        ]);
+
+        if (!articlesResponse.ok) {
+            throw new Error("دریافت مقالات ناموفق بود.");
+        }
+
+        if (!pdfsResponse.ok) {
+            throw new Error("دریافت PDFها ناموفق بود.");
+        }
+
+        const articlesData = await articlesResponse.json();
+        const pdfsData = await pdfsResponse.json();
+
+        allArticles = Array.isArray(articlesData)
+            ? articlesData
+            : articlesData.articles || [];
+
+        allPDFs = pdfsData.pdfs || [];
+
+        renderArticles(allArticles);
+        renderPDFs(allPDFs);
+
+    } catch (error) {
+        console.error("Admin Data Error:", error);
+
+        const articlesEmpty = document.getElementById("articles-empty");
+        const pdfsEmpty = document.getElementById("pdfs-empty");
+
+        if (articlesEmpty) {
+            articlesEmpty.textContent = "خطا در دریافت مقالات.";
+            articlesEmpty.style.display = "block";
+        }
+
+        if (pdfsEmpty) {
+            pdfsEmpty.textContent = "خطا در دریافت فایل‌های PDF.";
+            pdfsEmpty.style.display = "block";
+        }
+    }
+}
+
+// نمایش فایل‌های PDF در جدول
+function renderPDFs(pdfs) {
+    const tbody = document.getElementById("pdfs-tbody");
+    const emptyMessage = document.getElementById("pdfs-empty");
+
+    if (!tbody || !emptyMessage) return;
+
+    tbody.innerHTML = "";
+
+    if (!Array.isArray(pdfs) || pdfs.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    pdfs.forEach(pdf => {
+        const tr = document.createElement("tr");
+
+        const filename = pdf.filename || "";
+        const title = pdf.title || filename;
+
+        const date = pdf.createdAt
+            ? new Date(pdf.createdAt).toLocaleDateString("fa-IR")
+            : "—";
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = title;
+
+        const dateCell = document.createElement("td");
+        dateCell.textContent = date;
+
+        // مشاهده PDF
+        const viewCell = document.createElement("td");
+
+        const viewLink = document.createElement("a");
+        viewLink.href = `/pdfs/${encodeURIComponent(filename)}`;
+        viewLink.target = "_blank";
+        viewLink.rel = "noopener noreferrer";
+        viewLink.className = "btn btn--outline";
+        viewLink.textContent = "مشاهده PDF";
+
+        viewCell.appendChild(viewLink);
+
+        // حذف PDF
+        const deleteCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "btn btn--outline";
+        deleteButton.textContent = "حذف";
+
+        deleteButton.addEventListener("click", () => {
+            DeletePDF(pdf._id);
+        });
+
+        deleteCell.appendChild(deleteButton);
+
+        tr.append(
+            nameCell,
+            dateCell,
+            viewCell,
+            deleteCell
+        );
+
+        tbody.appendChild(tr);
+    });
+}
+
+
+
+
+
+async function DeletePDF(id) {
+   if (!confirm("آیا از حذف این PDF مطمئن هستید؟")) return;
+
+    const token = localStorage.getItem("accessToken");
+
+    try {
+        const response = await fetch(`/api/articels/pdf/${id}`, {
+            method: "DELETE",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "حذف فایل ناموفق بود");
+            return;
+        }
+
+        // حذف PDF از آرایه بدون درخواست مجدد
+        allPDFs = allPDFs.filter(pdf => pdf._id !== id);
+
+        // به‌روزرسانی جدول بدون Refresh
+        renderPDFs(allPDFs);
+
+        alert("فایل PDF با موفقیت حذف شد.");
+
+    } catch (error) {
+        console.error("Delete PDF Error:", error);
+        alert("خطا در ارتباط با سرور");
+    }
+}
+
+
+
+
+
+// وضعیت فعال فیلتر مقالات
+let activeArticleStatus = "all";
+
+// تعداد مقالات در هر صفحه
+const articlesPerPage = 10;
+
+let currentArticlePage = 1;
+
+
+// خواندن مقدار فیلد با پشتیبانی از نام‌های مختلف
+function getArticleValue(article, keys, fallback = "") {
+    for (const key of keys) {
+        if (
+            article[key] !== undefined &&
+            article[key] !== null &&
+            article[key] !== ""
+        ) {
+            return article[key];
+        }
+    }
+
+    return fallback;
+}
+
+
+// تبدیل تاریخ به شمسی
+function formatArticleDate(value) {
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return String(value);
+
+    return date.toLocaleDateString("fa-IR");
+}
+
+
+// نمایش وضعیت مقاله
+function getArticleStatus(article) {
+    const status = String(
+        getArticleValue(article, ["status", "state"], "published")
+    ).toLowerCase();
+
+    if (["published", "publish", "active"].includes(status)) {
+        return {
+            text: "منتشر شده",
+            value: "published"
+        };
+    }
+
+    if (["draft", "pending"].includes(status)) {
+        return {
+            text: "پیش‌نویس",
+            value: "draft"
+        };
+    }
+
+    if (["archived", "archive"].includes(status)) {
+        return {
+            text: "بایگانی",
+            value: "archived"
+        };
+    }
+
+    return {
+        text: status,
+        value: status
+    };
+}
+
+
+// نمایش مقالات در جدول
+function renderArticles(articles) {
+    const tbody = document.getElementById("articles-tbody");
+    const emptyMessage = document.getElementById("articles-empty");
+    const pagination = document.getElementById("articles-pagination");
+
+    if (!tbody || !emptyMessage) {
+        console.error("عناصر جدول مقالات پیدا نشدند.");
+        return;
+    }
+
+    tbody.innerHTML = "";
+    pagination.innerHTML = "";
+
+    if (!Array.isArray(articles)) {
+        articles = [];
+    }
+
+    const searchInput = document.getElementById("search-input");
+    const sortSelect = document.getElementById("sort-select");
+
+    const search = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+
+    const sort = sortSelect ? sortSelect.value : "newest";
+
+    // فیلتر مقالات
+    let filteredArticles = articles.filter(article => {
+        const title = String(
+            getArticleValue(
+                article,
+                ["title", "name", "heading"],
+                "بدون عنوان"
+            )
+        ).toLowerCase();
+
+        const status = getArticleStatus(article);
+
+        const matchesSearch = title.includes(search);
+
+        const matchesStatus =
+            activeArticleStatus === "all" ||
+            status.value === activeArticleStatus;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    // مرتب‌سازی
+    filteredArticles.sort((a, b) => {
+        const dateA = new Date(
+            getArticleValue(a, ["createdAt", "date", "publishDate"], 0)
+        ).getTime() || 0;
+
+        const dateB = new Date(
+            getArticleValue(b, ["createdAt", "date", "publishDate"], 0)
+        ).getTime() || 0;
+
+        const viewsA = Number(
+            getArticleValue(a, ["views", "view", "visit"], 0)
+        );
+
+        const viewsB = Number(
+            getArticleValue(b, ["views", "view", "visit"], 0)
+        );
+
+        if (sort === "oldest") return dateA - dateB;
+
+        if (sort === "most-viewed") return viewsB - viewsA;
+
+        return dateB - dateA;
+    });
+
+    // تعداد صفحات
+    const totalPages = Math.ceil(
+        filteredArticles.length / articlesPerPage
+    );
+
+    if (currentArticlePage > totalPages) {
+        currentArticlePage = Math.max(1, totalPages);
+    }
+
+    const start = (currentArticlePage - 1) * articlesPerPage;
+
+    const visibleArticles = filteredArticles.slice(
+        start,
+        start + articlesPerPage
+    );
+
+    // پیام خالی بودن جدول
+    if (filteredArticles.length === 0) {
+        emptyMessage.textContent = "مقاله‌ای پیدا نشد.";
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    // ساخت ردیف‌ها
+    visibleArticles.forEach(article => {
+        const tr = document.createElement("tr");
+
+        const id = getArticleValue(article, ["_id", "id"], "");
+
+        const title = getArticleValue(
+            article,
+            ["title", "name", "heading"],
+            "بدون عنوان"
+        );
+
+        const views = getArticleValue(
+            article,
+            ["views", "view", "visit"],
+            0
+        );
+
+        const status = getArticleStatus(article);
+
+        const date = formatArticleDate(
+            getArticleValue(
+                article,
+                ["publishDate", "createdAt", "date"],
+                ""
+            )
+        );
+
+        // انتخاب
+        const selectCell = document.createElement("td");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "article-select";
+        checkbox.value = id;
+
+        selectCell.appendChild(checkbox);
+
+        // عنوان
+        const titleCell = document.createElement("td");
+        titleCell.textContent = title;
+
+        // بازدید
+        const viewsCell = document.createElement("td");
+        viewsCell.textContent = Number(views).toLocaleString("fa-IR");
+
+        // وضعیت
+        const statusCell = document.createElement("td");
+        statusCell.textContent = status.text;
+
+        // تاریخ
+        const dateCell = document.createElement("td");
+        dateCell.textContent = date;
+
+        // عملیات
+        const editCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "btn btn--outline";
+        editButton.textContent = "ویرایش";
+
+        editButton.addEventListener("click", () => {
+            if (typeof editArticels === "function") {
+                editArticels(id);
+            } else {
+                console.warn("تابع editArticels هنوز تعریف نشده است.");
+            }
+        });
+
+        editCell.appendChild(editButton);
+
+        // حذف
+        const deleteCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "btn btn--outline";
+        deleteButton.textContent = "حذف";
+
+        deleteButton.addEventListener("click", () => {
+            if (typeof deleteArticels === "function") {
+                deleteArticels(id);
+            } else {
+                console.warn("تابع deleteArticels هنوز تعریف نشده است.");
+            }
+        });
+
+        deleteCell.appendChild(deleteButton);
+
+        tr.append(
+            selectCell,
+            titleCell,
+            viewsCell,
+            statusCell,
+            dateCell,
+            editCell,
+            deleteCell
+        );
+
+        tbody.appendChild(tr);
+    });
+
+    // صفحه‌بندی
+    if (totalPages > 1) {
+        for (let page = 1; page <= totalPages; page++) {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent = page;
+            button.className = page === currentArticlePage
+                ? "btn btn--primary"
+                : "btn btn--outline";
+
+            button.addEventListener("click", () => {
+                currentArticlePage = page;
+                renderArticles(allArticles);
+            });
+
+            pagination.appendChild(button);
+        }
+    }
+}
+
+
+</script>
 
 <script src="/js/utils (1).js"></script>
 <script src="/js/store (1).js"></script>

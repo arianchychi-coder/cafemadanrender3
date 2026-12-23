@@ -1,366 +1,736 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="page-title">افزودن مقاله | پنل مدیریت کافه مدن</title>
-<link rel="icon" type="image/png" href="/images/Asset 1.png">
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/layout (1).css">
-<link rel="stylesheet" href="/css/components.css">
-<link rel="stylesheet" href="/css/dashboard (1).css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">افزودن مقاله | پنل مدیریت کافه مدن</title>
+
+    <link rel="icon" type="image/png" href="/images/Asset 1.png">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout (1).css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/dashboard (1).css">
+
+    <style>
+        .formtoasts {
+            position: fixed;
+            top: 20px;
+            right: -400px;
+            background: #0a0a0a;
+            border-top: 2px solid #F3B300;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.2);
+            transition: right .4s ease;
+            z-index: 999999;
+            font-family: inherit;
+        }
+
+        .formtoasts.show {
+            right: 20px;
+        }
+
+        .formtoasts.hide {
+            right: -400px;
+        }
+
+        /* PDF Modal */
+        .pdf-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .72);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .pdf-modal-content {
+            position: relative;
+            margin: auto;
+            width: 100%;
+            max-width: 430px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            color: #222;
+            text-align: right;
+            box-shadow: 0 20px 70px rgba(0, 0, 0, .3);
+            animation: pdfModalShow .25s ease;
+        }
+
+        .pdf-modal-content h3 {
+            font-size: 1.4rem;
+            margin: 0;
+            color: #222;
+        }
+
+        .pdf-modal-content label {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .pdf-modal-content input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        #pdfFileName {
+            margin: 0;
+            font-size: .9rem;
+            color: #777;
+            overflow-wrap: anywhere;
+        }
+
+        .pdf-modal-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pdf-modal-actions button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .pdf-modal-actions button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        @keyframes pdfModalShow {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pdf-modal-content {
+                padding: 22px;
+            }
+
+            .pdf-modal-actions {
+                flex-direction: column;
+            }
+
+            .pdf-modal-actions button {
+                width: 100%;
+            }
+        }
+
+
+        .modalStyle{
+            padding: .5rem 2rem;
+            border-radius: .8rem;
+            border: none;
+            background-color: #F3B300;
+        }
+
+        .modalStyle:hover{
+            transform: translateY(-5px);
+            transition: .5s linear;
+            box-shadow: 0px 20px 31px rgba(0, 0, 0, .1);
+        }
+    </style>
 </head>
+
 <body>
 
-
-  <style>
-    .formtoasts{
-    position: fixed;
-    top: 20px;
-    right: -400px;
-    background: #0a0a0a;
-    border-top-right-radius: #F3B300;
-    border-right: 1px solid var(--realGold);
-    color: #fff;
-    padding: 15px 25px;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0,0,0,.2);
-    transition: right .4s ease;
-    z-index: 9999;
-    font-family: inherit;
-}
-
-.formtoasts.show{
-    right: 20px;
-}
-
-.formtoasts.hide{
-    right: -400px;
-}
-  </style>
-
 <div class="app">
-  <aside class="sidebar" id="sidebar-root"></aside>
-  <div class="overlay"></div>
 
-  <div class="main">
-    <header class="topbar" id="topbar-root"></header>
+    <aside class="sidebar" id="sidebar-root"></aside>
+    <div class="overlay"></div>
 
-    <div class="content content--narrow">
-      <div class="page-head fade-up">
-        <div>
-          <h1 class="page-head__title" id="form-heading">افزودن مقاله جدید</h1>
-          <p style="font-size: 1rem;" class="page-head__desc">اطلاعات مقاله را با دقت تکمیل کنید تا در وب‌سایت منتشر شود.</p>
+    <div class="main">
+
+        <header class="topbar" id="topbar-root"></header>
+
+        <div class="content content--narrow">
+
+            <div class="page-head fade-up">
+
+                <div>
+                    <h1 class="page-head__title" id="form-heading">
+                        افزودن مقاله جدید
+                    </h1>
+
+                    <p class="page-head__desc" style="font-size:1rem;">
+                        اطلاعات مقاله را با دقت تکمیل کنید تا در وب‌سایت منتشر شود.
+                    </p>
+                </div>
+
+                <div style="display:flex; gap:var(--sp-3);">
+                    <button type="button" id="openPdfModal" class="modalStyle">
+                        افزودن PDF
+                    </button>
+                </div>
+
+            </div>
+
+            <form id="articelsForm" novalidate class="fade-up" method="post">
+
+                <div class="card card--pad" style="margin-bottom:var(--sp-5);">
+
+                    <h3 style="font-size:1.5rem; margin-bottom:var(--sp-5);">
+                        اطلاعات اصلی
+                    </h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-field form-field--span2">
+
+                            <label class="form-label" style="font-size:1.2rem;">
+                                عنوان مقاله <span class="req">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="title"
+                                id="f-title"
+                                placeholder="مثلا: راهنمای کامل خرید دستگاه اسپرسو"
+                            >
+
+                        </div>
+
+                        <div class="form-field form-field--span2">
+
+                            <label class="form-label" style="font-size:1.2rem;">
+                                اسلاگ (آدرس URL) <span class="req">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="adress"
+                                class="form-control"
+                                id="f-slug"
+                                dir="ltr"
+                                placeholder="espresso-machine-guide"
+                            >
+
+                            <span class="form-hint">
+                                اسلاگ به‌صورت خودکار از عنوان ساخته می‌شود؛
+                                در صورت نیاز آن را ویرایش کنید.
+                            </span>
+
+                        </div>
+
+                        <div class="form-field form-field--span2">
+
+                            <label class="form-label" style="font-size:1.2rem;">
+                                توضیح کوتاه <span class="req">*</span>
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                name="information"
+                                id="f-excerpt"
+                                style="min-height:90px;"
+                                placeholder="خلاصه‌ای یک تا دو خطی از محتوای مقاله"
+                            ></textarea>
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label class="form-label" style="font-size:1.2rem;">
+                                تاریخ انتشار
+                            </label>
+
+                            <input
+                                type="text"
+                                name="date"
+                                class="form-control"
+                                id="f-date"
+                                readonly
+                                style="cursor:not-allowed;"
+                            >
+
+                            <span class="form-hint">
+                                تاریخ انتشار به‌صورت خودکار از تاریخ امروز ثبت می‌شود.
+                            </span>
+
+                        </div>
+
+                        <div class="form-field form-field--span2">
+
+                            <label class="form-label" style="font-size:1.2rem;">
+                                برچسب‌ها
+                            </label>
+
+                            <input
+                                type="text"
+                                name="sticker"
+                                class="form-control"
+                                id="f-tags"
+                                placeholder="اسپرسو, خرید, آموزش"
+                            >
+
+                        </div>
+
+                        <div class="form-field form-field--span2">
+
+                            <label class="form-label" style="font-size:1.2rem;">
+                                وضعیت انتشار <span class="req">*</span>
+                            </label>
+
+                            <div class="toolbar-tabs" id="f-status">
+
+                                <button type="button" data-value="draft" class="is-active">
+                                    پیش‌نویس
+                                </button>
+
+                                <button type="button" data-value="published">
+                                    انتشار
+                                </button>
+
+                            </div>
+
+                            <input
+                                type="hidden"
+                                name="status"
+                                id="status"
+                                value="draft"
+                            >
+
+                        </div>
+
+                    </div>
+                </div>
+                                <!-- رسانه‌ها -->
+                <div class="card card--pad" style="margin-bottom:var(--sp-5);">
+
+                    <h3 style="font-size:1.5rem; margin-bottom:var(--sp-5);">
+                        رسانه‌ها
+                    </h3>
+
+                    <div class="form-grid">
+
+                        <!-- تصویر شاخص -->
+                        <div class="form-field form-field--span2">
+
+                            <label class="form-label" style="font-size:1.2rem;">
+                                تصویر شاخص <span class="req">*</span>
+                            </label>
+
+                            <div class="upload-box" id="cover-upload">
+
+                                <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                                    <path
+                                        d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+
+                                <strong style="font-size:1.1rem;">
+                                    برای آپلود کلیک کنید
+                                </strong>
+
+                                <span style="font-size:.9rem;">
+                                    یا تصویر را اینجا رها کنید (JPG, PNG - حداکثر ۵ مگابایت)
+                                </span>
+
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    id="cover-input"
+                                    name="image"
+                                    hidden
+                                >
+
+                            </div>
+
+                            <div class="upload-preview" id="cover-preview"></div>
+
+                        </div>
+
+                        <!-- ویدیو -->
+                        <div class="form-field form-field--span2">
+
+                            <label class="form-label" style="font-size:1.2rem;">
+                                آپلود ویدیو
+                            </label>
+
+                            <div class="upload-box" id="video-upload">
+
+                                <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                                    <path
+                                        d="M23 7l-7 5 7 5V7z"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linejoin="round"
+                                    />
+
+                                    <rect
+                                        x="1"
+                                        y="5"
+                                        width="15"
+                                        height="14"
+                                        rx="2"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                    />
+                                </svg>
+
+                                <strong style="font-size:1.1rem;">
+                                    آپلود ویدیو
+                                </strong>
+
+                                <span style="font-size:.9rem;">
+                                    فرمت‌های مجاز: MP4, WebM
+                                </span>
+
+                                <input
+                                    type="file"
+                                    accept="video/*"
+                                    id="video-input"
+                                    name="video"
+                                    hidden
+                                >
+
+                            </div>
+
+                            <div
+                                id="video-filename"
+                                class="text-sm text-muted"
+                                style="margin-top:var(--sp-2);"
+                            ></div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- ویرایشگر مقاله -->
+                <div class="card card--pad">
+
+                    <h3 style="font-size:var(--fs-md); margin-bottom:var(--sp-5);">
+                        متن کامل مقاله <span class="req">*</span>
+                    </h3>
+
+                    <div class="editor-toolbar">
+
+                        <button type="button" data-cmd="bold" title="ضخیم">
+                            <b>B</b>
+                        </button>
+
+                        <button type="button" data-cmd="italic" title="مورب">
+                            <i>I</i>
+                        </button>
+
+                        <button type="button" data-cmd="underline" title="زیرخط">
+                            <u>U</u>
+                        </button>
+
+                        <span class="divider"></span>
+
+                        <button
+                            type="button"
+                            data-cmd="formatBlock"
+                            data-value="H2"
+                        >
+                            H2
+                        </button>
+
+                        <button
+                            type="button"
+                            data-cmd="formatBlock"
+                            data-value="H3"
+                        >
+                            H3
+                        </button>
+
+                        <button
+                            type="button"
+                            data-cmd="formatBlock"
+                            data-value="P"
+                        >
+                            P
+                        </button>
+
+                        <span class="divider"></span>
+
+                        <button type="button" data-cmd="insertUnorderedList">
+                            •≡
+                        </button>
+
+                        <button type="button" data-cmd="insertOrderedList">
+                            ۱≡
+                        </button>
+
+                        <span class="divider"></span>
+
+                        <button type="button" data-cmd="justifyRight">
+                            ≡
+                        </button>
+
+                        <button type="button" data-cmd="justifyCenter">
+                            ☰
+                        </button>
+
+                    </div>
+
+
+                    <!-- ادیتور اصلی -->
+                    <div
+                        class="editor-body"
+                        id="f-content"
+                        contenteditable="true"
+                        data-placeholder="متن کامل مقاله را اینجا بنویسید..."
+                    ></div>
+
+
+                    <!-- مقدار ارسالی به بک‌اند -->
+                    <input
+                        type="hidden"
+                        name="txt"
+                        id="information"
+                    >
+
+                    <span
+                        class="form-error"
+                        id="content-error"
+                        style="margin-top:var(--sp-2);"
+                    >
+                        متن کامل مقاله الزامی است
+                    </span>
+
+                </div>
+
+
+                <!-- دکمه‌های فرم -->
+                <div style="
+                    display:flex;
+                    justify-content:flex-end;
+                    gap:var(--sp-3);
+                    margin-top:var(--sp-6);
+                ">
+
+                    <button
+                        type="button"
+                        class="btn btn--outline"
+                        onclick="location.href='articles.html'"
+                    >
+                        انصراف
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="articelsbtn"
+                        class="btn btn--primary btn--sm"
+                        style="padding:11px 26px;"
+                    >
+                        ذخیره مقاله
+                    </button>
+
+                </div>
+
+            </form>
+
         </div>
-        <div style="display:flex; gap: var(--sp-3);">
-          
-        </div>
-      </div>
-
-      <form id="articelsForm"  novalidate class="fade-up" method="post" action="">
-        <div class="card card--pad" style="margin-bottom: var(--sp-5);">
-          <h3 style="font-size: 1.5rem; margin-bottom: var(--sp-5);">اطلاعات اصلی</h3>
-          <div class="form-grid">
-
-            <div class="form-field form-field--span2">
-              <label style="font-size: 1.2rem;" class="form-label">عنوان مقاله <span class="req">*</span></label>
-              <input type="text" class="form-control" name="title" id="f-title" placeholder="مثلا: راهنمای کامل خرید دستگاه اسپرسو">
-              <span class="form-error"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> عنوان مقاله الزامی است</span>
-            </div>
-
-            <div class="form-field form-field--span2">
-              <label style="font-size: 1.2rem;" class="form-label">اسلاگ (آدرس URL) <span class="req">*</span></label>
-              <input style="font-size: 1.1rem;direction: rtl;" type="text" name="adress" class="form-control" id="f-slug" dir="ltr" style="text-align:right;" placeholder="espresso-machine-guide">
-              <span style="font-size: .9rem;" class="form-hint">اسلاگ به‌صورت خودکار از عنوان ساخته می‌شود؛ در صورت نیاز آن را ویرایش کنید.</span>
-              <span class="form-error"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> اسلاگ الزامی است</span>
-            </div>
-
-            <div class="form-field form-field--span2">
-              <label style="font-size: 1.2rem;" class="form-label">توضیح کوتاه <span class="req">*</span></label>
-              <textarea style="font-size: 1.1rem;direction: rtl;" class="form-control" name="information" id="f-excerpt" style="min-height: 90px;" placeholder="خلاصه‌ای یک تا دو خطی از محتوای مقاله برای نمایش در لیست مقالات"></textarea>
-              <span class="form-error"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> توضیح کوتاه الزامی است</span>
-            </div>
-
-            
-
-            <div class="form-field">
-    <label  style="font-size: 1.2rem;" class="form-label">تاریخ انتشار</label>
-
-    <input
-    style="font-size: 1.1rem;direction: rtl;"
-        type="text"
-        name="date"
-        class="form-control"
-        id="f-date"
-        readonly
-        style="cursor: not-allowed;"
-    >
-
-    <span style="font-size: .9rem;" class="form-hint">
-        تاریخ انتشار به‌صورت خودکار از تاریخ امروز ثبت می‌شود.
-    </span>
-</div>
-
-            <div class="form-field form-field--span2">
-              <label style="font-size: 1.2rem;" class="form-label">برچسب‌ها</label>
-              <input style="font-size: 1.1rem;direction: rtl;" type="text" name="sticker" class="form-control" id="f-tags" placeholder="برچسب‌ها را با کاما جدا کنید. مثال: اسپرسو, خرید, آموزش">
-              <span style="font-size: .9rem;" class="form-hint">برچسب‌ها به بهبود جستجوی مقاله کمک می‌کنند.</span>
-            </div>
-
-            <div class="form-field form-field--span2">
-              <label style="font-size: 1.2rem;" class="form-label">وضعیت انتشار <span class="req">*</span></label>
-             <div class="toolbar-tabs" id="f-status">
-    <button style="font-size: 1rem;" type="button" data-value="draft" class="is-active">پیش‌نویس</button>
-    <button style="font-size: 1rem;" type="button" data-value="published">انتشار</button>
-</div>
-
-<input type="hidden" name="status" id="status" value="draft">
-            </div>
-
-          </div>
-        </div>
-
-        <div class="card card--pad" style="margin-bottom: var(--sp-5);">
-          <h3 style="font-size: 1.5rem; margin-bottom: var(--sp-5);">رسانه‌ها</h3>
-          <div class="form-grid">
-            <div class="form-field form-field--span2">
-              <label style="font-size: 1.2rem;" class="form-label">تصویر شاخص <span class="req">*</span></label>
-              <div class="upload-box" id="cover-upload">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <strong style="font-size: 1.1rem;">برای آپلود کلیک کنید</strong>
-                <span style="font-size: 0.9rem;">یا تصویر را اینجا رها کنید (JPG, PNG - حداکثر ۵ مگابایت)</span>
-                <input type="file" accept="image/*" id="cover-input" name="image" hidden>
-              </div>
-              <div class="upload-preview" id="cover-preview"></div>
-              <span class="form-error"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> تصویر شاخص الزامی است</span>
-            </div>
-
-
-            <!--div class="form-field form-field--span2">
-              <label style="font-size: 1.2rem;" class="form-label">گالری تصاویر (چندگانه)</label>
-              <div class="upload-box" id="gallery-upload">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <strong style="font-size: 1.1rem;">آپلود چند تصویر</strong>
-                <span style="font-size: .9rem;">می‌توانید چند تصویر را همزمان انتخاب کنید</span>
-                <input type="file" accept="image/*" multiple id="gallery-input" name="gallery" hidden>
-              </div>
-              <div class="upload-preview" id="gallery-preview"></div>
-            </div-->
-
-            <div class="form-field form-field--span2">
-              <label style="font-size: 1.2rem;" class="form-label">آپلود ویدیو</label>
-              <div  class="upload-box" id="video-upload">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M23 7l-7 5 7 5V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="1" y="5" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
-                <strong style="font-size: 1.1rem;">آپلود ویدیو</strong>
-                <span style="font-size: .9rem;">فرمت‌های مجاز: MP4, WebM</span>
-                <input type="file" accept="video/*" id="video-input" name="video" hidden>
-              </div>
-              <div id="video-filename" class="text-sm text-muted" style="margin-top: var(--sp-2);"></div>
-            </div>
-          </div>
-        </div>
-
-<div class="card card--pad">
-    <h3 style="font-size: var(--fs-md); margin-bottom: var(--sp-5);">
-        متن کامل مقاله <span class="req">*</span>
-    </h3>
-
-    <div class="editor-toolbar">
-        <button style="font-size: 1.1rem;" type="button" data-cmd="bold" title="ضخیم"><b>B</b></button>
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="italic" title="مورب"><i>I</i></button>
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="underline" title="زیرخط"><u>U</u></button>
-
-        <span class="divider"></span>
-
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="formatBlock" data-value="H2">H2</button>
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="formatBlock" data-value="H3">H3</button>
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="formatBlock" data-value="P">P</button>
-
-        <span class="divider"></span>
-
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="insertUnorderedList">•≡</button>
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="insertOrderedList">۱≡</button>
-
-        <span class="divider"></span>
-
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="justifyRight">≡</button>
-        <button style="font-size: 1.1rem;"  type="button" data-cmd="justifyCenter">☰</button>
     </div>
+</div>
 
-    <!-- ادیتور اصلی -->
+
+<!-- مودال PDF مستقل -->
+<div id="pdfModal" class="pdf-modal">
+
     <div
-        class="editor-body"
-        id="f-content"
-        contenteditable="true"
-        data-placeholder="متن کامل مقاله را اینجا بنویسید..."
-    ></div>
-
-    <!-- این مقدار برای ارسال به بک‌اند است -->
-    <input
-        type="hidden"
-        name="txt"
-        id="information"
+        class="pdf-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pdfModalTitle"
     >
 
-    <span
-        class="form-error"
-        id="content-error"
-        style="margin-top: var(--sp-2);"
-    >
-        متن کامل مقاله الزامی است
-    </span>
-</div>
+        <h3 id="pdfModalTitle">
+            افزودن فایل PDF
+        </h3>
 
+        <label for="pdfFile">
+            انتخاب فایل PDF
+        </label>
 
-        <div style="display:flex; justify-content:flex-end; gap: var(--sp-3); margin-top: var(--sp-6);">
-          <button style="font-size: 1.1rem;"  type="button" class="btn btn--outline" onclick="location.href='articles.html'">انصراف</button>
-          <button style="font-size: 1.1rem;"  type="submit" id="articelsbtn" class="btn btn--primary btn--sm" style="padding:11px 26px;">ذخیره مقاله</button>
+        <input
+            type="file"
+            id="pdfFile"
+            accept=".pdf,application/pdf"
+        >
+
+        <p id="pdfFileName" aria-live="polite">
+            هنوز فایلی انتخاب نشده است
+        </p>
+
+        <div class="pdf-modal-actions">
+
+            <button type="button" id="savePdf">
+                ذخیره PDF
+            </button>
+
+            <button type="button" id="closePdfModal">
+                انصراف
+            </button>
+
         </div>
-      </form>
+
     </div>
-  </div>
+
 </div>
 
-<!-- Preview Modal -->
+
+<!-- مودال پیش‌نمایش مقاله -->
 <div class="modal-layer" id="preview-modal">
-  <div class="modal-backdrop"></div>
-  <div class="modal modal--preview" role="dialog" aria-modal="true">
-    <div class="modal__head">
-      <div class="modal__title">پیش‌نمایش مقاله</div>
-      <button class="modal__close" data-modal-close>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
+
+    <div class="modal-backdrop"></div>
+
+    <div class="modal modal--preview" role="dialog" aria-modal="true">
+
+        <div class="modal__head">
+
+            <div class="modal__title">
+                پیش‌نمایش مقاله
+            </div>
+
+            <button class="modal__close" data-modal-close>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                    <path
+                        d="M18 6L6 18M6 6l12 12"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                    />
+                </svg>
+            </button>
+
+        </div>
+
+        <div class="modal__body" id="preview-body"></div>
+
+        <div class="modal__foot">
+            <button class="btn btn--outline" data-modal-close>
+                بستن
+            </button>
+        </div>
+
     </div>
-    <div class="modal__body" id="preview-body"></div>
-    <div class="modal__foot"><button class="btn btn--outline" data-modal-close>بستن</button></div>
-  </div>
+
 </div>
 
 
-
+<!-- پیام موفقیت -->
 <div id="formtoasts" class="formtoasts">
     درخواست شما با موفقیت ثبت شد.
 </div>
 
 
 <script>
-  const buttons = document.querySelectorAll("#f-status button");
-const status = document.getElementById("status");
+const buttons = document.querySelectorAll("#f-status button");
+const statusInput = document.getElementById("status");
 
 buttons.forEach(btn => {
     btn.addEventListener("click", () => {
+
         buttons.forEach(b => b.classList.remove("is-active"));
+
         btn.classList.add("is-active");
 
-        status.value = btn.dataset.value;
+        statusInput.value = btn.dataset.value;
+
     });
 });
 </script>
 
 
+
 <script>
-document.getElementById("articelsbtn").addEventListener("click", async function (e) {
+const articelsForm = document.getElementById("articelsForm");
+
+articelsForm.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
-    const token = localStorage.getItem("accessToken")
+    const token = localStorage.getItem("accessToken");
 
-    const articelsForm = document.getElementById("articelsForm");
-
-    // بررسی فیلدهای اجباری فرم
-    if (!articelsForm.checkValidity()) {
-        alert("لطفا تمامی اطلاعات رو پر کنید");
-        articelsForm.reportValidity();
+    if (!token) {
+        showToasts("لطفاً دوباره وارد پنل شوید");
         return;
     }
-
-    // =========================
-    // اطلاعات اصلی
-    // =========================
 
     const title = articelsForm.querySelector("input[name='title']").value.trim();
 
     const adress = articelsForm.querySelector("input[name='adress']").value.trim();
 
-    const information = articelsForm
-        .querySelector("textarea[name='information']")
-        .value.trim();
+    const information = articelsForm.querySelector("textarea[name='information']").value.trim();
 
+    const date = articelsForm.querySelector("input[name='date']").value;
 
-    const date = articelsForm
-        .querySelector("input[name='date']")
-        .value;
+    const sticker = articelsForm.querySelector("input[name='sticker']").value.trim();
 
-    const sticker = articelsForm
-        .querySelector("input[name='sticker']")
-        .value.trim();
+    const activeStatus = articelsForm.querySelector("#f-status button.is-active");
 
-
-    // =========================
-    // وضعیت مقاله
-    // =========================
-
-    const activeStatus = articelsForm.querySelector(
-        "#f-status button.is-active"
-    );
-
-    const status = activeStatus
-        ? activeStatus.dataset.value
-        : "draft";
-
-
-    // =========================
-    // متن کامل مقاله
-    // =========================
+    const status = activeStatus ? activeStatus.dataset.value : "draft";
 
     const editor = document.getElementById("f-content");
 
-    const txtInput = articelsForm.querySelector(
-        "input[name='txt']"
-    );
+    const txtInput = document.getElementById("information");
 
-    // ذخیره HTML ادیتور
     const txt = editor.innerHTML.trim();
 
-    // بررسی خالی بودن ادیتور
     const textOnly = editor.innerText.trim();
 
+    if (!title || !adress || !information) {
+        showToasts("لطفاً اطلاعات اصلی مقاله را تکمیل کنید");
+        return;
+    }
+
     if (!textOnly) {
-        alert("لطفا متن کامل مقاله را وارد کنید");
+        showToasts("لطفاً متن کامل مقاله را وارد کنید");
         editor.focus();
         return;
     }
 
-    // قرار دادن متن در input مخفی
     txtInput.value = txt;
 
+    const imageInput = articelsForm.querySelector("input[name='image']");
+    const videoInput = articelsForm.querySelector("input[name='video']");
+    const galleryInput = articelsForm.querySelector("input[name='gallery']");
 
-    // =========================
-    // فایل‌ها
-    // =========================
+    const imageFile = imageInput?.files?.[0];
+    const videoFile = videoInput?.files?.[0];
 
-    const imageInput = articelsForm.querySelector(
-        "input[name='image']"
-    );
+    // ورودی گالری اختیاری است.
+    const galleryFiles = galleryInput?.files || [];
 
-    const videoInput = articelsForm.querySelector(
-        "input[name='video']"
-    );
-
-    const galleryInput = articelsForm.querySelector(
-        "input[name='gallery']"
-    );
-
-    const imageFile = imageInput.files[0];
-
-    const videoFile = videoInput.files[0];
-
-    const galleryFiles = galleryInput.files;
-
-
-    // =========================
-    // ساخت FormData
-    // =========================
+    if (!imageFile) {
+        showToasts("لطفاً تصویر شاخص مقاله را انتخاب کنید");
+        return;
+    }
 
     const formData = new FormData();
 
@@ -370,143 +740,84 @@ document.getElementById("articelsbtn").addEventListener("click", async function 
     formData.append("date", date);
     formData.append("sticker", sticker);
     formData.append("status", status);
-
-    // متن کامل مقاله
     formData.append("txt", txt);
 
-
-    // =========================
-    // تصویر اصلی
-    // =========================
-
-    if (imageFile) {
-        formData.append("image", imageFile);
-    }
-
-
-    // =========================
-    // ویدیو
-    // =========================
+    formData.append("image", imageFile);
 
     if (videoFile) {
         formData.append("video", videoFile);
     }
 
+    [...galleryFiles].forEach(file => {
+        formData.append("gallery", file);
+    });
 
-    // =========================
-    // گالری
-    // =========================
+    const submitButton = document.getElementById("articelsbtn");
 
-    if (galleryFiles && galleryFiles.length > 0) {
+    const originalText = submitButton.textContent;
 
-        [...galleryFiles].forEach(file => {
-            formData.append("gallery", file);
-        });
-
-    }
-
-
-    // =========================
-    // تست اطلاعات قبل از ارسال
-    // =========================
-
-    console.log("========== ARTICLE ==========");
-
-    console.log("TITLE:", formData.get("title"));
-    console.log("ADDRESS:", formData.get("adress"));
-    console.log("INFORMATION:", formData.get("information"));
-    console.log("DATE:", formData.get("date"));
-    console.log("STICKER:", formData.get("sticker"));
-    console.log("STATUS:", formData.get("status"));
-
-    console.log("TXT:", formData.get("txt"));
-
-    console.log(
-        "TXT TYPE:",
-        typeof formData.get("txt")
-    );
-
-    console.log(
-        "IMAGE:",
-        formData.get("image")
-    );
-
-    console.log(
-        "VIDEO:",
-        formData.get("video")
-    );
-
-    console.log("==============================");
-
-
-    // =========================
-    // ارسال به سرور
-    // =========================
+    submitButton.disabled = true;
+    submitButton.textContent = "در حال ذخیره...";
 
     try {
-        console.log("TOKEN BEFORE FETCH:", token);
 
         const response = await fetch("/api/articels", {
             method: "POST",
-            headers:{"Authorization" : `Bearer ${token}`},
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
             body: formData
         });
 
-
-        const data = await response.json();
-
+        const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
-
-            console.error("Server Error:", data);
-
-            showToasts(
-                data.message || "خطا در ذخیره مقاله"
-            );
-
-            return;
+            throw new Error(data.message || "خطا در ذخیره مقاله");
         }
-
 
         showToasts("مقاله با موفقیت اضافه شد");
 
-
-        // پاک کردن فرم بعد از ذخیره موفق
         articelsForm.reset();
 
-        // پاک کردن ادیتور
         editor.innerHTML = "";
 
-    } catch (error) {
+        statusInput.value = "draft";
 
-        console.error("Fetch Error:", error);
+        document.querySelectorAll("#f-status button").forEach(btn => {
+            btn.classList.toggle("is-active", btn.dataset.value === "draft");
+        });
 
-        showToasts(
-            "خطا در ارتباط با سرور"
-        );
+    } catch(error) {
+
+        console.error("Article Error:", error);
+
+        showToasts(error.message || "خطا در ارتباط با سرور");
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+
     }
 
 });
+</script>
 
 
-// =========================
-// Toast
-// =========================
 
+
+
+<script>
 function showToasts(message) {
 
     const toasts = document.getElementById("formtoasts");
 
-    if (!toasts) {
-        console.warn("formtoasts پیدا نشد");
-        return;
-    }
+    if (!toasts) return;
 
     toasts.textContent = message;
 
     toasts.classList.add("show");
     toasts.classList.remove("hide");
-
 
     setTimeout(() => {
 
@@ -514,15 +825,14 @@ function showToasts(message) {
         toasts.classList.add("hide");
 
     }, 3000);
+
 }
 </script>
 
 
 <script>
-  // =====================================================
-// تاریخ شمسی امروز
-// =====================================================
 
+// تاریخ شمسی امروز
 function getTodayPersianDate() {
 
     const today = new Date();
@@ -535,34 +845,231 @@ function getTodayPersianDate() {
             day: "2-digit"
         }
     ).format(today);
+
 }
-
-
-// =====================================================
-// قرار دادن تاریخ امروز در فرم
-// =====================================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const dateInput =
-        document.getElementById("f-date");
+    const dateInput = document.getElementById("f-date");
 
     if (dateInput) {
-
-        dateInput.value =
-            getTodayPersianDate();
-
+        dateInput.value = getTodayPersianDate();
     }
 
 });
+
+</script>
+
+
+
+<script>
+
+(() => {
+
+    const pdfModal = document.getElementById("pdfModal");
+
+    const pdfInput = document.getElementById("pdfFile");
+
+    const pdfFileName = document.getElementById("pdfFileName");
+
+    const openButton = document.getElementById("openPdfModal");
+
+    const closeButton = document.getElementById("closePdfModal");
+
+    const saveButton = document.getElementById("savePdf");
+
+
+    if (!pdfModal || !pdfInput || !pdfFileName ||
+        !openButton || !closeButton || !saveButton) {
+
+        console.error("اجزای مودال PDF پیدا نشدند");
+
+        return;
+
+    }
+
+
+    // باز کردن مودال
+    const openModal = () => {
+
+        pdfModal.style.display = "flex";
+
+        document.body.style.overflow = "hidden";
+
+        pdfInput.focus();
+
+    };
+
+
+    // بستن مودال
+    const closeModal = () => {
+
+        pdfModal.style.display = "none";
+
+        document.body.style.overflow = "";
+
+    };
+
+
+    openButton.addEventListener("click", openModal);
+
+    closeButton.addEventListener("click", closeModal);
+
+
+    // بستن با کلیک روی فضای تاریک
+    pdfModal.addEventListener("click", (event) => {
+
+        if (event.target === pdfModal) {
+            closeModal();
+        }
+
+    });
+
+
+    // بستن با Escape
+    document.addEventListener("keydown", (event) => {
+
+        if (
+            event.key === "Escape" &&
+            pdfModal.style.display === "flex"
+        ) {
+
+            closeModal();
+
+        }
+
+    });
+
+
+    // نمایش نام فایل
+    pdfInput.addEventListener("change", () => {
+
+        const file = pdfInput.files?.[0];
+
+        pdfFileName.textContent = file
+            ? file.name
+            : "هنوز فایلی انتخاب نشده است";
+
+    });
+
+
+    // ذخیره PDF مستقل
+    saveButton.addEventListener("click", async () => {
+
+        const file = pdfInput.files?.[0];
+
+        if (!file) {
+
+            alert("لطفاً یک فایل PDF انتخاب کنید");
+
+            return;
+
+        }
+
+
+        if (
+            file.type !== "application/pdf" &&
+            !file.name.toLowerCase().endsWith(".pdf")
+        ) {
+
+            alert("فقط فایل PDF مجاز است");
+
+            return;
+
+        }
+
+
+        const token = localStorage.getItem("accessToken");
+
+        if (!token) {
+
+            alert("لطفاً دوباره وارد پنل شوید");
+
+            return;
+
+        }
+
+
+        const formData = new FormData();
+
+        formData.append("pdf", file);
+
+
+        const originalText = saveButton.textContent;
+
+        saveButton.disabled = true;
+
+        saveButton.textContent = "در حال ارسال...";
+
+
+        try {
+
+            const response = await fetch("/api/articels/pdf", {
+
+                method: "POST",
+
+                headers: {
+                    Authorization: `Bearer ${token}`
+                },
+
+                body: formData
+
+            });
+
+
+            const result = await response.json().catch(() => ({}));
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message || "خطا در ذخیره PDF"
+                );
+
+            }
+
+
+            alert("فایل PDF با موفقیت ذخیره شد");
+
+            pdfInput.value = "";
+
+            pdfFileName.textContent = "هنوز فایلی انتخاب نشده است";
+
+            closeModal();
+
+
+        } catch(error) {
+
+            console.error("PDF Upload Error:", error);
+
+            alert(error.message || "خطا در ارتباط با سرور");
+
+
+        } finally {
+
+            saveButton.disabled = false;
+
+            saveButton.textContent = originalText;
+
+        }
+
+    });
+
+})();
+
 </script>
 
 
 
 <script src="/js/utils (1).js"></script>
+
 <script src="/js/store (1).js"></script>
+
 <script src="/js/shell (1).js"></script>
+
 <script src="/js/ui (1).js"></script>
+
 <script src="/js/article-form (1).js"></script>
+
 </body>
 </html>

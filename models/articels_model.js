@@ -15,6 +15,20 @@ class ArticelsModel {
     }
 
 
+    getById = async (id) => {
+    try {
+        const db = await connectMongo3();
+
+        return await db.collection("articels").findOne({
+            _id: new ObjectId(id)
+        });
+
+    } catch (error) {
+        console.log("Error:", error);
+        return null;
+    }
+};
+
     getByTitle = async(title)=>{
         try {
             const db = await connectMongo3()
@@ -146,6 +160,19 @@ class ArticelsModel {
         }
     }
 
+    getByPDF = async(pdf)=>{
+        try {
+            const db = await connectMongo3()
+            const collection = db.collection("articels")
+            const result = await collection.findOne({pdf})
+            return result
+        } catch (error) {
+            console.log("Error: ",error)
+            return null
+        }
+    }
+
+
 
     increaseViews = async(id) => {
     try {
@@ -165,17 +192,68 @@ class ArticelsModel {
 }
 
 
-    addInfo = async(title,adress,information,date,sticker,status,image,gallery,video,txt)=>{
+    addInfo = async(title,adress,information,date,sticker,status,image,gallery,video,txt,pdf)=>{
         try {
             const db = await connectMongo3()
             const collection = db.collection("articels")
-            const result = await collection.insertOne({title,adress,information,date,sticker,status,image,gallery,video, views: 0,txt})
+            const result = await collection.insertOne({title,adress,information,date,sticker,status,image,gallery,video, views: 0,txt,pdf})
             return result
         } catch (error) {
             console.log("Error: ",error)
             return null
         }
     }
+
+
+
+
+    getAllPDF = async () => {
+    try {
+        const db = await connectMongo3();
+
+        const result = await db.collection("pdfs")
+            .find({})
+            .sort({ createdAt: -1 })
+            .toArray();
+
+        return result;
+
+    } catch (error) {
+        console.log("Get PDF Error:", error);
+        return null;
+    }
+};
+
+
+    addPDF = async (filename) => {
+    try {
+        const db = await connectMongo3();
+
+        const result = await db.collection("pdfs").insertOne({
+            filename,
+            createdAt: new Date()
+        });
+
+        return result;
+    } catch (error) {
+        console.log("PDF Save Error:", error);
+        return null;
+    }
+};
+
+
+
+deletePDF = async(id)=>{
+    try {
+        const db = await connectMongo3()
+        const collection = db.collection("pdfs")
+        const result = await collection.deleteOne({_id:new ObjectId(id)})
+        return result.deletedCount > 0
+    } catch (error) {
+        console.log("PDF delete Error: ",error)
+        return null
+    }
+}
 
 
  updateInfo = async (
@@ -186,7 +264,8 @@ class ArticelsModel {
     date,
     image,
     video,
-    txt
+    txt,
+    pdf
 ) => {
     try {
         const db = await connectMongo3();
@@ -224,6 +303,11 @@ class ArticelsModel {
             updateData.txt = txt;
         }
 
+
+        if (pdf !== undefined) {
+            updateData.pdf = pdf
+        }
+
         const result = await collection.updateOne(
             { _id: new ObjectId(id) },
             { $set: updateData }
@@ -238,21 +322,28 @@ class ArticelsModel {
 };
 
 
-    deleteInfo  = async(id)=>{
-        try {
-            const db = await connectMongo3()
-        const collection = db.collection("articels")
+    deleteInfo = async (id) => {
+    try {
+        const db = await connectMongo3();
+        const collection = db.collection("articels");
 
-        const result = await collection.deleteOne(
-            {_id: new ObjectId(id)}
-        )
+        const article = await collection.findOne({
+            _id: new ObjectId(id)
+        });
 
-        return result.deletedCount > 0
-        } catch (error) {
-            console.log("Error: ",error)
-            return false
-        }
+        if (!article) return null;
+
+        await collection.deleteOne({
+            _id: new ObjectId(id)
+        });
+
+        return article;
+
+    } catch (error) {
+        console.log("Error:", error);
+        return null;
     }
+};
 }
 
 module.exports = new ArticelsModel()

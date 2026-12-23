@@ -1,15 +1,24 @@
+
 const multer = require("multer");
 const path = require("path");
+const fs = require("fs");
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
 
+        let folder = "public/images";
+
         if (file.fieldname === "video") {
-            cb(null, "public/videos");
-        } else {
-            cb(null, "public/images");
+            folder = "public/videos";
         }
 
+        if (file.fieldname === "pdf") {
+            folder = "public/pdfs";
+        }
+
+        fs.mkdirSync(folder, { recursive: true });
+
+        cb(null, folder);
     },
 
     filename: (req, file, cb) => {
@@ -18,14 +27,22 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
+
     if (
         file.mimetype.startsWith("image/") ||
-        file.mimetype.startsWith("video/")
+        file.mimetype.startsWith("video/") ||
+        (
+            file.fieldname === "pdf" &&
+            file.mimetype === "application/pdf"
+        )
     ) {
         cb(null, true);
     } else {
-        cb(new Error("فقط عکس و ویدیو مجاز است."));
+        cb(new Error("فرمت فایل مجاز نیست."));
     }
 };
 
-module.exports = multer({ storage, fileFilter });
+module.exports = multer({
+    storage,
+    fileFilter
+});

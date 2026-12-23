@@ -1,5 +1,7 @@
 const ArticelsModel = require("../models/articels_model")
 const Joi = require("joi")
+const fs = require("fs");
+const path = require("path");
 
 
 const articelsForm = Joi.object({
@@ -10,6 +12,7 @@ const articelsForm = Joi.object({
     sticker:Joi.string().min(3).required(),
     status:Joi.string().required(),
     txt:Joi.string().required(),
+    pdf:Joi.string().allow("").optional()
 }).unknown(true);
 
 
@@ -31,6 +34,7 @@ const getAll = async(req,res)=>{
             gallery:user.gallery,
             video:user.video,
             txt:user.txt,
+            pdf:user.pdf,
             views: user.views || 0
         }))
 
@@ -60,7 +64,7 @@ const addInfo = async(req,res)=>{
     date,
     sticker,
     status,
-    txt
+    txt,
 } = req.body;
 
 
@@ -73,6 +77,8 @@ const gallery = req.files?.gallery
 const video = req.files?.video?.[0]?.filename || "";
 
 
+
+const pdf = req.files?.pdf?.[0]?.filename || "";
 
 
 
@@ -87,7 +93,7 @@ const video = req.files?.video?.[0]?.filename || "";
     image,
     gallery,
     video,
-txt)
+txt,pdf)
 
 
         if (!result) {
@@ -105,6 +111,7 @@ txt)
 }
 
 
+
 const updateInfo = async (req, res) => {
     const { id } = req.params;
 
@@ -116,8 +123,9 @@ const updateInfo = async (req, res) => {
         txt
     } = req.body;
 
-    const image = req.files?.image?.[0]?.filename || "";
-    const video = req.files?.video?.[0]?.filename || "";
+    const image = req.files?.image?.[0]?.filename;
+    const video = req.files?.video?.[0]?.filename;
+    const pdf = req.files?.pdf?.[0]?.filename;
 
     try {
         const result = await ArticelsModel.updateInfo(
@@ -128,7 +136,8 @@ const updateInfo = async (req, res) => {
             date,
             image,
             video,
-            txt
+            txt,
+            pdf
         );
 
         if (!result) {
@@ -151,25 +160,44 @@ const updateInfo = async (req, res) => {
 };
 
 
-const deleteInfo = async(req,res)=>{
-    const {id} = req.params
+
+const deleteInfo = async (req, res) => {
+    const { id } = req.params;
 
     try {
-        
-        const result = await ArticelsModel.deleteInfo(id)
-        
-        if (!result) {
-            return res.status(404).json({message:"User not find"})
+        const article = await ArticelsModel.deleteInfo(id);
+
+        if (!article) {
+            return res.status(404).json({
+                message: "مقاله پیدا نشد"
+            });
+        }
+
+        // Delete PDF file
+        if (article.pdf) {
+            const pdfPath = path.join(
+                process.cwd(),
+                "public/pdfs",
+                path.basename(article.pdf)
+            );
+
+            if (fs.existsSync(pdfPath)) {
+                fs.unlinkSync(pdfPath);
+            }
         }
 
         return res.status(200).json({
-            message:"Delete succesfull"
-        })
+            message: "مقاله و فایل PDF با موفقیت حذف شدند"
+        });
+
     } catch (error) {
-        console.error("Error: ",error)
-        return res.status(500).json({message:"Err in server"})
+        console.error("Delete Error:", error);
+
+        return res.status(500).json({
+            message: "خطا در سرور"
+        });
     }
-}
+};
 
 
 const increaseViews = async (req, res) => {
@@ -195,6 +223,86 @@ const increaseViews = async (req, res) => {
     }
 };
 
+
+const getAllPDF = async (req, res) => {
+    try {
+        const pdfs = await ArticelsModel.getAllPDF();
+
+        if (!pdfs) {
+            return res.status(500).json({
+                message: "دریافت لیست PDFها ناموفق بود"
+            });
+        }
+
+        return res.status(200).json({
+            pdfs
+        });
+
+    } catch (error) {
+        console.error("Get All PDF Error:", error);
+
+        return res.status(500).json({
+            message: "خطا در دریافت PDFها"
+        });
+    }
+};
+
+const addPDF = async (req, res) => {
+    try {
+        const pdf = req.files?.pdf?.[0];
+
+        if (!pdf) {
+            return res.status(400).json({
+                message: "لطفاً فایل PDF انتخاب کنید"
+            });
+        }
+
+        const result = await ArticelsModel.addPDF(pdf.filename);
+
+        if (!result) {
+            return res.status(500).json({
+                message: "ذخیره PDF انجام نشد"
+            });
+        }
+
+        return res.status(201).json({
+            message: "PDF با موفقیت ذخیره شد",
+            id: result.insertedId,
+            filename: pdf.filename
+        });
+
+    } catch (error) {
+        console.error("Add PDF Error:", error);
+
+        return res.status(500).json({
+            message: "خطا در سرور"
+        });
+    }
+};
+
+
+const deletePDF = async(req,res)=>{
+    const {id} = req.params
+    try {
+        const result = await ArticelsModel.deletePDF(id)
+
+
+        if (!result) {
+            return res.status(404).json({message:"PDF dosent delete"})
+        }
+
+
+        return res.status(200).json({message:"Delete successfully"})
+    } catch (error) {
+         console.error("Delete PDF Error:", error);
+
+        return res.status(500).json({
+            message: "خطا در سرور"
+        });
+    }
+}
+
 module.exports = {
-    getAll,addInfo,increaseViews,updateInfo,deleteInfo
+    getAll,addInfo,increaseViews,updateInfo,deleteInfo,getAllPDF,addPDF,deletePDF
+    
 }

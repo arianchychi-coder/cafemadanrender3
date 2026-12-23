@@ -1597,3 +1597,93 @@ body.modal-open .article-card {
         padding: 12px 0;
     }
 }
+
+
+
+/* =========================================
+   PDF CARDS
+========================================= */
+
+.pdf-cover {
+    background: linear-gradient(135deg, #252525, #101010);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+.pdf-cover::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(212, 160, 23, .15);
+    border-radius: 50%;
+}
+
+.pdf-cover::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border: 1px solid rgba(212, 160, 23, .12);
+    border-radius: 50%;
+}
+
+.pdf-icon {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #d4a017;
+    gap: 8px;
+    transition: .35s ease;
+}
+
+.pdf-icon i {
+    font-size: 75px;
+}
+
+.pdf-icon span {
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.pdf-card:hover .pdf-icon {
+    transform: scale(1.12);
+}
+
+.pdf-open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pdf-open-btn:hover {
+    color: #111;
+}
+
+.articles-empty,
+.content-loading {
+    width: 100%;
+    text-align: center;
+    padding: 50px 20px;
+    color: #777;
+    font-family: 'Vazirmatn', sans-serif;
+    grid-column: 1 / -1;
+}
+
+.articles-empty i {
+    display: block;
+    font-size: 40px;
+    margin-bottom: 15px;
+}

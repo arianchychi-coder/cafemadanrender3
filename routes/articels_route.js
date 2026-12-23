@@ -20,7 +20,8 @@ router.put(
     upload.fields([
         { name: "image", maxCount: 1 },
         { name: "gallery", maxCount: 10 },
-        { name: "video", maxCount: 1 }
+        { name: "video", maxCount: 1 },
+        { name: "pdf", maxCount: 1 }
     ]),
 
     articelsController.updateInfo
@@ -39,9 +40,33 @@ authOrizationToken,
     upload.fields([
         { name: "image", maxCount: 1 },
         { name: "gallery", maxCount: 10 },
-        { name: "video", maxCount: 1 }
+        { name: "video", maxCount: 1 },
+        { name: "pdf", maxCount: 1 }
     ]),
     articelsController.addInfo
 );
 
+
+
+
+
+router.get(
+    "/pdf",
+    authOrizationToken,
+    adminAuthOrization,
+    articelsController.getAllPDF
+);
+
+
+router.post(
+    "/pdf",
+    authOrizationToken,
+    adminAuthOrization,
+    upload.fields([
+        { name: "pdf", maxCount: 1 }
+    ]),
+    articelsController.addPDF
+);
+
+router.delete("/pdf/:id",authOrizationToken,adminAuthOrization,articelsController.deletePDF)
 module.exports = router;
